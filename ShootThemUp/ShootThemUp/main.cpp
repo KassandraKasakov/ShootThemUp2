@@ -1,51 +1,61 @@
-#define SDL_MAIN_USE_CALLBACKS 1
 #include <SDL3/SDL.h>
-#include <SDL3_image/SDL_image.h>
 #include <SDL3/SDL_main.h>
+#include <SDL3_image/SDL_image.h>
+#include <algorithm>
+#include <cmath>
 
-static SDL_Window* window = NULL;
-static SDL_Renderer* renderer = NULL;
+#include "player.h"
 
-SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
+
+int main(int argc, char** argv)
 {
-    /* Create the window */
-    if (!SDL_CreateWindowAndRenderer("Hello World", 800, 600, SDL_WINDOW_RESIZABLE, &window, &renderer)) {
-        SDL_Log("Couldn't create window and renderer: %s", SDL_GetError());
-        return SDL_APP_FAILURE;
-    }
-    return SDL_APP_CONTINUE;
-}
+	int score = 0;
 
-SDL_AppResult SDL_AppEvent(void* appstate, SDL_Event* event)
-{
-    if (event->type == SDL_EVENT_QUIT) {
-    }
-    return SDL_APP_CONTINUE;
-}
+	SDL_Window* window;
+	SDL_Renderer* renderer;
+	SDL_CreateWindowAndRenderer("Mr. Moneypoly", 1000, 700, SDL_WINDOW_RESIZABLE, &window, &renderer);
 
-SDL_AppResult SDL_AppIterate(void* appstate)
-{
-    const char* message = "Hello World!";
-    int w = 0, h = 0;
-    float x, y;
-    const float scale = 4.0f;
+	Player player;
 
-    /* Center the message and scale it up */
-    SDL_GetCurrentRenderOutputSize(renderer, &w, &h);
-    SDL_SetRenderScale(renderer, scale, scale);
-    x = ((w / scale) - SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE * SDL_strlen(message)) / 2;
-    y = ((h / scale) - SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE) / 2;
+	Uint64 lastTick = SDL_GetTicksNS();
 
-    /* Draw the message */
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-    SDL_RenderClear(renderer);
-    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-    SDL_RenderDebugText(renderer, x, y, message);
-    SDL_RenderPresent(renderer);
 
-    return SDL_APP_CONTINUE;
-}
+	bool victoire = false;
+	bool ongoing = true;
+	while (ongoing)
+	{
+		SDL_Event event;
 
-void SDL_AppQuit(void* appstate, SDL_AppResult result)
-{
+		while (SDL_PollEvent(&event))
+		{
+			if (event.type == SDL_EVENT_QUIT)
+			{
+				ongoing = false;
+			}
+		}
+		const Uint64 now = SDL_GetTicksNS();
+		const float dt = std::min((now - lastTick) / 1.0e9f, 0.05f);
+		lastTick = now;
+
+		player.Move(dt);
+
+
+		SDL_SetRenderDrawColor(renderer, 162, 158, 105, 255);
+		SDL_RenderClear(renderer);
+
+		SDL_FRect playerRect = player.GetForm();
+		SDL_SetRenderDrawColor(renderer, 155, 108, 94, 255);
+		SDL_RenderFillRect(renderer, &playerRect);
+
+
+		SDL_RenderPresent(renderer);
+		SDL_Delay(12);
+
+	}
+	SDL_DestroyRenderer(renderer);
+	SDL_DestroyWindow(window);
+
+	SDL_Quit();
+
+	return 0;
 }
