@@ -1,51 +1,84 @@
-#define SDL_MAIN_USE_CALLBACKS 1
 #include <SDL3/SDL.h>
-#include <SDL3_image/SDL_image.h>
 #include <SDL3/SDL_main.h>
+#include <SDL3_image/SDL_image.h>
+#include <iostream>
+#include <string>
+#include <vector>
 
-static SDL_Window* window = NULL;
-static SDL_Renderer* renderer = NULL;
+#include "decors.hpp"
+#include "display.hpp"
+#include "levelManager.hpp"
 
-SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
+int main(int argc, char** argv)
 {
-    /* Create the window */
-    if (!SDL_CreateWindowAndRenderer("Hello World", 800, 600, SDL_WINDOW_RESIZABLE, &window, &renderer)) {
-        SDL_Log("Couldn't create window and renderer: %s", SDL_GetError());
-        return SDL_APP_FAILURE;
-    }
-    return SDL_APP_CONTINUE;
-}
+	int score = 0;
 
-SDL_AppResult SDL_AppEvent(void* appstate, SDL_Event* event)
-{
-    if (event->type == SDL_EVENT_QUIT) {
-    }
-    return SDL_APP_CONTINUE;
-}
+	SDL_Window* window;
+	SDL_Renderer* renderer;
+	int width_window = 1000;
+	int heigh_window = 700;
+	if (!SDL_CreateWindowAndRenderer("Mr. Moneypoly", 1000, 700, NULL, &window, &renderer))//SDL_WINDOW_FULLSCREEN
+	{
+		return 1;
+	}
+	
+	LevelManager& levels = LevelManager::GetInstance();
+	levels.AddElementDecor()
 
-SDL_AppResult SDL_AppIterate(void* appstate)
-{
-    const char* message = "Hello World!";
-    int w = 0, h = 0;
-    float x, y;
-    const float scale = 4.0f;
+	Decors toit = {{ 0, 0 , 1000.0f, 700.0f }, loadTexture(renderer, "toit.jpg")};
+	if (!toit.texture) {
+		SDL_DestroyRenderer(renderer);
+		SDL_DestroyWindow(window);
+		SDL_Quit();
+		return 1;
+	}
 
-    /* Center the message and scale it up */
-    SDL_GetCurrentRenderOutputSize(renderer, &w, &h);
-    SDL_SetRenderScale(renderer, scale, scale);
-    x = ((w / scale) - SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE * SDL_strlen(message)) / 2;
-    y = ((h / scale) - SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE) / 2;
+	Decors toit2 = { { 1000.0f, 0 , 1000.0f, 700.0f }, loadTexture(renderer, "toit.jpg") };
+	if (!toit2.texture) {
+		SDL_DestroyRenderer(renderer);
+		SDL_DestroyWindow(window);
+		SDL_Quit();
+		return 1;
+	}
 
-    /* Draw the message */
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-    SDL_RenderClear(renderer);
-    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-    SDL_RenderDebugText(renderer, x, y, message);
-    SDL_RenderPresent(renderer);
+	Uint64 precedent = SDL_GetTicksNS();
 
-    return SDL_APP_CONTINUE;
-}
+	bool victoire = false;
+	bool ongoing = true;
+	while (ongoing)
+	{
+		SDL_Event event;
 
-void SDL_AppQuit(void* appstate, SDL_AppResult result)
-{
+		while (SDL_PollEvent(&event))
+		{
+			if (event.type == SDL_EVENT_QUIT)
+			{
+				ongoing = false;
+			}
+		}
+
+		const Uint64 maintenant = SDL_GetTicksNS();
+		const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
+		precedent = maintenant;
+
+		toit.Move(dt);
+		toit2.Move(dt);
+
+		SDL_RenderClear(renderer);
+
+		if (!SDL_RenderTexture(renderer, toit.texture, NULL, &toit.rect)) return false;
+		if (!SDL_RenderTexture(renderer, toit2.texture, NULL, &toit2.rect)) return false;
+
+		SDL_RenderPresent(renderer);
+		SDL_Delay(12);
+
+	}
+	SDL_DestroyTexture(toit.texture);
+	SDL_DestroyTexture(toit2.texture);
+	SDL_DestroyRenderer(renderer);
+	SDL_DestroyWindow(window);
+
+	SDL_Quit();
+
+	return 0;
 }

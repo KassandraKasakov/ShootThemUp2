@@ -1,0 +1,33 @@
+#pragma once
+#include <vector>
+#include <iostream>
+
+#include "decors.hpp"
+
+class LevelManager
+{
+	LevelManager()
+	{
+		std::cout << "Test" << std::endl;
+	}
+	LevelManager(const LevelManager&) = delete;
+	LevelManager& operator=(const LevelManager&) = delete;
+
+	std::vector<Decors> elements;
+
+	int level = 1;
+
+public :
+	static LevelManager& GetInstance()
+	{
+		static LevelManager instance;
+		return instance;
+	}
+
+	void NextLevel();
+
+	void AddElementDecor(Decors element);
+	std::vector<Decors> GetElementsDecors();
+	void ClearElementsDecor();
+};
+
