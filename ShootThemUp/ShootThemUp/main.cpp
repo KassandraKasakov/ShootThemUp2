@@ -7,6 +7,7 @@
 
 #include "player.h"
 #include "bullet_player.h"
+#include "crawler.h"
 
 
 int main(int argc, char** argv)
@@ -20,6 +21,8 @@ int main(int argc, char** argv)
 	Player player;
 
 	std::vector<Projectile*> projectiles;
+
+	std::vector<Enemy*> enemies;
 
 	Uint64 lastTick = SDL_GetTicksNS();
 
@@ -42,7 +45,7 @@ int main(int argc, char** argv)
 		lastTick = now;
 
 
-		player.Move(dt);
+		player.Move(dt, {0, 0, 0, 0});
 		SDL_FRect playerRect = player.GetForm();
 
 		int sDx = 0;
@@ -57,7 +60,7 @@ int main(int argc, char** argv)
 		{
 			for (int i = 0;i < projectiles.size();++i)
 			{
-				projectiles[i]->Move(dt);
+				projectiles[i]->Move(dt, playerRect);
 				if (projectiles[i]->IsOutsideMap())
 				{
 					projectiles.erase(projectiles.begin() + i);

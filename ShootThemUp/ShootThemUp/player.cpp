@@ -11,14 +11,14 @@ Player::Player()
 
 /*===========================================================================================*/
 
-void Player::Move(const float dt)
+void Player::Move(const float dt, SDL_FRect player)
 {
 	// Get dx and dy with keyboard inpuuts
 	const bool* keys = SDL_GetKeyboardState(nullptr);
 	int dx = keys[SDL_SCANCODE_D] - keys[SDL_SCANCODE_A];
 	int dy = keys[SDL_SCANCODE_S] - keys[SDL_SCANCODE_W];
 
-	SDL_FRect player = GetForm();
+	player = GetForm();
 
 	// Calculate the new position
 	const float length = static_cast<float>(std::sqrt(dx * dx + dy * dy));

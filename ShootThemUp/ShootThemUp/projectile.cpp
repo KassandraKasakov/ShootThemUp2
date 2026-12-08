@@ -20,7 +20,7 @@ void Projectile::SetTeam(bool ally)
 
 /*===========================================================================================*/
 
-void Projectile::Move(const float dt)
+void Projectile::Move(const float dt, SDL_FRect player)
 {
 	SDL_FRect projectile = GetForm();
 

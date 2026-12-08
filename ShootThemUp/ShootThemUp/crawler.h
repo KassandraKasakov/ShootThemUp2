@@ -3,5 +3,11 @@
 
 class Crawler : public Enemy
 {
+private:
+	int dx = 0;
+public:
+	Crawler();
+
+	void Move(const float dt, SDL_FRect player) override;
 };
 

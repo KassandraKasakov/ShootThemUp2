@@ -29,6 +29,6 @@ public:
 	void SetTexture(SDL_Texture* newTexture);
 	SDL_Texture GetTexture();
 
-	virtual void Move(const float dt) = 0;
+	virtual void Move(const float dt, SDL_FRect player) = 0;
 };
 
