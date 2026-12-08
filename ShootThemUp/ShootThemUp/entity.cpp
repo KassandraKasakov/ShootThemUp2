@@ -5,14 +5,14 @@ SDL_FRect Entity::GetForm()
     return form;
 }
 
-int Entity::GetHealth()
-{
-    return health;
-}
-
 void Entity::SetHealth(int newHealth)
 {
     health = newHealth;
+}
+
+int Entity::GetHealth()
+{
+    return health;
 }
 
 void Entity::SetSize(float width, float height)
@@ -37,6 +37,16 @@ void Entity::GetPos(float* x, float* y)
 {
     x = &form.x;
     y = &form.y;
+}
+
+void Entity::SetSpeed(float newSpeed)
+{
+    speed = newSpeed;
+}
+
+float Entity::GetSpeed()
+{
+    return speed;
 }
 
 void Entity::SetTexture(SDL_Texture* newTexture)

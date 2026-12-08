@@ -4,12 +4,11 @@
 class Player : public Entity
 {
 private:
-	const float speed = 240.0f;
 public:
 	Player();
 
-	const float GetSpeed();
 
 	void Move(const float dt) override;
+	void Shoot(int& dx, int& dy);
 };
 
