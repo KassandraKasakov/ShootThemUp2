@@ -7,6 +7,8 @@ struct Decors
 	SDL_FRect rect = { 0, 0, 0, 0 };
 	SDL_Texture* texture;
 
+	float facteur = 0;
+
 	float vitesse = 200.0f;
 
 	/// <summary>

@@ -8,10 +8,10 @@ class LevelManager
 {
 	LevelManager()
 	{
-		std::cout << "Test" << std::endl;
+		std::cout << "Created Instance" << std::endl;
 	}
-	LevelManager(const LevelManager&) = delete;
-	LevelManager& operator=(const LevelManager&) = delete;
+	//LevelManager(const LevelManager&) = delete;
+	//LevelManager& operator=(const LevelManager&) = delete;
 
 	std::vector<Decors> elements;
 
@@ -27,7 +27,11 @@ public :
 	void NextLevel();
 
 	void AddElementDecor(Decors element);
-	std::vector<Decors> GetElementsDecors();
+	std::vector<Decors>& GetElementsDecors();
 	void ClearElementsDecor();
+
+	int GetLevel();
+
+	int GetLevelFile(SDL_Window* window, SDL_Renderer* renderer);
 };
 

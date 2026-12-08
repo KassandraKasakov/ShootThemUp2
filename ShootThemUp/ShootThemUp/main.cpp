@@ -9,6 +9,10 @@
 #include "display.hpp"
 #include "levelManager.hpp"
 
+// Faire le vecteur des décors
+// Dessiner vaguement sur paint les couches de décors (ciel, toit/bâtiments), obstacles (pour faire collisions faut qu'ils soient différents))
+// Faire le système de 
+
 int main(int argc, char** argv)
 {
 	int score = 0;
@@ -23,23 +27,8 @@ int main(int argc, char** argv)
 	}
 	
 	LevelManager& levels = LevelManager::GetInstance();
-	levels.AddElementDecor()
-
-	Decors toit = {{ 0, 0 , 1000.0f, 700.0f }, loadTexture(renderer, "toit.jpg")};
-	if (!toit.texture) {
-		SDL_DestroyRenderer(renderer);
-		SDL_DestroyWindow(window);
-		SDL_Quit();
-		return 1;
-	}
-
-	Decors toit2 = { { 1000.0f, 0 , 1000.0f, 700.0f }, loadTexture(renderer, "toit.jpg") };
-	if (!toit2.texture) {
-		SDL_DestroyRenderer(renderer);
-		SDL_DestroyWindow(window);
-		SDL_Quit();
-		return 1;
-	}
+	
+	levels.GetLevelFile(window, renderer);
 
 	Uint64 precedent = SDL_GetTicksNS();
 
@@ -49,32 +38,56 @@ int main(int argc, char** argv)
 	{
 		SDL_Event event;
 
+		// Évènements joueur
 		while (SDL_PollEvent(&event))
 		{
 			if (event.type == SDL_EVENT_QUIT)
 			{
 				ongoing = false;
 			}
+			if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_0)
+			{
+				std::cout << "victory" << std::endl;
+				victoire = true;
+			}
 		}
 
+		// Conditions à vérifier à chaque itération
+
+		if (victoire == true)
+		{
+			levels.NextLevel();
+
+			if (levels.GetLevel() > 3)
+			{
+				return 0;
+			}
+			levels.ClearElementsDecor();
+			levels.GetLevelFile(window, renderer);
+			victoire = false;
+		}
+
+
+		// Mouvements and render
 		const Uint64 maintenant = SDL_GetTicksNS();
 		const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
 		precedent = maintenant;
 
-		toit.Move(dt);
-		toit2.Move(dt);
+		for (int i = 0; i < levels.GetElementsDecors().size(); i++)
+		{
+			levels.GetElementsDecors()[i].Move(dt);
+		}
 
-		SDL_RenderClear(renderer);
 
-		if (!SDL_RenderTexture(renderer, toit.texture, NULL, &toit.rect)) return false;
-		if (!SDL_RenderTexture(renderer, toit2.texture, NULL, &toit2.rect)) return false;
-
-		SDL_RenderPresent(renderer);
-		SDL_Delay(12);
+		Display(renderer, levels);
 
 	}
-	SDL_DestroyTexture(toit.texture);
-	SDL_DestroyTexture(toit2.texture);
+
+	for (int i = 0; i < levels.GetElementsDecors().size(); i++)
+	{
+		if (!SDL_RenderTexture(renderer, levels.GetElementsDecors()[i].texture, NULL, &levels.GetElementsDecors()[i].rect)) return false;
+	}
+
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 

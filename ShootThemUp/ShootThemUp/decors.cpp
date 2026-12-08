@@ -5,7 +5,7 @@
 
 void Decors::Move(float secondes)
 {
-    const float longueur = std::sqrt(1);
+    const float longueur = std::sqrt(1 / facteur);
     if (longueur > 0.0f) {
         rect.x += -1 / longueur * vitesse * secondes;
     }
