@@ -8,6 +8,7 @@
 #include "player.h"
 #include "bullet_player.h"
 #include "crawler.h"
+#include "balloon.h"
 
 
 int main(int argc, char** argv)
@@ -23,6 +24,8 @@ int main(int argc, char** argv)
 	std::vector<Projectile*> projectiles;
 
 	std::vector<Enemy*> enemies;
+	enemies.push_back(new Balloon());
+	enemies.push_back(new Crawler());
 
 	Uint64 lastTick = SDL_GetTicksNS();
 
@@ -42,10 +45,8 @@ int main(int argc, char** argv)
 		}
 		const Uint64 now = SDL_GetTicksNS();
 		const float dt = std::min((now - lastTick) / 1.0e9f, 0.05f);
-		lastTick = now;
 
-
-		player.Move(dt, {0, 0, 0, 0});
+		player.Move(dt, now, {0, 0, 0, 0});
 		SDL_FRect playerRect = player.GetForm();
 
 		int sDx = 0;
@@ -60,15 +61,31 @@ int main(int argc, char** argv)
 		{
 			for (int i = 0;i < projectiles.size();++i)
 			{
-				projectiles[i]->Move(dt, playerRect);
+				projectiles[i]->Move(dt, now, playerRect);
 				if (projectiles[i]->IsOutsideMap())
 				{
 					projectiles.erase(projectiles.begin() + i);
 				}
+				else if (projectiles[i]->Contact(enemies))
+				{
+
+
+					projectiles.erase(projectiles.begin() + i);
+				}
+
+			}
+		}
+		if (enemies.size() != 0)
+		{
+			for (int i = 0;i < enemies.size();++i)
+			{
+				enemies[i]->Move(dt, now, playerRect);
+
+
 			}
 		}
 
-
+		lastTick = now;
 
 		SDL_SetRenderDrawColor(renderer, 162, 158, 105, 255);
 		SDL_RenderClear(renderer);
@@ -85,7 +102,15 @@ int main(int argc, char** argv)
 				SDL_RenderFillRect(renderer, &currentProjectile);
 			}
 		}
-
+		if (enemies.size() != 0)
+		{
+			for (int i = 0;i < enemies.size();++i)
+			{
+				SDL_FRect currentEnemy = enemies[i]->GetForm();
+				SDL_SetRenderDrawColor(renderer, 126, 31, 53, 255);
+				SDL_RenderFillRect(renderer, &currentEnemy);
+			}
+		}
 
 
 		SDL_RenderPresent(renderer);

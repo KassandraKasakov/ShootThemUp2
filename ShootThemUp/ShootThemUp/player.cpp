@@ -11,7 +11,7 @@ Player::Player()
 
 /*===========================================================================================*/
 
-void Player::Move(const float dt, SDL_FRect player)
+void Player::Move(const float dt, const float now, SDL_FRect player)
 {
 	// Get dx and dy with keyboard inpuuts
 	const bool* keys = SDL_GetKeyboardState(nullptr);
@@ -35,11 +35,25 @@ void Player::Move(const float dt, SDL_FRect player)
 
 void Player::Shoot(int& dx, int& dy)
 {
-	// Get shoot dx and dy with keyboard inpuuts
-	const bool* keys = SDL_GetKeyboardState(nullptr);
-	int sDx = keys[SDL_SCANCODE_RIGHT] - keys[SDL_SCANCODE_LEFT];
-	int sDy = keys[SDL_SCANCODE_DOWN] - keys[SDL_SCANCODE_UP];
+	if (DelayGestion())
+	{
+		// Get shoot dx and dy with keyboard inpuuts
+		const bool* keys = SDL_GetKeyboardState(nullptr);
+		int sDx = keys[SDL_SCANCODE_RIGHT] - keys[SDL_SCANCODE_LEFT];
+		int sDy = keys[SDL_SCANCODE_DOWN] - keys[SDL_SCANCODE_UP];
 
-	dx = sDx;
-	dy = sDy;
+		dx = sDx;
+		dy = sDy;
+	}
+}
+
+bool Player::DelayGestion()
+{
+	if (delay == 32)
+	{
+		delay = 0;
+		return true;
+	}
+	delay++;
+	return false;
 }

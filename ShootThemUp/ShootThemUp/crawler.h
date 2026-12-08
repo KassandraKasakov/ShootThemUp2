@@ -8,6 +8,6 @@ private:
 public:
 	Crawler();
 
-	void Move(const float dt, SDL_FRect player) override;
+	void Move(const float dt, const float now, SDL_FRect player) override;
 };
 
