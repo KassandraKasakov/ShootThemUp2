@@ -3,6 +3,8 @@
 
 #include "levelManager.hpp"
 #include "display.hpp"
+#include "enemy.h"
+#include "crawler.h"
 
 void LevelManager::NextLevel()
 {
@@ -81,19 +83,57 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 
 		std::string line;
 
-		for (line; std::getline(file, line); )
+		std::vector<Enemy*> enemies;
+
+		while (std::getline(file, line))
 		{
-			std::cout << line << std::endl;
+			/*
+			if (line[0] == 0)
+			{
+				test.push_back(new Balloon());
+			}*/
+			if (line[0] == 1)
+			{
+				// Rentre dans enemy, l'enemy avec le sprite et le moment d'apparition
+				Crawler test2;
+
+				SDL_Texture* texture = LoadTexture(renderer, "crawler.png");
+				if (!texture) {
+					SDL_DestroyRenderer(renderer);
+					SDL_DestroyWindow(window);
+					SDL_Quit();
+					return 1;
+				}
+				test2.SetTexture(texture);
+
+				//float test3 = line[3];0
+				//test2.SetTime(test3);
+				//enemies.push_back(test2);
+			}
+			/*
+			if (line[0] == 3)
+			{
+				test.push_back(new Window());
+			}*/
 		}
 
+		for (line, std::getline(file, line, ' '))
+		{
 
+		}
+
+		/*
+		for (int i = 0; i < test.size(); i++)
+		{
+			std::cout << test[i] << std::endl;
+		}*/
 
 		file.close();
 	}
 
 	if (level == 2)
 	{
-		Decors test = { { 0, 0 , 1000.0f, 700.0f }, LoadTexture(renderer, "mongolfiere.png") };
+		Decors test = { { 0, 0 , 1000.0f, 700.0f }, LoadTexture(renderer, "air-ship.png") };
 		if (!test.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);

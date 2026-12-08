@@ -95,3 +95,43 @@ int main(int argc, char** argv)
 
 	return 0;
 }
+
+
+/*
+player.Move(dt, { 0, 0, 0, 0 });
+SDL_FRect playerRect = player.GetForm();
+
+int sDx = 0;
+int sDy = 0;
+player.Shoot(sDx, sDy);
+if ((sDx and sDy) or (sDx xor sDy))
+{
+	projectiles.push_back(new Bullet_player(sDx, sDy, playerRect));
+}
+
+if (projectiles.size() != 0)
+{
+	for (int i = 0;i < projectiles.size();++i)
+	{
+		projectiles[i]->Move(dt, playerRect);
+		if (projectiles[i]->IsOutsideMap())
+		{
+			projectiles.erase(projectiles.begin() + i);
+		}
+	}
+}
+
+
+
+SDL_SetRenderDrawColor(renderer, 155, 108, 94, 255);
+SDL_RenderFillRect(renderer, &playerRect);
+
+if (projectiles.size() != 0)
+{
+	for (int i = 0;i < projectiles.size();++i)
+	{
+		SDL_FRect currentProjectile = projectiles[i]->GetForm();
+		SDL_SetRenderDrawColor(renderer, 56, 78, 151, 255);
+		SDL_RenderFillRect(renderer, &currentProjectile);
+	}
+}*/
