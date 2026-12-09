@@ -37,6 +37,13 @@
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="bullet_player.cpp">
+    <ClCompile Include="levelManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="display.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="decors.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="balloon.cpp">
@@ -66,6 +73,13 @@
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="bullet_player.h">
+    <ClInclude Include="decors.hpp">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="levelManager.hpp">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="display.hpp">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="balloon.h">
