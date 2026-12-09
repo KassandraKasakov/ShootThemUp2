@@ -27,7 +27,6 @@ int main(int argc, char** argv)
 	}
 	
 	LevelManager& levels = LevelManager::GetInstance();
-	
 	levels.GetLevelFile(window, renderer);
 
 	Uint64 precedent = SDL_GetTicksNS();

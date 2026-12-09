@@ -1,9 +1,9 @@
 #include <fstream>
 #include <string>
+#include <sstream>
 
 #include "levelManager.hpp"
 #include "display.hpp"
-#include "enemy.h"
 #include "crawler.h"
 
 void LevelManager::NextLevel()
@@ -82,52 +82,61 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 		}
 
 		std::string line;
-
-		std::vector<Enemy*> enemies;
+		std::vector<std::string> lines;
 
 		while (std::getline(file, line))
 		{
-			/*
-			if (line[0] == 0)
-			{
-				test.push_back(new Balloon());
-			}*/
-			if (line[0] == 1)
-			{
-				// Rentre dans enemy, l'enemy avec le sprite et le moment d'apparition
-				Crawler test2;
+			lines.push_back(line);
+		}
 
-				SDL_Texture* texture = LoadTexture(renderer, "crawler.png");
-				if (!texture) {
-					SDL_DestroyRenderer(renderer);
-					SDL_DestroyWindow(window);
-					SDL_Quit();
-					return 1;
+		for (int i = 0; i < lines.size(); i++)
+		{
+			std::cout << lines[i] << std::endl;
+			std::string temp;
+			std::stringstream file_line = static_cast<std::stringstream>(lines[i]);
+
+			int counter = 0;
+			while (std::getline(file_line, temp, ' ')) // recup les deux infos avec le delim ' ', how ?
+			{
+				if (counter == 0)
+				{
+					if (temp == "0")
+					{
+						enemies.push_back(new Balloon);
+
+						SDL_Texture* texture = LoadTexture(renderer, "ballon.png");
+						if (!texture) {
+							SDL_DestroyRenderer(renderer);
+							SDL_DestroyWindow(window);
+							SDL_Quit();
+							return 1;
+						};
+						enemies[i]->SetTexture(texture);
+					}
+					if (temp == "1")
+					{
+						enemies.push_back(new Crawler);
+
+						SDL_Texture* texture = LoadTexture(renderer, "crawler.png");
+						if (!texture) {
+							SDL_DestroyRenderer(renderer);
+							SDL_DestroyWindow(window);
+							SDL_Quit();
+							return 1;
+						};
+						enemies[i]->SetTexture(texture);
+					}
+					counter++;
 				}
-				test2.SetTexture(texture);
 
-				//float test3 = line[3];0
-				//test2.SetTime(test3);
-				//enemies.push_back(test2);
+				if (counter == 1)
+				{
+					float time = std::stof(temp);
+					enemies[i]->SetTime(static_cast<float>(time));
+					counter = 0;
+				}
 			}
-			/*
-			if (line[0] == 3)
-			{
-				test.push_back(new Window());
-			}*/
 		}
-
-		for (line, std::getline(file, line, ' '))
-		{
-
-		}
-
-		/*
-		for (int i = 0; i < test.size(); i++)
-		{
-			std::cout << test[i] << std::endl;
-		}*/
-
 		file.close();
 	}
 
@@ -144,5 +153,4 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 	}
 
 	return 0;
-	//// recup le decors / les ennemis et leur time code / 
 }

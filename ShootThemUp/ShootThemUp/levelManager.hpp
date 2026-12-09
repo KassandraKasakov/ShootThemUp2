@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "decors.hpp"
+#include "enemy.h"
 
 class LevelManager
 {
@@ -14,6 +15,7 @@ class LevelManager
 	//LevelManager& operator=(const LevelManager&) = delete;
 
 	std::vector<Decors> elements;
+	std::vector<Enemy*> enemies;
 
 	int level = 1;
 
