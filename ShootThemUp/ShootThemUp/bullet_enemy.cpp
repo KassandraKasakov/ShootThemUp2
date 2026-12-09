@@ -1,6 +1,6 @@
 #include "bullet_enemy.h"
 
-Bullet_enemy::Bullet_enemy(int newDX, int newDY, SDL_FRect entity) : Projectile(newDX, newDY, entity)
+Bullet_enemy::Bullet_enemy(float newDX, float newDY, SDL_FRect entity) : Projectile(newDX, newDY, entity)
 {
 	SetTeam(false);
 	SetSize(5.0f, 5.0f);

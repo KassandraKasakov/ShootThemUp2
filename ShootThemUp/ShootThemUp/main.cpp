@@ -127,7 +127,12 @@ int main(int argc, char** argv)
 					}
 					else if (enemies[i]->GetType() == "Window")
 					{
-						projectiles.push_back(new Bullet_enemy(0, -1, enemies[i]->GetForm()));
+
+						float eDx = 0;
+						float eDy = 0;
+						enemies[i]->GetRelativeDir(player, eDx, eDy);
+
+						projectiles.push_back(new Bullet_enemy(eDx, eDy, enemies[i]->GetForm()));
 					}
 				}
 

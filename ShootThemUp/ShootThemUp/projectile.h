@@ -6,13 +6,13 @@
 class Projectile : public Entity
 {
 private:
-	int dx = 0;
-	int dy = 0;
+	float dx = 0;
+	float dy = 0;
 	bool isAlly = false;
 	bool isBomb = false;
 	bool isFalling = true;
 public:
-	Projectile(int newDX, int newDY, SDL_FRect entity);
+	Projectile(float newDX, float newDY, SDL_FRect entity);
 
 	/// <summary>
 	/// Set the team of the projectile
@@ -62,5 +62,6 @@ public:
 	/// <param name="player">The player</param>
 	/// <returns>True if an enemy has been removed</returns>
 	virtual bool Contact(std::vector<Enemy*>& enemies, Player& player);
+
 };
 

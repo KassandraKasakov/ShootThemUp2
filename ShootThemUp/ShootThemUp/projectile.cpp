@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <SDL3/SDL_rect.h>
 
-Projectile::Projectile(int newDX, int newDY, SDL_FRect entity)
+Projectile::Projectile(float newDX, float newDY, SDL_FRect entity)
 {
 	dx = newDX;
 	dy = newDY;
@@ -53,8 +53,8 @@ void Projectile::MoveBullet(const float dt, const float now, SDL_FRect player)
 	// Calculate the new position
 	const float length = static_cast<float>(std::sqrt(dx * dx + dy * dy));
 	if (length > 0.0f) {
-		projectile.x += dx / length * GetSpeed() * dt;
-		projectile.y += dy / length * GetSpeed() * dt;
+		projectile.x += (dx / length) * GetSpeed() * dt;
+		projectile.y += (dy / length) * GetSpeed() * dt;
 	}
 	// Clamp the player in the bounding box
 	projectile.x = std::clamp(projectile.x, -projectile.w, WINDOW_WIDTH + projectile.w);
