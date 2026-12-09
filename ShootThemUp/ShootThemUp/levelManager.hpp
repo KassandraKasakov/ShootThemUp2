@@ -15,7 +15,9 @@ class LevelManager
 	//LevelManager& operator=(const LevelManager&) = delete;
 
 	std::vector<Decors> elements;
-	std::vector<Enemy*> enemies;
+	std::vector<Enemy*> level_enemies;
+
+	std::vector<Enemy*> current_enemies;
 
 	int level = 1;
 
@@ -31,6 +33,9 @@ public :
 	void AddElementDecor(Decors element);
 	std::vector<Decors>& GetElementsDecors();
 	void ClearElementsDecor();
+
+	std::vector<Enemy*>& GetEnemies();
+	std::vector<Enemy*>& GetCurrentEnemies();
 
 	int GetLevel();
 

@@ -26,6 +26,16 @@ void LevelManager::ClearElementsDecor()
 	elements.clear();
 }
 
+std::vector<Enemy*>& LevelManager::GetEnemies()
+{
+	return level_enemies;
+}
+
+std::vector<Enemy*>& LevelManager::GetCurrentEnemies()
+{
+	return current_enemies;
+}
+
 int LevelManager::GetLevel()
 {
 	return level;
@@ -103,7 +113,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 					
 					if (temp == "0")
 					{
-						enemies.push_back(new Balloon);
+						level_enemies.push_back(new Balloon);
 
 						SDL_Texture* texture = LoadTexture(renderer, "ballon.png");
 						if (!texture) {
@@ -112,11 +122,11 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 							SDL_Quit();
 							return 1;
 						};
-						enemies[i]->SetTexture(texture);
+						level_enemies[i]->SetTexture(texture);
 					}
 					if (temp == "1")
 					{
-						enemies.push_back(new Crawler);
+						level_enemies.push_back(new Crawler);
 
 						SDL_Texture* texture = LoadTexture(renderer, "crawler.png");
 						if (!texture) {
@@ -125,7 +135,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 							SDL_Quit();
 							return 1;
 						};
-						enemies[i]->SetTexture(texture);
+						level_enemies[i]->SetTexture(texture);
 					}
 					counter++;
 				}
@@ -133,7 +143,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 				if (counter == 1)
 				{
 					float time = std::stof(temp);
-					enemies[i]->SetTime(static_cast<float>(time));
+					level_enemies[i]->SetTime(static_cast<float>(time));
 					counter = 0;
 				}
 			}

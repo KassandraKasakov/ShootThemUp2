@@ -84,8 +84,14 @@ int main(int argc, char** argv)
 
 	for (int i = 0; i < levels.GetElementsDecors().size(); i++)
 	{
-		if (!SDL_RenderTexture(renderer, levels.GetElementsDecors()[i].texture, NULL, &levels.GetElementsDecors()[i].rect)) return false;
+		SDL_DestroyTexture(levels.GetElementsDecors()[i].texture);
 	}
+
+	/*
+	for (int i = 0; i < levels.GetEnemies().size(); i++)
+	{
+		SDL_DestroyTexture(levels.GetEnemies()[i].texture);
+	}*/
 
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);

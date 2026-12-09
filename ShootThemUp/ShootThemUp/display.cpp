@@ -16,7 +16,7 @@ SDL_Texture* LoadTexture(SDL_Renderer* renderer, const char* name) {
 	return image;
 }
 
-bool Display(SDL_Renderer* renderer, LevelManager levels)
+bool Display(SDL_Renderer* renderer, LevelManager levels, std::vector<Enemy*>& current_enemies, float time)
 {
 	SDL_RenderClear(renderer);
 
@@ -25,8 +25,26 @@ bool Display(SDL_Renderer* renderer, LevelManager levels)
 		if (!SDL_RenderTexture(renderer, levels.GetElementsDecors()[i].texture, NULL, &levels.GetElementsDecors()[i].rect)) return false;
 	}
 
+	for (int i = 0; i < current_enemies.size(); i++)
+	{
+		// faut que je passe par un new machin
+		if (!SDL_RenderTexture(renderer, &current_enemies[i]->GetTexture(), NULL, &current_enemies[i]->GetForm())) return false;
+	}
+
 	SDL_RenderPresent(renderer);
 	SDL_Delay(12);
 
 	return true;
+}
+
+std::vector<Enemy*> UpdateCurrentEnemies(std::vector<Enemy*>& enemies, std::vector<Enemy*>& current_enemies)
+{
+	for (int i = 0; i < enemies.size(); i++)
+	{
+		if (enemies[i]->GetTime() == time)
+		{
+			current_enemies.push_back(enemies[i]);
+			enemies.erase(enemies.begin() + i);
+		}
+	}
 }
