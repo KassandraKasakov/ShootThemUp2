@@ -5,6 +5,7 @@
 #include "levelManager.hpp"
 #include "display.hpp"
 #include "crawler.h"
+#include "balloon.h"
 
 void LevelManager::NextLevel()
 {
@@ -36,6 +37,21 @@ std::vector<Enemy*>& LevelManager::GetCurrentEnemies()
 	return current_enemies;
 }
 
+void LevelManager::AddEnemy(Enemy* enemy)
+{
+	level_enemies.push_back(enemy);
+}
+
+void LevelManager::AddCurrentEnemy(Enemy* enemy)
+{
+	current_enemies.push_back(enemy);
+}
+
+void LevelManager::EraseEnemy(int indice)
+{
+	level_enemies.erase(level_enemies.begin() + indice);
+}
+
 int LevelManager::GetLevel()
 {
 	return level;
@@ -43,9 +59,20 @@ int LevelManager::GetLevel()
 
 int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 {
+	if (level == 0)
+	{
+		Decors play = { { 0, 0 , 1000.0f, 700.0f }, LoadTexture(renderer, "play.jpg")};
+		if (!play.texture) {
+			SDL_DestroyRenderer(renderer);
+			SDL_DestroyWindow(window);
+			SDL_Quit();
+			return 1;
+		}
+		AddElementDecor(play);
+	}
 	if (level == 1)
 	{
-		Decors ciel = { { 0, 0 , 1000.0f, 700.0f }, LoadTexture(renderer, "ciel.png"), 0.30 };
+		Decors ciel = { { 0, 0 , 1000.0f, 700.0f }, LoadTexture(renderer, "ciel.png"), 0.30f };
 		if (!ciel.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);
@@ -54,7 +81,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 		}
 		AddElementDecor(ciel);
 
-		Decors ciel2 = { { 1000.0f, 0 , 1000.0f, 700.0f }, LoadTexture(renderer, "ciel.png"), 0.30 };
+		Decors ciel2 = { { 1000.0f, 0 , 1000.0f, 700.0f }, LoadTexture(renderer, "ciel.png"), 0.30f };
 		if (!ciel2.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);
@@ -63,7 +90,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 		}
 		AddElementDecor(ciel2);
 
-		Decors toit = { { 0, 300.0f , 1000.0f, 300.0f }, LoadTexture(renderer, "toit.jpg"), 1 };
+		Decors toit = { { 0, 300.0f , 1000.0f, 300.0f }, LoadTexture(renderer, "toit.jpg"), 1.0f };
 		if (!toit.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);
@@ -72,7 +99,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 		}
 		AddElementDecor(toit);
 
-		Decors toit2 = { { 1000.0f, 300.0f, 1000.0f, 300.0f }, LoadTexture(renderer, "toit.jpg"), 1 };
+		Decors toit2 = { { 1000.0f, 300.0f, 1000.0f, 300.0f }, LoadTexture(renderer, "toit.jpg"), 1.0f };
 		if (!toit2.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);

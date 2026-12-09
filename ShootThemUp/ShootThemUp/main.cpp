@@ -9,15 +9,8 @@
 #include "display.hpp"
 #include "levelManager.hpp"
 #include "utilities.h"
-#include "player.h"
-#include "bullet_player.h"
-#include "bomb.h"
-#include "crawler.h"
-#include "balloon.h"
 
-// Faire le vecteur des décors
-// Dessiner vaguement sur paint les couches de décors (ciel, toit/bâtiments), obstacles (pour faire collisions faut qu'ils soient différents))
-// Faire le système de 
+// mettre const float SPEED pour la vitesse, ne changer que le facteur
 
 int main(int argc, char** argv)
 {
@@ -35,11 +28,11 @@ int main(int argc, char** argv)
 	LevelManager& levels = LevelManager::GetInstance();
 	levels.GetLevelFile(window, renderer);
 
-	Uint64 precedent = SDL_GetTicksNS();
+	Uint64 before = SDL_GetTicksNS();
 
-	bool victoire = false;
+	bool victory = false;
 	bool ongoing = true;
-	bool shoot = false;
+	bool menu = true;
 	while (ongoing)
 	{
 		SDL_Event event;
@@ -54,13 +47,18 @@ int main(int argc, char** argv)
 			if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_0)
 			{
 				std::cout << "victory" << std::endl;
-				victoire = true;
+				victory = true;
 			}
 		}
 
 		// Conditions à vérifier à chaque itération
 
-		if (victoire == true)
+		if (menu == true)
+		{
+
+		}
+
+		if (victory == true)
 		{
 			levels.NextLevel();
 
@@ -70,36 +68,21 @@ int main(int argc, char** argv)
 			}
 			levels.ClearElementsDecor();
 			levels.GetLevelFile(window, renderer);
-			victoire = false;
+			victory = false;
 		}
 
-		/* Enemies part */
-		if (enemies.size() != 0)
-		{
-			for (int i = 0;i < enemies.size();++i)
-			{
-				shoot = false;
-				enemies[i]->Move(dt, now, playerRect, shoot);
 
 		// Mouvements and render
-		const Uint64 maintenant = SDL_GetTicksNS();
-		const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
-		precedent = maintenant;
+		const Uint64 now = SDL_GetTicksNS();
+		const float dt = std::min((now - before) / 1.0e9f, 0.05f);
+		before = now;
 
 		for (int i = 0; i < levels.GetElementsDecors().size(); i++)
 		{
 			levels.GetElementsDecors()[i].Move(dt);
 		}
-		if (enemies.size() != 0)
-		{
-			for (int i = 0;i < enemies.size();++i)
-			{
-				SDL_FRect currentEnemy = enemies[i]->GetForm();
-				SDL_SetRenderDrawColor(renderer, 126, 31, 53, 255);
-				SDL_RenderFillRect(renderer, &currentEnemy);
-			}
-		}
 
+		UpdateCurrentEnemies(levels, dt);
 		Display(renderer, levels);
 
 	}
@@ -161,4 +144,26 @@ if (projectiles.size() != 0)
 		SDL_SetRenderDrawColor(renderer, 56, 78, 151, 255);
 		SDL_RenderFillRect(renderer, &currentProjectile);
 	}
-}*/
+}
+
+		/ Enemies part 
+if (enemies.size() != 0)
+{
+	for (int i = 0;i < enemies.size();++i)
+	{
+		shoot = false;
+		enemies[i]->Move(dt, now, playerRect, shoot);
+
+*
+
+		if (enemies.size() != 0)
+		{
+			for (int i = 0;i < enemies.size();++i)
+			{
+				SDL_FRect currentEnemy = enemies[i]->GetForm();
+				SDL_SetRenderDrawColor(renderer, 126, 31, 53, 255);
+				SDL_RenderFillRect(renderer, &currentEnemy);
+			}
+		}
+
+*/
