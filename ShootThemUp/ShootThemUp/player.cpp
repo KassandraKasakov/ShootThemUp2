@@ -1,0 +1,60 @@
+#include "player.h"
+#include "utilities.h"
+#include <cmath>
+#include <algorithm>
+
+Player::Player()
+{
+	SetSize(50.0f, 100.0f);
+	SetPos(475.0f, 325.0f);
+	SetSpeed(240.0f);
+}
+
+/*===========================================================================================*/
+
+void Player::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+{
+	// Get dx and dy with keyboard inpuuts
+	const bool* keys = SDL_GetKeyboardState(nullptr);
+	int dx = keys[SDL_SCANCODE_D] - keys[SDL_SCANCODE_A];
+	int dy = keys[SDL_SCANCODE_S] - keys[SDL_SCANCODE_W];
+
+	player = GetForm();
+
+	// Calculate the new position
+	const float length = static_cast<float>(std::sqrt(dx * dx + dy * dy));
+	if (length > 0.0f) {
+		player.x += dx / length * GetSpeed() * dt;
+		player.y += dy / length * GetSpeed() * dt;
+	}
+	// Clamp the player in the bounding box
+	player.x = std::clamp(player.x, 0.0f, WINDOW_WIDTH - player.w);
+	player.y = std::clamp(player.y, 0.0f, WINDOW_HEIGHT - player.h);
+
+	SetPos(player.x, player.y);
+}
+
+void Player::Shoot(int& dx, int& dy)
+{
+	if (DelayGestion())
+	{
+		// Get shoot dx and dy with keyboard inpuuts
+		const bool* keys = SDL_GetKeyboardState(nullptr);
+		int sDx = keys[SDL_SCANCODE_RIGHT] - keys[SDL_SCANCODE_LEFT];
+		int sDy = keys[SDL_SCANCODE_DOWN] - keys[SDL_SCANCODE_UP];
+
+		dx = sDx;
+		dy = sDy;
+	}
+}
+
+bool Player::DelayGestion()
+{
+	if (delay == 32)
+	{
+		delay = 0;
+		return true;
+	}
+	delay++;
+	return false;
+}

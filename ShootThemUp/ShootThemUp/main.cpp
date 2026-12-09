@@ -1,51 +1,159 @@
-#define SDL_MAIN_USE_CALLBACKS 1
 #include <SDL3/SDL.h>
-#include <SDL3_image/SDL_image.h>
 #include <SDL3/SDL_main.h>
+#include <SDL3_image/SDL_image.h>
+#include <algorithm>
+#include <cmath>
+#include <vector>
 
-static SDL_Window* window = NULL;
-static SDL_Renderer* renderer = NULL;
+#include "utilities.h"
+#include "player.h"
+#include "bullet_player.h"
+#include "bomb.h"
+#include "crawler.h"
+#include "balloon.h"
 
-SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
+
+int main(int argc, char** argv)
 {
-    /* Create the window */
-    if (!SDL_CreateWindowAndRenderer("Hello World", 800, 600, SDL_WINDOW_RESIZABLE, &window, &renderer)) {
-        SDL_Log("Couldn't create window and renderer: %s", SDL_GetError());
-        return SDL_APP_FAILURE;
-    }
-    return SDL_APP_CONTINUE;
-}
+	int score = 0;
 
-SDL_AppResult SDL_AppEvent(void* appstate, SDL_Event* event)
-{
-    if (event->type == SDL_EVENT_QUIT) {
-    }
-    return SDL_APP_CONTINUE;
-}
+	SDL_Window* window;
+	SDL_Renderer* renderer;
+	SDL_CreateWindowAndRenderer("Mr. Moneypoly", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE, &window, &renderer);
 
-SDL_AppResult SDL_AppIterate(void* appstate)
-{
-    const char* message = "Hello World!";
-    int w = 0, h = 0;
-    float x, y;
-    const float scale = 4.0f;
+	Player player;
 
-    /* Center the message and scale it up */
-    SDL_GetCurrentRenderOutputSize(renderer, &w, &h);
-    SDL_SetRenderScale(renderer, scale, scale);
-    x = ((w / scale) - SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE * SDL_strlen(message)) / 2;
-    y = ((h / scale) - SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE) / 2;
+	std::vector<Projectile*> projectiles;
 
-    /* Draw the message */
-    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-    SDL_RenderClear(renderer);
-    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-    SDL_RenderDebugText(renderer, x, y, message);
-    SDL_RenderPresent(renderer);
+	std::vector<Enemy*> enemies;
+	enemies.push_back(new Balloon());
+	enemies.push_back(new Crawler());
 
-    return SDL_APP_CONTINUE;
-}
+	Uint64 lastTick = SDL_GetTicksNS();
 
-void SDL_AppQuit(void* appstate, SDL_AppResult result)
-{
+
+	bool victoire = false;
+	bool ongoing = true;
+	bool shoot = false;
+	while (ongoing)
+	{
+		SDL_Event event;
+
+		while (SDL_PollEvent(&event))
+		{
+			if (event.type == SDL_EVENT_QUIT)
+			{
+				ongoing = false;
+			}
+		}
+		const Uint64 now = SDL_GetTicksNS();
+		const float dt = std::min((now - lastTick) / 1.0e9f, 0.05f);
+
+		/* Player part */
+		player.Move(dt, now, {0, 0, 0, 0}, shoot);
+		SDL_FRect playerRect = player.GetForm();
+
+		// Shooting system (create a projectile )
+		int sDx = 0;
+		int sDy = 0;
+		player.Shoot(sDx, sDy);
+		if ((sDx and sDy) or (sDx xor sDy))
+		{
+			projectiles.push_back(new Bullet_player(sDx, sDy, playerRect));
+		}
+
+		/* Projectile part */
+		if (projectiles.size() != 0)
+		{
+			for (int i = 0;i < projectiles.size();++i)
+			{
+				projectiles[i]->Move(dt, now, playerRect, shoot);
+
+				// Despawn when out of map
+				if (projectiles[i]->IsOutsideMap())
+				{
+					projectiles.erase(projectiles.begin() + i);
+				}
+
+				// Contact system (Damage an entity, and kill it if necessary)
+				else if (projectiles[i]->Contact(enemies))
+				{
+					projectiles.erase(projectiles.begin() + i);
+				}
+
+				// Bomb control
+				else if (projectiles[i]->GetBomb())
+				{
+					if (projectiles[i]->BombExplode(dt, player))
+					{
+						projectiles.erase(projectiles.begin() + i);
+					}
+				}
+			}
+		}
+
+		/* Enemies part */
+		if (enemies.size() != 0)
+		{
+			for (int i = 0;i < enemies.size();++i)
+			{
+				shoot = false;
+				enemies[i]->Move(dt, now, playerRect, shoot);
+
+				// Despawn when out of map
+				if (enemies[i]->IsOutsideMap())
+				{
+					enemies.erase(enemies.begin() + i);
+				}
+
+				// Shooting system (create a proper projectile)
+				if (shoot)
+				{
+					if (enemies[i]->GetType() == "Balloon")
+					{
+						projectiles.push_back(new Bomb(0, 1, enemies[i]->GetForm()));
+					}
+				}
+
+			}
+		}
+
+		lastTick = now;
+
+		SDL_SetRenderDrawColor(renderer, 162, 158, 105, 255);
+		SDL_RenderClear(renderer);
+
+		SDL_SetRenderDrawColor(renderer, 155, 108, 94, 255);
+		SDL_RenderFillRect(renderer, &playerRect);
+
+		if (projectiles.size() != 0)
+		{
+			for (int i = 0;i < projectiles.size();++i)
+			{
+				SDL_FRect currentProjectile = projectiles[i]->GetForm();
+				SDL_SetRenderDrawColor(renderer, 56, 78, 151, 255);
+				SDL_RenderFillRect(renderer, &currentProjectile);
+			}
+		}
+		if (enemies.size() != 0)
+		{
+			for (int i = 0;i < enemies.size();++i)
+			{
+				SDL_FRect currentEnemy = enemies[i]->GetForm();
+				SDL_SetRenderDrawColor(renderer, 126, 31, 53, 255);
+				SDL_RenderFillRect(renderer, &currentEnemy);
+			}
+		}
+
+
+		SDL_RenderPresent(renderer);
+		SDL_Delay(12);
+
+	}
+	SDL_DestroyRenderer(renderer);
+	SDL_DestroyWindow(window);
+
+	SDL_Quit();
+
+	return 0;
 }
