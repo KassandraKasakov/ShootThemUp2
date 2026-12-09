@@ -15,6 +15,16 @@ int Entity::GetHealth()
     return health;
 }
 
+bool Entity::LoseHealth()
+{
+    health--;
+    if (health == 0)
+    {
+        return true;
+    }
+    return false;
+}
+
 void Entity::SetSize(float width, float height)
 {
     form.w = width;
@@ -47,6 +57,16 @@ void Entity::SetSpeed(float newSpeed)
 float Entity::GetSpeed()
 {
     return speed;
+}
+
+void Entity::SetTime(float newTime)
+{
+    time = newTime;
+}
+
+float Entity::GetTime()
+{
+    return time;
 }
 
 void Entity::SetTexture(SDL_Texture* newTexture)

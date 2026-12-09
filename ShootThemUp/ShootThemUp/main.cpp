@@ -8,6 +8,12 @@
 #include "decors.hpp"
 #include "display.hpp"
 #include "levelManager.hpp"
+#include "utilities.h"
+#include "player.h"
+#include "bullet_player.h"
+#include "bomb.h"
+#include "crawler.h"
+#include "balloon.h"
 
 // Faire le vecteur des décors
 // Dessiner vaguement sur paint les couches de décors (ciel, toit/bâtiments), obstacles (pour faire collisions faut qu'ils soient différents))
@@ -33,6 +39,7 @@ int main(int argc, char** argv)
 
 	bool victoire = false;
 	bool ongoing = true;
+	bool shoot = false;
 	while (ongoing)
 	{
 		SDL_Event event;
@@ -66,6 +73,13 @@ int main(int argc, char** argv)
 			victoire = false;
 		}
 
+		/* Enemies part */
+		if (enemies.size() != 0)
+		{
+			for (int i = 0;i < enemies.size();++i)
+			{
+				shoot = false;
+				enemies[i]->Move(dt, now, playerRect, shoot);
 
 		// Mouvements and render
 		const Uint64 maintenant = SDL_GetTicksNS();
@@ -76,7 +90,15 @@ int main(int argc, char** argv)
 		{
 			levels.GetElementsDecors()[i].Move(dt);
 		}
-
+		if (enemies.size() != 0)
+		{
+			for (int i = 0;i < enemies.size();++i)
+			{
+				SDL_FRect currentEnemy = enemies[i]->GetForm();
+				SDL_SetRenderDrawColor(renderer, 126, 31, 53, 255);
+				SDL_RenderFillRect(renderer, &currentEnemy);
+			}
+		}
 
 		Display(renderer, levels);
 
