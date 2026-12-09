@@ -8,9 +8,11 @@
 #include "utilities.h"
 #include "player.h"
 #include "bullet_player.h"
+#include "bullet_enemy.h"
 #include "bomb.h"
 #include "crawler.h"
 #include "balloon.h"
+#include "window.h"
 
 
 int main(int argc, char** argv)
@@ -28,6 +30,7 @@ int main(int argc, char** argv)
 	std::vector<Enemy*> enemies;
 	enemies.push_back(new Balloon());
 	enemies.push_back(new Crawler());
+	enemies.push_back(new Window());
 
 	Uint64 lastTick = SDL_GetTicksNS();
 
@@ -62,6 +65,15 @@ int main(int argc, char** argv)
 			projectiles.push_back(new Bullet_player(sDx, sDy, playerRect));
 		}
 
+		// Death
+		if (player.GetHealth() == 0)
+		{
+			ongoing = false;
+		}
+
+
+
+
 		/* Projectile part */
 		if (projectiles.size() != 0)
 		{
@@ -76,7 +88,7 @@ int main(int argc, char** argv)
 				}
 
 				// Contact system (Damage an entity, and kill it if necessary)
-				else if (projectiles[i]->Contact(enemies))
+				else if (projectiles[i]->Contact(enemies, player))
 				{
 					projectiles.erase(projectiles.begin() + i);
 				}
@@ -112,6 +124,10 @@ int main(int argc, char** argv)
 					if (enemies[i]->GetType() == "Balloon")
 					{
 						projectiles.push_back(new Bomb(0, 1, enemies[i]->GetForm()));
+					}
+					else if (enemies[i]->GetType() == "Window")
+					{
+						projectiles.push_back(new Bullet_enemy(0, -1, enemies[i]->GetForm()));
 					}
 				}
 

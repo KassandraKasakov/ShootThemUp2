@@ -19,8 +19,11 @@ public:
 	/// </summary>
 	/// <param name="ally">True for player, False for enemy</param>
 	void SetTeam(bool ally);
+	/// <returns>True if it's a player projectile, false otherwise</returns>
+	bool GetTeam();
 	/// <param name="bomb">True if it is a bomb, False if not</param>
 	void SetBomb(bool bomb);
+	/// <returns>True if it's a bomb, false otherwise</returns>
 	bool GetBomb();
 
 	/// <summary>
@@ -56,7 +59,8 @@ public:
 	/// Get if the bullet is in contact with an entity.
 	/// </summary>
 	/// <param name="enemies">The vector of enemies</param>
+	/// <param name="player">The player</param>
 	/// <returns>True if an enemy has been removed</returns>
-	bool Contact(std::vector<Enemy*>& enemies);
+	virtual bool Contact(std::vector<Enemy*>& enemies, Player& player);
 };
 

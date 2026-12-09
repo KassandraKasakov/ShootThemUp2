@@ -17,6 +17,11 @@ void Projectile::SetTeam(bool ally)
 	isAlly = ally;
 }
 
+bool Projectile::GetTeam()
+{
+	return isAlly;
+}
+
 void Projectile::SetBomb(bool bomb)
 {
 	isBomb = bomb;
@@ -70,7 +75,7 @@ void Projectile::MoveBomb(const float dt, const float now, SDL_FRect player)
 		// Clamp the player in the bounding box
 		projectile.y = std::clamp(projectile.y, 0.0f, player.y + player.h - projectile.h);
 
-		if (projectile.y == player.y + player.h)
+		if (projectile.y == player.y + player.h - projectile.h)
 		{
 			isFalling = false;
 		}
@@ -105,23 +110,7 @@ bool Projectile::IsOutsideMap()
 
 /*===========================================================================================*/
 
-bool Projectile::Contact(std::vector<Enemy*>& enemies)
+bool Projectile::Contact(std::vector<Enemy*>& enemies, Player& player)
 {
-	if (enemies.size() != 0 and !isBomb)
-	{
-		SDL_FRect projectile = GetForm();
-		for (int i = 0;i < enemies.size();++i)
-		{
-			SDL_FRect currentEnemy = enemies[i]->GetForm();
-			if (SDL_HasRectIntersectionFloat(&projectile, &currentEnemy))
-			{
-				if (enemies[i]->LoseHealth())
-				{
-					enemies.erase(enemies.begin() + i);
-				}
-				return true;
-			}
-		}
-	}
 	return false;
 }

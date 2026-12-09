@@ -157,6 +157,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
   <ItemGroup>
     <ClCompile Include="balloon.cpp" />
     <ClCompile Include="bomb.cpp" />
+    <ClCompile Include="bullet_enemy.cpp" />
     <ClCompile Include="bullet_player.cpp" />
     <ClCompile Include="crawler.cpp" />
     <ClCompile Include="enemy.cpp" />
@@ -165,10 +166,12 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClCompile Include="player.cpp" />
     <ClCompile Include="projectile.cpp" />
     <ClCompile Include="utilities.cpp" />
+    <ClCompile Include="window.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="balloon.h" />
     <ClInclude Include="bomb.h" />
+    <ClInclude Include="bullet_enemy.h" />
     <ClInclude Include="bullet_player.h" />
     <ClInclude Include="crawler.h" />
     <ClInclude Include="enemy.h" />
@@ -176,6 +179,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClInclude Include="player.h" />
     <ClInclude Include="projectile.h" />
     <ClInclude Include="utilities.h" />
+    <ClInclude Include="window.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
