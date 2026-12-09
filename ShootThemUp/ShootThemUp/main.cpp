@@ -21,7 +21,7 @@ int main(int argc, char** argv)
 	SDL_Renderer* renderer;
 	int width_window = 1000;
 	int heigh_window = 700;
-	if (!SDL_CreateWindowAndRenderer("Mr. Moneypoly", 1000, 700, NULL, &window, &renderer))//SDL_WINDOW_FULLSCREEN
+	if (!SDL_CreateWindowAndRenderer("Mr. Moneypoly", WINDOW_WIDTH, WINDOW_HEIGHT, NULL, &window, &renderer))//SDL_WINDOW_FULLSCREEN
 	{
 		return 1;
 	}

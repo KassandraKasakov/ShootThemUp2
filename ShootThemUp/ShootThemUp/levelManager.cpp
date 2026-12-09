@@ -100,6 +100,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 			{
 				if (counter == 0)
 				{
+					
 					if (temp == "0")
 					{
 						enemies.push_back(new Balloon);
