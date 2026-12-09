@@ -4,12 +4,13 @@
 
 Balloon::Balloon()
 {
+	SetType("Balloon");
 	SetSize(125.0f, 200.0f);
 	SetPos(50, -200);
 	SetSpeed(5.0f);
 }
 
-void Balloon::Move(const float dt, const float now, SDL_FRect player)
+void Balloon::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
 {
 	moveTimer += dt;
 	SDL_FRect balloon = GetForm();
@@ -38,7 +39,8 @@ void Balloon::Move(const float dt, const float now, SDL_FRect player)
 		if (bombTimer < 0)
 		{
 			bombsWaiting--;
-			bombTimer = 3.0f;
+			bombTimer = 4.5f;
+			shoot = true;
 		}
 
 		if (bombsWaiting <= 0)
@@ -50,4 +52,15 @@ void Balloon::Move(const float dt, const float now, SDL_FRect player)
 	balloon.y = std::clamp(balloon.y, -balloon.h - 1.0f, 15.0f);
 
 	SetPos(balloon.x, balloon.y);
+}
+
+bool Balloon::IsOutsideMap()
+{
+	SDL_FRect balloon = GetForm();
+
+	if (balloon.y == -balloon.h - 1.0f)
+	{
+		return true;
+	}
+	return false;
 }

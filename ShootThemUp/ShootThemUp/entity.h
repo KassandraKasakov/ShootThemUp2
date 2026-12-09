@@ -1,7 +1,6 @@
 #pragma once
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
-#include "utilities.h"
 
 class Entity
 {
@@ -40,6 +39,6 @@ public:
 	void SetTexture(SDL_Texture* newTexture);
 	SDL_Texture GetTexture();
 
-	virtual void Move(const float dt, const float now, SDL_FRect player) = 0;
+	virtual void Move(const float dt, const float now, SDL_FRect player, bool& shoot) = 0;
 };
 

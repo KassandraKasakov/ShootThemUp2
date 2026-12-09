@@ -1,4 +1,5 @@
 #include "player.h"
+#include "utilities.h"
 #include <cmath>
 #include <algorithm>
 
@@ -11,7 +12,7 @@ Player::Player()
 
 /*===========================================================================================*/
 
-void Player::Move(const float dt, const float now, SDL_FRect player)
+void Player::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
 {
 	// Get dx and dy with keyboard inpuuts
 	const bool* keys = SDL_GetKeyboardState(nullptr);
@@ -27,8 +28,8 @@ void Player::Move(const float dt, const float now, SDL_FRect player)
 		player.y += dy / length * GetSpeed() * dt;
 	}
 	// Clamp the player in the bounding box
-	player.x = std::clamp(player.x, 0.0f, 1000 - player.w);
-	player.y = std::clamp(player.y, 0.0f, 700 - player.h);
+	player.x = std::clamp(player.x, 0.0f, WINDOW_WIDTH - player.w);
+	player.y = std::clamp(player.y, 0.0f, WINDOW_HEIGHT - player.h);
 
 	SetPos(player.x, player.y);
 }

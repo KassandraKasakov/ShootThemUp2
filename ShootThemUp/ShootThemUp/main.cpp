@@ -5,8 +5,10 @@
 #include <cmath>
 #include <vector>
 
+#include "utilities.h"
 #include "player.h"
 #include "bullet_player.h"
+#include "bomb.h"
 #include "crawler.h"
 #include "balloon.h"
 
@@ -17,7 +19,7 @@ int main(int argc, char** argv)
 
 	SDL_Window* window;
 	SDL_Renderer* renderer;
-	SDL_CreateWindowAndRenderer("Mr. Moneypoly", 1000, 700, SDL_WINDOW_RESIZABLE, &window, &renderer);
+	SDL_CreateWindowAndRenderer("Mr. Moneypoly", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE, &window, &renderer);
 
 	Player player;
 
@@ -32,6 +34,7 @@ int main(int argc, char** argv)
 
 	bool victoire = false;
 	bool ongoing = true;
+	bool shoot = false;
 	while (ongoing)
 	{
 		SDL_Event event;
@@ -46,9 +49,11 @@ int main(int argc, char** argv)
 		const Uint64 now = SDL_GetTicksNS();
 		const float dt = std::min((now - lastTick) / 1.0e9f, 0.05f);
 
-		player.Move(dt, now, {0, 0, 0, 0});
+		/* Player part */
+		player.Move(dt, now, {0, 0, 0, 0}, shoot);
 		SDL_FRect playerRect = player.GetForm();
 
+		// Shooting system (create a projectile )
 		int sDx = 0;
 		int sDy = 0;
 		player.Shoot(sDx, sDy);
@@ -57,30 +62,58 @@ int main(int argc, char** argv)
 			projectiles.push_back(new Bullet_player(sDx, sDy, playerRect));
 		}
 
+		/* Projectile part */
 		if (projectiles.size() != 0)
 		{
 			for (int i = 0;i < projectiles.size();++i)
 			{
-				projectiles[i]->Move(dt, now, playerRect);
+				projectiles[i]->Move(dt, now, playerRect, shoot);
+
+				// Despawn when out of map
 				if (projectiles[i]->IsOutsideMap())
 				{
 					projectiles.erase(projectiles.begin() + i);
 				}
+
+				// Contact system (Damage an entity, and kill it if necessary)
 				else if (projectiles[i]->Contact(enemies))
 				{
-
-
 					projectiles.erase(projectiles.begin() + i);
 				}
 
+				// Bomb control
+				else if (projectiles[i]->GetBomb())
+				{
+					if (projectiles[i]->BombExplode(dt, player))
+					{
+						projectiles.erase(projectiles.begin() + i);
+					}
+				}
 			}
 		}
+
+		/* Enemies part */
 		if (enemies.size() != 0)
 		{
 			for (int i = 0;i < enemies.size();++i)
 			{
-				enemies[i]->Move(dt, now, playerRect);
+				shoot = false;
+				enemies[i]->Move(dt, now, playerRect, shoot);
 
+				// Despawn when out of map
+				if (enemies[i]->IsOutsideMap())
+				{
+					enemies.erase(enemies.begin() + i);
+				}
+
+				// Shooting system (create a proper projectile)
+				if (shoot)
+				{
+					if (enemies[i]->GetType() == "Balloon")
+					{
+						projectiles.push_back(new Bomb(0, 1, enemies[i]->GetForm()));
+					}
+				}
 
 			}
 		}

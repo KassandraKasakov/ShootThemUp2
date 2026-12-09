@@ -1,4 +1,5 @@
 #include "projectile.h"
+#include "utilities.h"
 #include <cmath>
 #include <algorithm>
 #include <SDL3/SDL_rect.h>
@@ -7,9 +8,6 @@ Projectile::Projectile(int newDX, int newDY, SDL_FRect entity)
 {
 	dx = newDX;
 	dy = newDY;
-	SetSize(5.0f, 5.0f);
-	SetSpeed(360.0f);
-	SetPos((entity.x + entity.w / 2) - 2.5f, (entity.y + entity.w / 2) - 2.5f);
 }
 
 /*===========================================================================================*/
@@ -24,9 +22,14 @@ void Projectile::SetBomb(bool bomb)
 	isBomb = bomb;
 }
 
+bool Projectile::GetBomb()
+{
+	return isBomb;
+}
+
 /*===========================================================================================*/
 
-void Projectile::Move(const float dt, const float now, SDL_FRect player)
+void Projectile::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
 {
 	if (isBomb)
 	{
@@ -49,8 +52,8 @@ void Projectile::MoveBullet(const float dt, const float now, SDL_FRect player)
 		projectile.y += dy / length * GetSpeed() * dt;
 	}
 	// Clamp the player in the bounding box
-	projectile.x = std::clamp(projectile.x, -projectile.w, 1000 + projectile.w);
-	projectile.y = std::clamp(projectile.y, -projectile.h, 700 + projectile.h);
+	projectile.x = std::clamp(projectile.x, -projectile.w, WINDOW_WIDTH + projectile.w);
+	projectile.y = std::clamp(projectile.y, -projectile.h, WINDOW_HEIGHT + projectile.h);
 
 	SetPos(projectile.x, projectile.y);
 }
@@ -65,7 +68,7 @@ void Projectile::MoveBomb(const float dt, const float now, SDL_FRect player)
 		projectile.y += GetSpeed() * dt;
 
 		// Clamp the player in the bounding box
-		projectile.y = std::clamp(projectile.y, 0.0f, player.y + player.h);
+		projectile.y = std::clamp(projectile.y, 0.0f, player.y + player.h - projectile.h);
 
 		if (projectile.y == player.y + player.h)
 		{
@@ -73,26 +76,38 @@ void Projectile::MoveBomb(const float dt, const float now, SDL_FRect player)
 		}
 
 		SetPos(projectile.x, projectile.y);
+		SetSpeed(GetSpeed() + 7.0f);
 	}
 }
+
+/*===========================================================================================*/
+
+bool Projectile::BombExplode(const float dt, Player& player)
+{
+	return false;
+}
+
+/*===========================================================================================*/
 
 bool Projectile::IsOutsideMap()
 {
 	SDL_FRect projectile = GetForm();
 
 	if (projectile.x == -projectile.w or
-		projectile.x == 1000 + projectile.w or
+		projectile.x == WINDOW_WIDTH + projectile.w or
 		projectile.y == -projectile.h or
-		projectile.y == 700 + projectile.h)
+		projectile.y == WINDOW_HEIGHT + projectile.h)
 	{
 		return true;
 	}
 	return false;
 }
 
+/*===========================================================================================*/
+
 bool Projectile::Contact(std::vector<Enemy*>& enemies)
 {
-	if (enemies.size() != 0)
+	if (enemies.size() != 0 and !isBomb)
 	{
 		SDL_FRect projectile = GetForm();
 		for (int i = 0;i < enemies.size();++i)
