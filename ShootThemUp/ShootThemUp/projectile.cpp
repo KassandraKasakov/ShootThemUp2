@@ -4,7 +4,7 @@
 #include <algorithm>
 #include <SDL3/SDL_rect.h>
 
-Projectile::Projectile(int newDX, int newDY, SDL_FRect entity)
+Projectile::Projectile(float newDX, float newDY, SDL_FRect entity)
 {
 	dx = newDX;
 	dy = newDY;
@@ -15,6 +15,11 @@ Projectile::Projectile(int newDX, int newDY, SDL_FRect entity)
 void Projectile::SetTeam(bool ally)
 {
 	isAlly = ally;
+}
+
+bool Projectile::GetTeam()
+{
+	return isAlly;
 }
 
 void Projectile::SetBomb(bool bomb)
@@ -48,8 +53,8 @@ void Projectile::MoveBullet(const float dt, const float now, SDL_FRect player)
 	// Calculate the new position
 	const float length = static_cast<float>(std::sqrt(dx * dx + dy * dy));
 	if (length > 0.0f) {
-		projectile.x += dx / length * GetSpeed() * dt;
-		projectile.y += dy / length * GetSpeed() * dt;
+		projectile.x += (dx / length) * GetSpeed() * dt;
+		projectile.y += (dy / length) * GetSpeed() * dt;
 	}
 	// Clamp the player in the bounding box
 	projectile.x = std::clamp(projectile.x, -projectile.w, WINDOW_WIDTH + projectile.w);
@@ -70,7 +75,7 @@ void Projectile::MoveBomb(const float dt, const float now, SDL_FRect player)
 		// Clamp the player in the bounding box
 		projectile.y = std::clamp(projectile.y, 0.0f, player.y + player.h - projectile.h);
 
-		if (projectile.y == player.y + player.h)
+		if (projectile.y == player.y + player.h - projectile.h)
 		{
 			isFalling = false;
 		}
@@ -105,23 +110,7 @@ bool Projectile::IsOutsideMap()
 
 /*===========================================================================================*/
 
-bool Projectile::Contact(std::vector<Enemy*>& enemies)
+bool Projectile::Contact(std::vector<Enemy*>& enemies, Player& player)
 {
-	if (enemies.size() != 0 and !isBomb)
-	{
-		SDL_FRect projectile = GetForm();
-		for (int i = 0;i < enemies.size();++i)
-		{
-			SDL_FRect currentEnemy = enemies[i]->GetForm();
-			if (SDL_HasRectIntersectionFloat(&projectile, &currentEnemy))
-			{
-				if (enemies[i]->LoseHealth())
-				{
-					enemies.erase(enemies.begin() + i);
-				}
-				return true;
-			}
-		}
-	}
 	return false;
 }

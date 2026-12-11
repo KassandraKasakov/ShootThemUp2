@@ -10,8 +10,8 @@ Crawler::Crawler()
 	SetType("Crawler");
 	SetSize(75.0f, 100.0f);
 	SetPos(static_cast<float>(WINDOW_WIDTH), (row * 100.0f) + 210);
-	SetSpeed(50.0f);
-	SetHealth(2);
+	SetSpeed(10.0f);
+	SetHealth(6);
 }
 
 void Crawler::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
@@ -20,6 +20,8 @@ void Crawler::Move(const float dt, const float now, SDL_FRect player, bool& shoo
 
 	// Calculate the new position
 	crawler.x -= GetSpeed() * dt;
+
+	crawler.x -= SPEED * dt;
 	
 	// Clamp the crawler in the bounding box
 	crawler.x = std::clamp(crawler.x, -crawler.w, WINDOW_WIDTH + crawler.w);

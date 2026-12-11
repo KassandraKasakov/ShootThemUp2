@@ -11,9 +11,11 @@
 #include "utilities.h"
 #include "player.h"
 #include "bullet_player.h"
+#include "bullet_enemy.h"
 #include "bomb.h"
 #include "crawler.h"
 #include "balloon.h"
+#include "window.h"
 
 // Faire le vecteur des décors
 // Dessiner vaguement sur paint les couches de décors (ciel, toit/bâtiments), obstacles (pour faire collisions faut qu'ils soient différents))
@@ -25,15 +27,18 @@ int main(int argc, char** argv)
 
 	SDL_Window* window;
 	SDL_Renderer* renderer;
-	int width_window = 1000;
-	int heigh_window = 700;
-	if (!SDL_CreateWindowAndRenderer("Mr. Moneypoly", WINDOW_WIDTH, WINDOW_HEIGHT, NULL, &window, &renderer))//SDL_WINDOW_FULLSCREEN
-	{
-		return 1;
-	}
-	
-	LevelManager& levels = LevelManager::GetInstance();
-	levels.GetLevelFile(window, renderer);
+	SDL_CreateWindowAndRenderer("Mr. Moneypoly", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE, &window, &renderer);
+
+	Player player;
+
+	std::vector<Projectile*> projectiles;
+
+	std::vector<Enemy*> enemies;
+	enemies.push_back(new Balloon());
+	enemies.push_back(new Crawler());
+	enemies.push_back(new Window());
+
+	Uint64 lastTick = SDL_GetTicksNS();
 
 	Uint64 precedent = SDL_GetTicksNS();
 
@@ -58,15 +63,44 @@ int main(int argc, char** argv)
 			}
 		}
 
-		// Conditions à vérifier à chaque itération
+		// Death
+		if (player.GetHealth() == 0)
+		{
+			ongoing = false;
+		}
 
-		if (victoire == true)
+
+
+
+		/* Projectile part */
+		if (projectiles.size() != 0)
 		{
 			levels.NextLevel();
 
 			if (levels.GetLevel() > 3)
 			{
-				return 0;
+				projectiles[i]->Move(dt, now, playerRect, shoot);
+
+				// Despawn when out of map
+				if (projectiles[i]->IsOutsideMap())
+				{
+					projectiles.erase(projectiles.begin() + i);
+				}
+
+				// Contact system (Damage an entity, and kill it if necessary)
+				else if (projectiles[i]->Contact(enemies, player))
+				{
+					projectiles.erase(projectiles.begin() + i);
+				}
+
+				// Bomb control
+				else if (projectiles[i]->GetBomb())
+				{
+					if (projectiles[i]->BombExplode(dt, player))
+					{
+						projectiles.erase(projectiles.begin() + i);
+					}
+				}
 			}
 			levels.ClearElementsDecor();
 			levels.GetLevelFile(window, renderer);
@@ -81,10 +115,34 @@ int main(int argc, char** argv)
 				shoot = false;
 				enemies[i]->Move(dt, now, playerRect, shoot);
 
-		// Mouvements and render
-		const Uint64 maintenant = SDL_GetTicksNS();
-		const float dt = std::min((maintenant - precedent) / 1.0e9f, 0.05f);
-		precedent = maintenant;
+				// Despawn when out of map
+				if (enemies[i]->IsOutsideMap())
+				{
+					enemies.erase(enemies.begin() + i);
+				}
+
+				// Shooting system (create a proper projectile)
+				if (shoot)
+				{
+					if (enemies[i]->GetType() == "Balloon")
+					{
+						projectiles.push_back(new Bomb(0, 1, enemies[i]->GetForm()));
+					}
+					else if (enemies[i]->GetType() == "Window")
+					{
+
+						float eDx = 0;
+						float eDy = 0;
+						enemies[i]->GetRelativeDir(player, eDx, eDy);
+
+						projectiles.push_back(new Bullet_enemy(eDx, eDy, enemies[i]->GetForm()));
+					}
+				}
+
+			}
+		}
+
+		lastTick = now;
 
 		for (int i = 0; i < levels.GetElementsDecors().size(); i++)
 		{
