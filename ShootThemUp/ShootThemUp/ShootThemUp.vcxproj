@@ -162,6 +162,9 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClCompile Include="crawler.cpp" />
     <ClCompile Include="enemy.cpp" />
     <ClCompile Include="entity.cpp" />
+    <ClCompile Include="display.cpp" />
+    <ClCompile Include="decors.cpp" />
+    <ClCompile Include="levelManager.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="player.cpp" />
     <ClCompile Include="projectile.cpp" />
@@ -180,6 +183,11 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClInclude Include="projectile.h" />
     <ClInclude Include="utilities.h" />
     <ClInclude Include="window.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="display.hpp" />
+    <ClInclude Include="decors.hpp" />
+    <ClInclude Include="levelManager.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
