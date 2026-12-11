@@ -5,8 +5,8 @@
 Balloon::Balloon()
 {
 	SetType("Balloon");
-	SetSize(125.0f, 200.0f);
-	SetPos(50, -200);
+	SetSize(160.0f, 160.0f);
+	SetPos(50, -160);
 	SetSpeed(5.0f);
 	SetHealth(2);
 }

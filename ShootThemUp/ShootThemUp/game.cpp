@@ -8,7 +8,9 @@
 #include "levelManager.hpp"
 #include "utilities.h"
 #include "bullet_player.h"
+#include "bullet_enemy.h"
 #include "game.hpp"
+#include "bomb.h"
 
 void Game::UpdateVectorCurrentEnemies(LevelManager& levels, float time)
 {
@@ -32,13 +34,55 @@ void Game::AddCurrentEnemy(Enemy* enemy)
 	current_enemies.push_back(enemy);
 }
 
-void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, SDL_FRect player, bool& shoot)
+void Game::ClearCurrentEnemy()
+{
+	if (GetCurrentEnemies().size() >= 1)
+	{
+		for (int i = current_enemies.size(); i >= 0; i--)
+		{
+			current_enemies.erase(current_enemies.begin() + i);
+		}
+	}
+}
+
+void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, Player player, bool& shoot)
 {
 	if (GetCurrentEnemies().size() >= 1)
 	{
 		for (int i = 0; i < GetCurrentEnemies().size() - 1; i++)
 		{
-			GetCurrentEnemies()[i]->Move(dt, now, player, shoot);
+			shoot = false;
+
+			current_enemies[i]->Move(dt, now, player.GetForm(), shoot);
+
+			// Crawler attack
+			//if (current_enemies[i]->GetType() == "Crawler")
+			//{
+			//	current_enemies[i]->CrawlerAttack(player);
+			//}
+
+			// Shooting system (create a proper projectile)
+			
+			if (shoot)
+			{
+				if (current_enemies[i]->GetType() == "Balloon")
+				{
+					projectiles.push_back(new Bomb(0, 1, current_enemies[i]->GetForm()));
+				}
+				else if (current_enemies[i]->GetType() == "Window")
+				{
+					float eDx = 0;
+					float eDy = 0;
+					current_enemies[i]->GetRelativeDir(player, eDx, eDy);
+					
+					projectiles.push_back(new Bullet_enemy(eDx, eDy, current_enemies[i]->GetForm()));
+				}
+			}
+
+			if (GetCurrentEnemies()[i]->IsOutsideMap())
+			{
+				current_enemies.erase(current_enemies.begin() + i);
+			}
 		}
 	}
 }
@@ -101,29 +145,12 @@ Game& Game::GetInstance()
 				std::cout << "victory" << std::endl;
 				victory = true;
 			}
-			if (event.type == SDL_EVENT_KEY_DOWN)
+			if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_SPACE && levels.GetLevel() == 0)
 			{
-				if (event.key.scancode == SDL_SCANCODE_RIGHT)
-				{
-					sDx = 1;
-				}
-				else if (event.key.scancode == SDL_SCANCODE_DOWN)
-				{
-					sDy = 1;
-				}
-				
-				else if (event.key.scancode == SDL_SCANCODE_UP)
-				{
-					sDy = -1;
-				}
-				else if (event.key.scancode == SDL_SCANCODE_LEFT)
-				{
-					sDx = -1;
-				}
-				instance.player.Shoot(sDx, sDy);
+				victory = true;
 			}
 		}
-
+		instance.player.Shoot(sDx, sDy);
 
 		const Uint64 now = SDL_GetTicksNS();
 		const float dt = std::min((now - before) / 1.0e9f, 0.05f);
@@ -148,12 +175,11 @@ Game& Game::GetInstance()
 			for (int i = instance.projectiles.size()-1; i >=0 ; --i)
 			{
 				instance.projectiles[i]->Move(dt, now, instance.player.GetForm(), shoot);
-				if (instance.projectiles[i]->IsOutsideMap())
+
+				if (instance.projectiles[i]->Contact(instance.current_enemies, instance.player) || instance.projectiles[i]->IsOutsideMap())
 				{
 					instance.projectiles.erase(instance.projectiles.begin() + i);
 				}
-
-				instance.projectiles[i]->Contact(instance.current_enemies);
 			}
 		}
 
@@ -163,12 +189,17 @@ Game& Game::GetInstance()
 
 			if (levels.GetLevel() > 3)
 			{
+				ongoing = false;
 				return instance;
 			}
-			levels.ClearElementsDecor();
-			levels.GetLevelFile(window, renderer);
-			time = 0.0f;
-			victory = false;
+			else
+			{
+				levels.ClearElementsDecor();
+				levels.ClearEnemies();
+				levels.GetLevelFile(window, renderer);
+				time = 0.0f;
+				victory = false;
+			}
 		}
 
 
@@ -182,7 +213,7 @@ Game& Game::GetInstance()
 		}
 
 		instance.UpdateVectorCurrentEnemies(levels, time);
-		instance.MoveCurrentEnnemies(levels, dt, now, instance.player.GetForm(), shoot);
+		instance.MoveCurrentEnnemies(levels, dt, now, instance.player, shoot);
 		Display(renderer, levels, instance);
 
 
@@ -196,6 +227,8 @@ Game& Game::GetInstance()
 	{
 		SDL_DestroyTexture(levels.GetElementsDecors()[i].texture);
 	}
+
+	//SDL_DestroyTexture(instance.player.GetTexture());
 
 	/*
 	//for (int i = 0; i < levels.GetEnemies().size(); i++)
