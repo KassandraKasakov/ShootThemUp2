@@ -21,8 +21,8 @@ void Enemy::GetRelativeDir(Player player, float& dx, float& dy)
 	SDL_FRect entity = GetForm();
 	SDL_FRect playerRect = player.GetForm();
 
-	float xStep = playerRect.x - entity.x;
-	float yStep = playerRect.y - entity.y;
+	float xStep = (playerRect.x + (playerRect.w / 2)) - (entity.x + (entity.w / 2));
+	float yStep = (playerRect.y + playerRect.h) - (entity.y + entity.h);
 
 	const float length = std::sqrt(xStep * xStep + yStep * yStep);
 
@@ -35,6 +35,11 @@ void Enemy::GetRelativeDir(Player player, float& dx, float& dy)
 }
 
 void Enemy::CrawlerAttack(Player& player)
+{
+	return;
+}
+
+void Enemy::SetDxDy(float newDx, float newDy)
 {
 	return;
 }

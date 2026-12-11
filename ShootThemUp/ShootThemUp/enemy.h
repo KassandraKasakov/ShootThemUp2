@@ -23,5 +23,7 @@ public:
 	void GetRelativeDir(Player player, float& dx, float& dy);
 
 	virtual void CrawlerAttack(Player& player);
+
+	virtual void SetDxDy(float newDx, float newDy);
 };
 

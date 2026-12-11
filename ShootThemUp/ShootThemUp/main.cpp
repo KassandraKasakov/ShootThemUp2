@@ -13,6 +13,7 @@
 #include "crawler.h"
 #include "balloon.h"
 #include "window.h"
+#include "m_moneypoly.h"
 
 
 int main(int argc, char** argv)
@@ -28,9 +29,7 @@ int main(int argc, char** argv)
 	std::vector<Projectile*> projectiles;
 
 	std::vector<Enemy*> enemies;
-	enemies.push_back(new Balloon());
-	enemies.push_back(new Crawler());
-	enemies.push_back(new Window());
+	enemies.push_back(new Mr_Moneypoly());
 
 	Uint64 lastTick = SDL_GetTicksNS();
 
@@ -110,6 +109,14 @@ int main(int argc, char** argv)
 			for (int i = 0;i < enemies.size();++i)
 			{
 				shoot = false;
+				if (enemies[i]->GetType() == "Moneypoly")
+				{
+					float eDx = 0;
+					float eDy = 0;
+					enemies[i]->GetRelativeDir(player, eDx, eDy);
+					enemies[i]->SetDxDy(eDx, eDy);
+				}
+
 				enemies[i]->Move(dt, now, playerRect, shoot);
 
 				// Attack
