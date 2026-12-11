@@ -21,5 +21,7 @@ public:
 	/// <param name="dx">The x-direction</param>
 	/// <param name="dy">The y-direction</param>
 	void GetRelativeDir(Player player, float& dx, float& dy);
+
+	virtual void CrawlerAttack(Player& player);
 };
 

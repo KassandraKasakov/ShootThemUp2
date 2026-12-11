@@ -2,6 +2,7 @@
 #include "utilities.h"
 #include <cmath>
 #include <algorithm>
+#include <iostream>
 
 Crawler::Crawler()
 {
@@ -38,4 +39,29 @@ bool Crawler::IsOutsideMap()
 		return true;
 	}
 	return false;
+}
+
+bool Crawler::DelayGestion()
+{
+	if (delay == 32)
+	{
+		delay = 0;
+		return true;
+	}
+	delay++;
+	return false;
+}
+
+void Crawler::CrawlerAttack(Player& player)
+{
+	if (DelayGestion())
+	{
+		SDL_FRect crawler = GetForm();
+		SDL_FRect playerRect = player.GetForm();
+
+		if (SDL_HasRectIntersectionFloat(&crawler, &playerRect))
+		{
+			player.LoseHealth();
+		}
+	}
 }
