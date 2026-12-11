@@ -1,9 +1,5 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
-#include <SDL3_image/SDL_image.h>
-#include <iostream>
-#include <string>
-#include <vector>
 
 #include "decors.hpp"
 #include "display.hpp"
@@ -16,10 +12,9 @@
 #include "crawler.h"
 #include "balloon.h"
 #include "window.h"
+#include "game.hpp"
 
-// Faire le vecteur des décors
-// Dessiner vaguement sur paint les couches de décors (ciel, toit/bâtiments), obstacles (pour faire collisions faut qu'ils soient différents))
-// Faire le système de 
+// mettre const float SPEED pour la vitesse, ne changer que le facteur
 
 int main(int argc, char** argv)
 {
@@ -178,45 +173,6 @@ int main(int argc, char** argv)
 
 	SDL_Quit();
 
+	Game& game = Game::GetInstance();
 	return 0;
 }
-
-
-/*
-player.Move(dt, { 0, 0, 0, 0 });
-SDL_FRect playerRect = player.GetForm();
-
-int sDx = 0;
-int sDy = 0;
-player.Shoot(sDx, sDy);
-if ((sDx and sDy) or (sDx xor sDy))
-{
-	projectiles.push_back(new Bullet_player(sDx, sDy, playerRect));
-}
-
-if (projectiles.size() != 0)
-{
-	for (int i = 0;i < projectiles.size();++i)
-	{
-		projectiles[i]->Move(dt, playerRect);
-		if (projectiles[i]->IsOutsideMap())
-		{
-			projectiles.erase(projectiles.begin() + i);
-		}
-	}
-}
-
-
-
-SDL_SetRenderDrawColor(renderer, 155, 108, 94, 255);
-SDL_RenderFillRect(renderer, &playerRect);
-
-if (projectiles.size() != 0)
-{
-	for (int i = 0;i < projectiles.size();++i)
-	{
-		SDL_FRect currentProjectile = projectiles[i]->GetForm();
-		SDL_SetRenderDrawColor(renderer, 56, 78, 151, 255);
-		SDL_RenderFillRect(renderer, &currentProjectile);
-	}
-}*/

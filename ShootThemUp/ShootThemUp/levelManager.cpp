@@ -5,6 +5,7 @@
 #include "levelManager.hpp"
 #include "display.hpp"
 #include "crawler.h"
+#include "balloon.h"
 
 void LevelManager::NextLevel()
 {
@@ -31,9 +32,17 @@ std::vector<Enemy*>& LevelManager::GetEnemies()
 	return level_enemies;
 }
 
-std::vector<Enemy*>& LevelManager::GetCurrentEnemies()
+
+void LevelManager::AddEnemy(Enemy* enemy)
 {
-	return current_enemies;
+	level_enemies.push_back(enemy);
+}
+
+
+
+void LevelManager::EraseEnemy(int indice)
+{
+	level_enemies.erase(level_enemies.begin() + indice);
 }
 
 int LevelManager::GetLevel()
@@ -41,43 +50,54 @@ int LevelManager::GetLevel()
 	return level;
 }
 
-int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
+bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 {
+	if (level == 0)
+	{
+		Decors play = { { 0, 0 , 800.0f, 700.0f }, LoadTexture(renderer, "play.jpg")};
+		if (!play.texture) {
+			SDL_DestroyRenderer(renderer);
+			SDL_DestroyWindow(window);
+			SDL_Quit();
+			return false;
+		}
+		AddElementDecor(play);
+	}
 	if (level == 1)
 	{
-		Decors ciel = { { 0, 0 , 1000.0f, 700.0f }, LoadTexture(renderer, "ciel.png"), 0.30 };
+		Decors ciel = { { 0, 0 , 1500.0f, 500.0f }, LoadTexture(renderer, "cime.png"), 0.30f };
 		if (!ciel.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);
 			SDL_Quit();
-			return 1;
+			return false;
 		}
 		AddElementDecor(ciel);
 
-		Decors ciel2 = { { 1000.0f, 0 , 1000.0f, 700.0f }, LoadTexture(renderer, "ciel.png"), 0.30 };
+		Decors ciel2 = { { 1500.0f, 0 , 1500.0f, 500.0f }, LoadTexture(renderer, "cime.png"), 0.30f };
 		if (!ciel2.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);
 			SDL_Quit();
-			return 1;
+			return false;
 		}
 		AddElementDecor(ciel2);
 
-		Decors toit = { { 0, 300.0f , 1000.0f, 300.0f }, LoadTexture(renderer, "toit.jpg"), 1 };
+		Decors toit = { { 0, 300.0f , 1300.0f, 300.0f }, LoadTexture(renderer, "toit.png"), 1.0f };
 		if (!toit.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);
 			SDL_Quit();
-			return 1;
+			return false;
 		}
 		AddElementDecor(toit);
 
-		Decors toit2 = { { 1000.0f, 300.0f, 1000.0f, 300.0f }, LoadTexture(renderer, "toit.jpg"), 1 };
+		Decors toit2 = { { 1300.0f, 300.0f, 1300.0f, 300.0f }, LoadTexture(renderer, "toit.png"), 1.0f };
 		if (!toit2.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);
 			SDL_Quit();
-			return 1;
+			return false;
 		}
 		AddElementDecor(toit2);
 
@@ -88,7 +108,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 		if (!file.is_open())
 		{
 			std::cout << "File not opened" << std::endl;
-			return 1;
+			return false;
 		}
 
 		std::string line;
@@ -110,12 +130,11 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 			{
 				if (counter == 0)
 				{
-					
 					if (temp == "0")
 					{
 						level_enemies.push_back(new Balloon);
 
-						SDL_Texture* texture = LoadTexture(renderer, "ballon.png");
+						SDL_Texture* texture = LoadTexture(renderer, "balloon.png");
 						if (!texture) {
 							SDL_DestroyRenderer(renderer);
 							SDL_DestroyWindow(window);
@@ -123,6 +142,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 							return 1;
 						};
 						level_enemies[i]->SetTexture(texture);
+						level_enemies[i]->SetSize(160.0f, 160.0f);
 					}
 					if (temp == "1")
 					{
@@ -136,6 +156,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 							return 1;
 						};
 						level_enemies[i]->SetTexture(texture);
+						level_enemies[i]->SetSize(150.0f, 150.0f);
 					}
 					counter++;
 				}
@@ -148,6 +169,7 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 				}
 			}
 		}
+		//std::cout << "Ennemis charges : " << level_enemies.size() << std::endl;
 		file.close();
 	}
 
@@ -163,5 +185,5 @@ int LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 		AddElementDecor(test);
 	}
 
-	return 0;
+	return true;
 }

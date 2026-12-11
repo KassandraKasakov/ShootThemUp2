@@ -9,8 +9,6 @@ struct Decors
 
 	float facteur = 0;
 
-	float vitesse = 200.0f;
-
 	/// <summary>
 	/// Move the decor to the left, always, because it's a shoot them up
 	/// </summary>

@@ -4,28 +4,27 @@
 
 #include "decors.hpp"
 #include "enemy.h"
+#include "player.h"
 
 class LevelManager
 {
 	LevelManager()
 	{
-		std::cout << "Created Instance" << std::endl;
+		std::cout << "Created Level Instance" << std::endl;
 	}
-	//LevelManager(const LevelManager&) = delete;
-	//LevelManager& operator=(const LevelManager&) = delete;
+	LevelManager(const LevelManager&) = delete;
+	LevelManager& operator=(const LevelManager&) = delete;
 
 	std::vector<Decors> elements;
 	std::vector<Enemy*> level_enemies;
-
-	std::vector<Enemy*> current_enemies;
 
 	int level = 1;
 
 public :
 	static LevelManager& GetInstance()
 	{
-		static LevelManager instance;
-		return instance;
+		static LevelManager level_instance;
+		return level_instance;
 	}
 
 	void NextLevel();
@@ -35,10 +34,12 @@ public :
 	void ClearElementsDecor();
 
 	std::vector<Enemy*>& GetEnemies();
-	std::vector<Enemy*>& GetCurrentEnemies();
+	
+	void AddEnemy(Enemy* enemy);
+	void EraseEnemy(int indice);
 
 	int GetLevel();
 
-	int GetLevelFile(SDL_Window* window, SDL_Renderer* renderer);
+	bool GetLevelFile(SDL_Window* window, SDL_Renderer* renderer);
 };
 

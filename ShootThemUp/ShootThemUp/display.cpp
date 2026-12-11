@@ -16,7 +16,7 @@ SDL_Texture* LoadTexture(SDL_Renderer* renderer, const char* name) {
 	return image;
 }
 
-bool Display(SDL_Renderer* renderer, LevelManager levels, std::vector<Enemy*>& current_enemies, float time)
+bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game)
 {
 	SDL_RenderClear(renderer);
 
@@ -25,26 +25,29 @@ bool Display(SDL_Renderer* renderer, LevelManager levels, std::vector<Enemy*>& c
 		if (!SDL_RenderTexture(renderer, levels.GetElementsDecors()[i].texture, NULL, &levels.GetElementsDecors()[i].rect)) return false;
 	}
 
-	for (int i = 0; i < current_enemies.size(); i++)
+	for (int i = 0; i < game.GetCurrentEnemies().size(); i++)
 	{
 		// faut que je passe par un new machin
-		if (!SDL_RenderTexture(renderer, &current_enemies[i]->GetTexture(), NULL, &current_enemies[i]->GetForm())) return false;
+		SDL_Texture* texture = game.GetCurrentEnemies()[i]->GetTexture();
+		SDL_FRect form = game.GetCurrentEnemies()[i]->GetForm();
+		if (!SDL_RenderTexture(renderer, texture, NULL, &form)) return false;
+	}
+
+	SDL_FRect form = game.player.GetForm();
+	if (!SDL_RenderTexture(renderer, game.player.GetTexture(), NULL, &form)) return false;
+
+	if (game.projectiles.size() != 0)
+	{
+		for (int i = 0; i < game.projectiles.size(); ++i)
+		{
+			SDL_FRect currentProjectile = game.projectiles[i]->GetForm();
+			SDL_SetRenderDrawColor(renderer, 56, 78, 151, 255);
+			SDL_RenderFillRect(renderer, &currentProjectile);
+		}
 	}
 
 	SDL_RenderPresent(renderer);
 	SDL_Delay(12);
 
 	return true;
-}
-
-std::vector<Enemy*> UpdateCurrentEnemies(std::vector<Enemy*>& enemies, std::vector<Enemy*>& current_enemies)
-{
-	for (int i = 0; i < enemies.size(); i++)
-	{
-		if (enemies[i]->GetTime() == time)
-		{
-			current_enemies.push_back(enemies[i]);
-			enemies.erase(enemies.begin() + i);
-		}
-	}
 }
