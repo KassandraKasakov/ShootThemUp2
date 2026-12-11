@@ -8,6 +8,7 @@ Balloon::Balloon()
 	SetSize(125.0f, 200.0f);
 	SetPos(50, -200);
 	SetSpeed(5.0f);
+	SetHealth(2);
 }
 
 void Balloon::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
