@@ -110,10 +110,10 @@ int main(int argc, char** argv)
 				shoot = false;
 				enemies[i]->Move(dt, now, playerRect, shoot);
 
-				// Despawn when out of map
-				if (enemies[i]->IsOutsideMap())
+				// Attack
+				if (enemies[i]->GetType() == "Crawler")
 				{
-					enemies.erase(enemies.begin() + i);
+					enemies[i]->CrawlerAttack(player);
 				}
 
 				// Shooting system (create a proper projectile)
@@ -125,13 +125,18 @@ int main(int argc, char** argv)
 					}
 					else if (enemies[i]->GetType() == "Window")
 					{
-
 						float eDx = 0;
 						float eDy = 0;
 						enemies[i]->GetRelativeDir(player, eDx, eDy);
 
 						projectiles.push_back(new Bullet_enemy(eDx, eDy, enemies[i]->GetForm()));
 					}
+				}
+
+				// Despawn when out of map
+				if (enemies[i]->IsOutsideMap())
+				{
+					enemies.erase(enemies.begin() + i);
 				}
 
 			}

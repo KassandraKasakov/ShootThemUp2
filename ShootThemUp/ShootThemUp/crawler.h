@@ -1,10 +1,12 @@
 #pragma once
 #include "enemy.h"
+#include "player.h"
 
 class Crawler : public Enemy
 {
 private:
 	int dx = 0;
+	int delay = 0;
 public:
 	Crawler();
 
@@ -16,5 +18,10 @@ public:
 
 	/// <returns>True if out of map, false otherwise</returns>
 	virtual bool IsOutsideMap() override;
+
+	/// <returns>True when the crawler can attack, false otherwise</returns>
+	bool DelayGestion();
+
+	virtual void CrawlerAttack(Player& player) override;
 };
 
