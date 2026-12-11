@@ -3,6 +3,7 @@
 #include <string>
 
 #include "display.hpp"
+#include "levelManager.hpp"
 
 SDL_Texture* LoadTexture(SDL_Renderer* renderer, const char* name) {
 	const char* base = SDL_GetBasePath();
@@ -25,26 +26,30 @@ bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game)
 		if (!SDL_RenderTexture(renderer, levels.GetElementsDecors()[i].texture, NULL, &levels.GetElementsDecors()[i].rect)) return false;
 	}
 
-	for (int i = 0; i < game.GetCurrentEnemies().size(); i++)
+	if (levels.GetLevel() != 0)
 	{
-		// faut que je passe par un new machin
-		SDL_Texture* texture = game.GetCurrentEnemies()[i]->GetTexture();
-		SDL_FRect form = game.GetCurrentEnemies()[i]->GetForm();
-		if (!SDL_RenderTexture(renderer, texture, NULL, &form)) return false;
-	}
-
-	SDL_FRect form = game.player.GetForm();
-	if (!SDL_RenderTexture(renderer, game.player.GetTexture(), NULL, &form)) return false;
-
-	if (game.projectiles.size() != 0)
-	{
-		for (int i = 0; i < game.projectiles.size(); ++i)
+		for (int i = 0; i < game.GetCurrentEnemies().size(); i++)
 		{
-			SDL_FRect currentProjectile = game.projectiles[i]->GetForm();
-			SDL_SetRenderDrawColor(renderer, 56, 78, 151, 255);
-			SDL_RenderFillRect(renderer, &currentProjectile);
+			// faut que je passe par un new machin
+			SDL_Texture* texture = game.GetCurrentEnemies()[i]->GetTexture();
+			SDL_FRect form = game.GetCurrentEnemies()[i]->GetForm();
+			if (!SDL_RenderTexture(renderer, texture, NULL, &form)) return false;
+		}
+
+		SDL_FRect form = game.player.GetForm();
+		if (!SDL_RenderTexture(renderer, game.player.GetTexture(), NULL, &form)) return false;
+
+		if (game.projectiles.size() != 0)
+		{
+			for (int i = 0; i < game.projectiles.size(); ++i)
+			{
+				SDL_FRect currentProjectile = game.projectiles[i]->GetForm();
+				SDL_SetRenderDrawColor(renderer, 56, 78, 151, 255);
+				SDL_RenderFillRect(renderer, &currentProjectile);
+			}
 		}
 	}
+
 
 	SDL_RenderPresent(renderer);
 	SDL_Delay(12);

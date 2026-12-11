@@ -6,6 +6,8 @@
 #include "display.hpp"
 #include "crawler.h"
 #include "balloon.h"
+#include "utilities.h"
+#include "window.h"
 
 void LevelManager::NextLevel()
 {
@@ -45,6 +47,17 @@ void LevelManager::EraseEnemy(int indice)
 	level_enemies.erase(level_enemies.begin() + indice);
 }
 
+void LevelManager::ClearEnemies()
+{
+	if (level_enemies.size() > 0)
+	{
+		for (int i = level_enemies.size(); i >= 0; i--)
+		{
+			EraseEnemy(i);
+		}
+	}
+}
+
 int LevelManager::GetLevel()
 {
 	return level;
@@ -54,7 +67,16 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 {
 	if (level == 0)
 	{
-		Decors play = { { 0, 0 , 800.0f, 700.0f }, LoadTexture(renderer, "play.jpg")};
+		Decors fond = { { 0, 0 , WINDOW_WIDTH, WINDOW_HEIGHT }, LoadTexture(renderer, "fond.jpg") };
+		if (!fond.texture) {
+			SDL_DestroyRenderer(renderer);
+			SDL_DestroyWindow(window);
+			SDL_Quit();
+			return false;
+		}
+		AddElementDecor(fond);
+
+		Decors play = { { WINDOW_WIDTH/2 - 150.0f, WINDOW_HEIGHT/2-100.0f , 300.0f, 200.0f }, LoadTexture(renderer, "play.jpg")};
 		if (!play.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);
@@ -130,34 +152,45 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 			{
 				if (counter == 0)
 				{
+					SDL_Texture* texture = NULL;
 					if (temp == "0")
 					{
 						level_enemies.push_back(new Balloon);
-
-						SDL_Texture* texture = LoadTexture(renderer, "balloon.png");
+						texture = LoadTexture(renderer, "balloon.png");
 						if (!texture) {
 							SDL_DestroyRenderer(renderer);
 							SDL_DestroyWindow(window);
 							SDL_Quit();
-							return 1;
+							return false;
 						};
 						level_enemies[i]->SetTexture(texture);
-						level_enemies[i]->SetSize(160.0f, 160.0f);
 					}
 					if (temp == "1")
 					{
 						level_enemies.push_back(new Crawler);
-
-						SDL_Texture* texture = LoadTexture(renderer, "crawler.png");
+						texture = LoadTexture(renderer, "crawler.png");
 						if (!texture) {
 							SDL_DestroyRenderer(renderer);
 							SDL_DestroyWindow(window);
 							SDL_Quit();
-							return 1;
+							return false;
 						};
 						level_enemies[i]->SetTexture(texture);
-						level_enemies[i]->SetSize(150.0f, 150.0f);
 					}
+					if (temp == "2")
+					{
+						level_enemies.push_back(new Window);
+						texture = LoadTexture(renderer, "window.png");
+						if (!texture) {
+							SDL_DestroyRenderer(renderer);
+							SDL_DestroyWindow(window);
+							SDL_Quit();
+							return false;
+						};
+						level_enemies[i]->SetTexture(texture);
+					}
+					
+					//level_enemies[i]->SetTexture(texture);
 					counter++;
 				}
 
@@ -169,7 +202,7 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 				}
 			}
 		}
-		//std::cout << "Ennemis charges : " << level_enemies.size() << std::endl;
+		std::cout << "Ennemis charges : " << level_enemies.size() << std::endl;
 		file.close();
 	}
 

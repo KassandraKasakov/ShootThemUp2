@@ -18,32 +18,7 @@
 
 int main(int argc, char** argv)
 {
-	int score = 0;
-
-	SDL_Window* window;
-	SDL_Renderer* renderer;
-	SDL_CreateWindowAndRenderer("Mr. Moneypoly", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE, &window, &renderer);
-
-	Player player;
-
-	std::vector<Projectile*> projectiles;
-
-	std::vector<Enemy*> enemies;
-	enemies.push_back(new Balloon());
-	enemies.push_back(new Crawler());
-	enemies.push_back(new Window());
-
-	Uint64 lastTick = SDL_GetTicksNS();
-
-	Uint64 precedent = SDL_GetTicksNS();
-
-	bool victoire = false;
-	bool ongoing = true;
-	bool shoot = false;
-	while (ongoing)
-	{
-		SDL_Event event;
-
+	/*
 		// Évènements joueur
 		while (SDL_PollEvent(&event))
 		{
@@ -67,7 +42,7 @@ int main(int argc, char** argv)
 
 
 
-		/* Projectile part */
+		 Projectile part
 		if (projectiles.size() != 0)
 		{
 			levels.NextLevel();
@@ -102,7 +77,7 @@ int main(int argc, char** argv)
 			victoire = false;
 		}
 
-		/* Enemies part */
+		Enemies part
 		if (enemies.size() != 0)
 		{
 			for (int i = 0;i < enemies.size();++i)
@@ -167,16 +142,21 @@ int main(int argc, char** argv)
 		SDL_DestroyTexture(levels.GetElementsDecors()[i].texture);
 	}
 
-	/*
+	
 	for (int i = 0; i < levels.GetEnemies().size(); i++)
 	{
 		SDL_DestroyTexture(levels.GetEnemies()[i].texture);
-	}*/
+	}
 
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 
 	SDL_Quit();
+
+
+	*/
+
+
 
 	Game& game = Game::GetInstance();
 	return 0;

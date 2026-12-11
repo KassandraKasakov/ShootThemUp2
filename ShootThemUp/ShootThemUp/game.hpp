@@ -5,6 +5,7 @@
 
 #include "projectile.h"
 #include "levelManager.hpp"
+#include "player.h"
 
 class Game {
 
@@ -26,8 +27,8 @@ public :
 	void UpdateVectorCurrentEnemies(LevelManager& levels, float time);
 
 	std::vector<Enemy*>& GetCurrentEnemies();
-
 	void AddCurrentEnemy(Enemy* enemy);
+	void ClearCurrentEnemy();
 
-	void MoveCurrentEnnemies(LevelManager& levels, float dt, float now, SDL_FRect player, bool& shoot);
+	void MoveCurrentEnnemies(LevelManager& levels, float dt, float now, Player player, bool& shoot);
 };
