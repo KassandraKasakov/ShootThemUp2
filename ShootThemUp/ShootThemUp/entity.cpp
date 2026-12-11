@@ -74,9 +74,9 @@ void Entity::SetTexture(SDL_Texture* newTexture)
     texture = newTexture;
 }
 
-SDL_Texture Entity::GetTexture()
+SDL_Texture* Entity::GetTexture()
 {
-    return *texture;
+    return texture;
 }
 
 /*===========================================================================================*/

@@ -1,0 +1,33 @@
+#pragma once
+
+#include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
+
+#include "projectile.h"
+#include "levelManager.hpp"
+
+class Game {
+
+	Game()
+	{
+		std::cout << "Created Instance" << std::endl;
+	}
+	Game(const Game&) = delete;
+	Game& operator=(const Game&) = delete;
+
+public : 
+	static Game& GetInstance();
+
+	Player player;
+
+	std::vector<Enemy*> current_enemies;
+	std::vector<Projectile*> projectiles;
+
+	void UpdateVectorCurrentEnemies(LevelManager& levels, float time);
+
+	std::vector<Enemy*>& GetCurrentEnemies();
+
+	void AddCurrentEnemy(Enemy* enemy);
+
+	void MoveCurrentEnnemies(LevelManager& levels, float dt, float now, SDL_FRect player, bool& shoot);
+};
