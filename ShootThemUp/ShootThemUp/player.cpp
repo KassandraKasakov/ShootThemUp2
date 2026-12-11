@@ -8,7 +8,7 @@ Player::Player()
 	SetSize(50.0f, 100.0f);
 	SetPos(475.0f, 325.0f);
 	SetSpeed(240.0f);
-	SetHealth(2);
+	SetHealth(30);
 }
 
 /*===========================================================================================*/
@@ -29,8 +29,9 @@ void Player::Move(const float dt, const float now, SDL_FRect player, bool& shoot
 		player.y += dy / length * GetSpeed() * dt;
 	}
 	// Clamp the player in the bounding box
+
 	player.x = std::clamp(player.x, 0.0f, WINDOW_WIDTH - player.w);
-	player.y = std::clamp(player.y, 0.0f, WINDOW_HEIGHT - player.h);
+	player.y = std::clamp(player.y, MIN_PLAYER_Y - player.h, MAX_PLAYER_Y - player.h);
 
 	SetPos(player.x, player.y);
 }

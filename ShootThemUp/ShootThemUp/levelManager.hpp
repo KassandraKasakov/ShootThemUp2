@@ -18,7 +18,7 @@ class LevelManager
 	std::vector<Decors> elements;
 	std::vector<Enemy*> level_enemies;
 
-	int level = 0;
+	int level = 1;
 
 public :
 	static LevelManager& GetInstance()

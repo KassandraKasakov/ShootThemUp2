@@ -30,5 +30,6 @@ public :
 	void AddCurrentEnemy(Enemy* enemy);
 	void ClearCurrentEnemy();
 
-	void MoveCurrentEnnemies(LevelManager& levels, float dt, float now, Player player, bool& shoot);
+	void MoveCurrentEnnemies(LevelManager& levels, float dt, float now, bool& shoot);
+	void EndLevel(LevelManager& levels, bool& victory);
 };

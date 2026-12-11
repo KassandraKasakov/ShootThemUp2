@@ -208,14 +208,41 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 
 	if (level == 2)
 	{
-		Decors test = { { 0, 0 , 1000.0f, 700.0f }, LoadTexture(renderer, "air-ship.png") };
-		if (!test.texture) {
+		Decors ciel = { { 0, 0 , 1500.0f, 500.0f }, LoadTexture(renderer, "cime.png"), 0.30f };
+		if (!ciel.texture) {
+			SDL_DestroyRenderer(renderer);
+			SDL_DestroyWindow(window);
+			SDL_Quit();
+			return false;
+		}
+		AddElementDecor(ciel);
+
+		Decors ciel2 = { { 1500.0f, 0 , 1500.0f, 500.0f }, LoadTexture(renderer, "cime.png"), 0.30f };
+		if (!ciel2.texture) {
+			SDL_DestroyRenderer(renderer);
+			SDL_DestroyWindow(window);
+			SDL_Quit();
+			return false;
+		}
+		AddElementDecor(ciel2);
+
+		Decors ground = { {0, 300.0f , 1300.0f, 300.0f}, LoadTexture(renderer, "air-ship.png") };
+		if (!ground.texture) {
 			SDL_DestroyRenderer(renderer);
 			SDL_DestroyWindow(window);
 			SDL_Quit();
 			return 1;
 		}
-		AddElementDecor(test);
+		AddElementDecor(ground);
+
+		Decors ground2 = { {0, 300.0f , 1300.0f, 300.0f}, LoadTexture(renderer, "air-ship.png") };
+		if (!ground2.texture) {
+			SDL_DestroyRenderer(renderer);
+			SDL_DestroyWindow(window);
+			SDL_Quit();
+			return 1;
+		}
+		AddElementDecor(ground2);
 	}
 
 	return true;

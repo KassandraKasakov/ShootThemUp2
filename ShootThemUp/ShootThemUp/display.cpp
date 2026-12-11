@@ -19,6 +19,7 @@ SDL_Texture* LoadTexture(SDL_Renderer* renderer, const char* name) {
 
 bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game)
 {
+	SDL_SetRenderDrawColor(renderer, 47, 75, 47, 255);
 	SDL_RenderClear(renderer);
 
 	for (int i = 0; i < levels.GetElementsDecors().size(); i++)

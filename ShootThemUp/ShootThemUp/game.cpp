@@ -45,21 +45,21 @@ void Game::ClearCurrentEnemy()
 	}
 }
 
-void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, Player player, bool& shoot)
+void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, bool& shoot)
 {
 	if (GetCurrentEnemies().size() >= 1)
 	{
-		for (int i = 0; i < GetCurrentEnemies().size() - 1; i++)
+		for (int i = 0; i < GetCurrentEnemies().size(); i++)
 		{
 			shoot = false;
 
 			current_enemies[i]->Move(dt, now, player.GetForm(), shoot);
 
 			// Crawler attack
-			//if (current_enemies[i]->GetType() == "Crawler")
-			//{
-			//	current_enemies[i]->CrawlerAttack(player);
-			//}
+			if (current_enemies[i]->GetType() == "Crawler")
+			{
+				current_enemies[i]->CrawlerAttack(player);
+			}
 
 			// Shooting system (create a proper projectile)
 			
@@ -85,6 +85,15 @@ void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, Player
 			}
 		}
 	}
+}
+
+void Game::EndLevel(LevelManager& levels, bool& victory)
+{
+	if (current_enemies.size() == 0 && levels.GetEnemies().size() == 0 && levels.GetLevel() != 0)
+	{
+		victory = true;
+	}
+	return;
 }
 
 Game& Game::GetInstance()
@@ -117,7 +126,7 @@ Game& Game::GetInstance()
 	}
 	instance.player.SetTexture(texture);
 	instance.player.SetPos(20.0f, 350.0f);
-	instance.player.SetSize(180.0f, 210.0f);
+	instance.player.SetSize(50.0f, 130.0f);
 
 	Uint64 before = SDL_GetTicksNS();
 
@@ -156,6 +165,7 @@ Game& Game::GetInstance()
 		const float dt = std::min((now - before) / 1.0e9f, 0.05f);
 		before = now;
 
+		std::cout << time << std::endl;
 		time += dt;
 
 		// Conditions à vérifier à chaque itération
@@ -164,6 +174,8 @@ Game& Game::GetInstance()
 		//{
 
 		//}*/
+
+		
 
 		if ((sDx and sDy) or (sDx xor sDy))
 		{
@@ -180,8 +192,18 @@ Game& Game::GetInstance()
 				{
 					instance.projectiles.erase(instance.projectiles.begin() + i);
 				}
+
+				else if (instance.projectiles[i]->GetBomb())
+				{
+					if (instance.projectiles[i]->BombExplode(dt, instance.player))
+					{
+						instance.projectiles.erase(instance.projectiles.begin() + i);
+					}
+				}
 			}
 		}
+
+		instance.EndLevel(levels, victory);
 
 		if (victory == true)
 		{
@@ -195,13 +217,17 @@ Game& Game::GetInstance()
 			else
 			{
 				levels.ClearElementsDecor();
-				levels.ClearEnemies();
+				//levels.ClearEnemies();
 				levels.GetLevelFile(window, renderer);
 				time = 0.0f;
 				victory = false;
 			}
 		}
 
+		if (instance.player.GetHealth() == 0)
+		{
+			ongoing = false;
+		}
 
 		// Mouvements player and render
 
@@ -213,7 +239,7 @@ Game& Game::GetInstance()
 		}
 
 		instance.UpdateVectorCurrentEnemies(levels, time);
-		instance.MoveCurrentEnnemies(levels, dt, now, instance.player, shoot);
+		instance.MoveCurrentEnnemies(levels, dt, now, shoot);
 		Display(renderer, levels, instance);
 
 
