@@ -4,6 +4,7 @@
 
 #include "display.hpp"
 #include "levelManager.hpp"
+#include "utilities.h"
 
 SDL_Texture* LoadTexture(SDL_Renderer* renderer, const char* name) {
 	const char* base = SDL_GetBasePath();
@@ -17,14 +18,14 @@ SDL_Texture* LoadTexture(SDL_Renderer* renderer, const char* name) {
 	return image;
 }
 
-bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game)
+bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game, int score)
 {
 	SDL_SetRenderDrawColor(renderer, 47, 75, 47, 255);
 	SDL_RenderClear(renderer);
 
 	for (int i = 0; i < levels.GetElementsDecors().size(); i++)
 	{
-		if (!SDL_RenderTexture(renderer, levels.GetElementsDecors()[i].texture, NULL, &levels.GetElementsDecors()[i].rect)) return false;
+		if (!SDL_RenderTexture(renderer, levels.GetElementsDecors()[i]->GetTexture(), NULL, &levels.GetElementsDecors()[i]->GetRect())) return false;
 	}
 
 	if (levels.GetLevel() != 0)
@@ -49,8 +50,15 @@ bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game)
 				SDL_RenderFillRect(renderer, &currentProjectile);
 			}
 		}
-	}
 
+		SDL_SetRenderScale(renderer, 5.0f, 5.0f );
+		SDL_SetRenderDrawColor(renderer, 255, 190, 190, 255);
+		SDL_RenderDebugTextFormat(renderer, 10, 150, "Score: %d", score);
+
+		SDL_RenderDebugTextFormat(renderer, 200, 150, "Vie: %d", game.player.GetHealth());
+
+		SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+	}
 
 	SDL_RenderPresent(renderer);
 	SDL_Delay(12);

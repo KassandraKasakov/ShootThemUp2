@@ -12,6 +12,13 @@
 #include "game.hpp"
 #include "bomb.h"
 
+// changement de level (prendre des sprites au hasard)
+// afficher score et vie
+// fuite de mémoire
+// améliorer levelManager pour clea la récup des textures
+
+// bonus : barre de vie dynamique (image * vie, l'image étant des coeurs, donc le côté gauche diminue)
+
 void Game::UpdateVectorCurrentEnemies(LevelManager& levels, float time)
 {
 	for (int i = levels.GetEnemies().size(); i > 0; i--)
@@ -103,7 +110,6 @@ Game& Game::GetInstance()
 	SDL_Window* window;
 	SDL_Renderer* renderer;
 
-	int score = 0;
 
 	if (!SDL_CreateWindowAndRenderer("Mr. Moneypoly", WINDOW_WIDTH, WINDOW_HEIGHT, NULL, &window, &renderer))//SDL_WINDOW_FULLSCREEN
 	{
@@ -130,6 +136,8 @@ Game& Game::GetInstance()
 
 	Uint64 before = SDL_GetTicksNS();
 
+
+	int score = 0;
 	bool victory = false;
 	bool ongoing = true;
 	//bool menu = true;
@@ -240,13 +248,12 @@ Game& Game::GetInstance()
 
 		instance.UpdateVectorCurrentEnemies(levels, time);
 		instance.MoveCurrentEnnemies(levels, dt, now, shoot);
-		Display(renderer, levels, instance);
+		Display(renderer, levels, instance, score);
 
 
 		sDx = 0;
 		sDy = 0;
 		shoot = false;
-
 	}
 
 	for (int i = 0; i < levels.GetElementsDecors().size(); i++)

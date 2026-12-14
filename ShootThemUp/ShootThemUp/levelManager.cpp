@@ -1,6 +1,7 @@
 #include <fstream>
 #include <string>
 #include <sstream>
+#include <string>
 
 #include "levelManager.hpp"
 #include "display.hpp"
@@ -14,19 +15,19 @@ void LevelManager::NextLevel()
 	level++;
 }
 
-void LevelManager::AddElementDecor(Decors element)
+void LevelManager::AddElmtDecor(Decors* element)
 {
-	elements.push_back(element);
+	decors_elmts.push_back(element);
 }
 
-std::vector<Decors>& LevelManager::GetElementsDecors()
+std::vector<Decors*>& LevelManager::GetElementsDecors()
 {
-	return elements;
+	return decors_elmts;
 }
 
 void LevelManager::ClearElementsDecor()
 {
-	elements.clear();
+	decors_elmts.clear();
 }
 
 std::vector<Enemy*>& LevelManager::GetEnemies()
@@ -39,8 +40,6 @@ void LevelManager::AddEnemy(Enemy* enemy)
 {
 	level_enemies.push_back(enemy);
 }
-
-
 
 void LevelManager::EraseEnemy(int indice)
 {
@@ -67,62 +66,39 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 {
 	if (level == 0)
 	{
-		Decors fond = { { 0, 0 , WINDOW_WIDTH, WINDOW_HEIGHT }, LoadTexture(renderer, "fond.jpg") };
-		if (!fond.texture) {
-			SDL_DestroyRenderer(renderer);
-			SDL_DestroyWindow(window);
-			SDL_Quit();
-			return false;
+		std::vector<SDL_FRect> rects = { { 0, 0 , WINDOW_WIDTH, WINDOW_HEIGHT }, { WINDOW_WIDTH / 2 - 150.0f, WINDOW_HEIGHT / 2 - 100.0f , 300.0f, 200.0f }};
+		std::vector<char[]> paths = {"fond.jpg", "play.jpg"};
+		for (int i = 0; i < paths.size()-1; i++)
+		{
+			Decors* elmt;
+			elmt->SetRect(rects[i]);
+			elmt->SetTexture(LoadTexture(renderer, paths[i]));
+			if (!elmt->GetTexture()) {
+				SDL_DestroyRenderer(renderer);
+				SDL_DestroyWindow(window);
+				SDL_Quit();
+				return false;
+			}
+			AddElmtDecor(elmt);
 		}
-		AddElementDecor(fond);
-
-		Decors play = { { WINDOW_WIDTH/2 - 150.0f, WINDOW_HEIGHT/2-100.0f , 300.0f, 200.0f }, LoadTexture(renderer, "play.jpg")};
-		if (!play.texture) {
-			SDL_DestroyRenderer(renderer);
-			SDL_DestroyWindow(window);
-			SDL_Quit();
-			return false;
-		}
-		AddElementDecor(play);
 	}
 	if (level == 1)
 	{
-		Decors ciel = { { 0, 0 , 1500.0f, 500.0f }, LoadTexture(renderer, "cime.png"), 0.30f };
-		if (!ciel.texture) {
-			SDL_DestroyRenderer(renderer);
-			SDL_DestroyWindow(window);
-			SDL_Quit();
-			return false;
+		std::vector<SDL_FRect> rects = { { 0, 0 , 1500.0f, 500.0f }, { 1500.0f, 0 , 1500.0f, 500.0f },  { 0, 300.0f , 1300.0f, 300.0f }, { 1300.0f, 300.0f, 1300.0f, 300.0f }, { 1300.0f, 300.0f, 1300.0f, 300.0f }};
+		std::vector<char[]> paths = {"cime.png" ,  "cime.png",  "toit.png", "toit.png" };
+		for (int i = 0; i < paths.size() - 1; i++)
+		{
+			Decors* elmt;
+			elmt->SetRect(rects[i]);
+			elmt->SetTexture(LoadTexture(renderer, paths[i]));
+			if (!elmt->GetTexture()) {
+				SDL_DestroyRenderer(renderer);
+				SDL_DestroyWindow(window);
+				SDL_Quit();
+				return false;
+			}
+			AddElmtDecor(elmt);
 		}
-		AddElementDecor(ciel);
-
-		Decors ciel2 = { { 1500.0f, 0 , 1500.0f, 500.0f }, LoadTexture(renderer, "cime.png"), 0.30f };
-		if (!ciel2.texture) {
-			SDL_DestroyRenderer(renderer);
-			SDL_DestroyWindow(window);
-			SDL_Quit();
-			return false;
-		}
-		AddElementDecor(ciel2);
-
-		Decors toit = { { 0, 300.0f , 1300.0f, 300.0f }, LoadTexture(renderer, "toit.png"), 1.0f };
-		if (!toit.texture) {
-			SDL_DestroyRenderer(renderer);
-			SDL_DestroyWindow(window);
-			SDL_Quit();
-			return false;
-		}
-		AddElementDecor(toit);
-
-		Decors toit2 = { { 1300.0f, 300.0f, 1300.0f, 300.0f }, LoadTexture(renderer, "toit.png"), 1.0f };
-		if (!toit2.texture) {
-			SDL_DestroyRenderer(renderer);
-			SDL_DestroyWindow(window);
-			SDL_Quit();
-			return false;
-		}
-		AddElementDecor(toit2);
-
 
 		std::ifstream file;
 		file.open("levels\\level1.txt", std::ios::binary);
