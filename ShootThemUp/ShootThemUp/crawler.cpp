@@ -52,7 +52,7 @@ bool Crawler::DelayGestion()
 	return false;
 }
 
-void Crawler::CrawlerAttack(Player& player)
+void Crawler::Attack(Player& player)
 {
 	if (DelayGestion())
 	{

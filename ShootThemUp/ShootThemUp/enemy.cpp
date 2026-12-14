@@ -34,7 +34,7 @@ void Enemy::GetRelativeDir(Player player, float& dx, float& dy)
 
 }
 
-void Enemy::CrawlerAttack(Player& player)
+void Enemy::Attack(Player& player)
 {
 	return;
 }

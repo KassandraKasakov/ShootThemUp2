@@ -7,7 +7,10 @@ private:
 	float dx = 0;
 	float dy = 0;
 	bool isPhase2 = false;
-
+	bool isEngaged = false;
+	float shootTimer = 5.0f;
+	int delay = 0;
+	int waitingAttack = 0;
 
 public:
 	Mr_Moneypoly();
@@ -25,5 +28,10 @@ public:
 	void MovePhase2(const float dt, const float now, SDL_FRect player, bool& shoot);
 
 	virtual void SetDxDy(float newDx, float newDy) override;
+
+	/// <returns>True when Mr Moneypoly can attack, false otherwise</returns>
+	bool DelayGestion();
+
+	virtual void Attack(Player& player) override;
 };
 

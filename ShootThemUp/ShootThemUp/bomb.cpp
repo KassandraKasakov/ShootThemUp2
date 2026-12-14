@@ -1,4 +1,7 @@
 #include "bomb.h"
+#include "utilities.h"
+#include <cmath>
+#include <algorithm>
 
 Bomb::Bomb(int newDX, int newDY, SDL_FRect entity) : Projectile(newDX, newDY, entity)
 {
@@ -6,6 +9,28 @@ Bomb::Bomb(int newDX, int newDY, SDL_FRect entity) : Projectile(newDX, newDY, en
 	SetSize(25.0f, 25.0f);
 	SetSpeed(0.0f);
 	SetPos((entity.x + entity.w / 2) - 7.5f, (entity.y + entity.w / 2) - 7.5f);
+}
+
+void Bomb::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+{
+	SDL_FRect projectile = GetForm();
+
+	if (GetFall())
+	{
+		// Calculate the new position
+		projectile.y += GetSpeed() * dt;
+
+		// Clamp the player in the bounding box
+		projectile.y = std::clamp(projectile.y, 0.0f, player.y + player.h - projectile.h);
+
+		if (projectile.y == player.y + player.h - projectile.h)
+		{
+			SetFall(false);
+		}
+
+		SetPos(projectile.x, projectile.y);
+		SetSpeed(GetSpeed() + 7.0f);
+	}
 }
 
 bool Bomb::DetonatorSystem(const float dt)

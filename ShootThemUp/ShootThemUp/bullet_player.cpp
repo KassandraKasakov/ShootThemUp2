@@ -1,10 +1,33 @@
 #include "bullet_player.h"
+#include "utilities.h"
+#include <cmath>
+#include <algorithm>
 
 Bullet_player::Bullet_player(int newDX, int newDY, SDL_FRect entity) : Projectile(newDX, newDY, entity)
 {
 	SetSize(5.0f, 5.0f);
 	SetSpeed(360.0f);
 	SetPos((entity.w / 2) + entity.x, (entity.h / 2) + entity.y);
+}
+
+void Bullet_player::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+{
+	SDL_FRect projectile = GetForm();
+	float dx = 0;
+	float dy = 0;
+	GetDxDy(dx, dy);
+
+	// Calculate the new position
+	const float length = static_cast<float>(std::sqrt(dx * dx + dy * dy));
+	if (length > 0.0f) {
+		projectile.x += (dx / length) * GetSpeed() * dt;
+		projectile.y += (dy / length) * GetSpeed() * dt;
+	}
+	// Clamp the player in the bounding box
+	projectile.x = std::clamp(projectile.x, -projectile.w, WINDOW_WIDTH + projectile.w);
+	projectile.y = std::clamp(projectile.y, -projectile.h, WINDOW_HEIGHT + projectile.h);
+
+	SetPos(projectile.x, projectile.y);
 }
 
 bool Bullet_player::Contact(std::vector<Enemy*>& enemies, Player& player)

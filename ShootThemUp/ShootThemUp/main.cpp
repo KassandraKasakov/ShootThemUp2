@@ -10,6 +10,7 @@
 #include "bullet_player.h"
 #include "bullet_enemy.h"
 #include "bomb.h"
+#include "coin.h"
 #include "crawler.h"
 #include "balloon.h"
 #include "window.h"
@@ -27,9 +28,11 @@ int main(int argc, char** argv)
 	Player player;
 
 	std::vector<Projectile*> projectiles;
+	
 
 	std::vector<Enemy*> enemies;
 	enemies.push_back(new Mr_Moneypoly());
+
 
 	Uint64 lastTick = SDL_GetTicksNS();
 
@@ -120,9 +123,9 @@ int main(int argc, char** argv)
 				enemies[i]->Move(dt, now, playerRect, shoot);
 
 				// Attack
-				if (enemies[i]->GetType() == "Crawler")
+				if (enemies[i]->GetType() == "Crawler" or enemies[i]->GetType() == "Moneypoly")
 				{
-					enemies[i]->CrawlerAttack(player);
+					enemies[i]->Attack(player);
 				}
 
 				// Shooting system (create a proper projectile)
@@ -139,6 +142,10 @@ int main(int argc, char** argv)
 						enemies[i]->GetRelativeDir(player, eDx, eDy);
 
 						projectiles.push_back(new Bullet_enemy(eDx, eDy, enemies[i]->GetForm()));
+					}
+					else if (enemies[i]->GetType() == "Moneypoly")
+					{
+						projectiles.push_back(new Coin(1, 0, enemies[i]->GetForm()));
 					}
 				}
 
