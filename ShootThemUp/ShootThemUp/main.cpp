@@ -15,6 +15,7 @@
 #include "balloon.h"
 #include "window.h"
 #include "m_moneypoly.h"
+#include <iostream>
 
 
 int main(int argc, char** argv)
@@ -31,7 +32,7 @@ int main(int argc, char** argv)
 	
 
 	std::vector<Enemy*> enemies;
-	enemies.push_back(new Mr_Moneypoly());
+	enemies.push_back(new Balloon());
 
 
 	Uint64 lastTick = SDL_GetTicksNS();
@@ -183,6 +184,7 @@ int main(int argc, char** argv)
 				SDL_SetRenderDrawColor(renderer, 126, 31, 53, 255);
 				SDL_RenderFillRect(renderer, &currentEnemy);
 			}
+			std::cout << enemies[0]->GetForm().x << std::endl;
 		}
 
 

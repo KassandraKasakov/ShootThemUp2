@@ -9,7 +9,7 @@ Mr_Moneypoly::Mr_Moneypoly()
 	SetSize(300.0f, 500.0f);
 	SetPos(static_cast<float>(WINDOW_WIDTH), MAX_PLAYER_Y - 500);
 	SetSpeed(10.0f);
-	SetHealth(101);
+	SetHealth(151);
 }
 
 void Mr_Moneypoly::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
@@ -54,10 +54,10 @@ void Mr_Moneypoly::MovePhase1(const float dt, const float now, SDL_FRect player,
 	SetPos(moneypoly.x, moneypoly.y);
 
 	// Shoot timer system
-	shootTimer -= dt;
-	if (shootTimer < 0)
+	shootTimer += dt;
+	if (shootTimer > 3.0f - ((151 - GetHealth()) * 0.02f))
 	{
-		shootTimer = 5.0f - ((101 - GetHealth()) * 0.05f);
+		shootTimer = 0.0f;
 		shoot = true;
 	}
 }
@@ -67,6 +67,8 @@ void Mr_Moneypoly::MovePhase2(const float dt, const float now, SDL_FRect player,
 	if (waitingAttack == 0)
 	{
 		SDL_FRect moneypoly = GetForm();
+
+		SetSpeed(180.0f + ((50 - GetHealth()) * 0.5f));
 
 		// Calculate the new position
 		const float length = static_cast<float>(std::sqrt(dx * dx + dy * dy));

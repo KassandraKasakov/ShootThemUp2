@@ -8,7 +8,7 @@ private:
 	float dy = 0;
 	bool isPhase2 = false;
 	bool isEngaged = false;
-	float shootTimer = 5.0f;
+	float shootTimer = 0.0f;
 	int delay = 0;
 	int waitingAttack = 0;
 

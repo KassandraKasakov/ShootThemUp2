@@ -4,12 +4,10 @@
 class Balloon : public Enemy
 {
 private:
-	float moveTimer = 0.0f;
-	float changeDirectionTimer = 2.6f;
-	bool moveRight = true;
 	bool isEngaged = false;
 	int bombsWaiting = 3;
-	float bombTimer = 2.5f;
+	float bombTimer = 0.0f;
+	float bombTimer_max = 0.0f;
 public:
 	Balloon();
 
