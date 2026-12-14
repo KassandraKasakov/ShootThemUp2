@@ -20,9 +20,9 @@ void Decors::SetTexture(SDL_Texture* new_texture)
     return;
 }
 
-SDL_FRect Decors::GetRect()
+SDL_FRect* Decors::GetRect()
 {
-    return rect;
+    return &rect;
 }
 
 void Decors::SetRect(SDL_FRect new_rect)

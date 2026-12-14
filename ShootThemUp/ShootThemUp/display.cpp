@@ -25,7 +25,7 @@ bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game, int score
 
 	for (int i = 0; i < levels.GetElementsDecors().size(); i++)
 	{
-		if (!SDL_RenderTexture(renderer, levels.GetElementsDecors()[i]->GetTexture(), NULL, &levels.GetElementsDecors()[i]->GetRect())) return false;
+		if (!SDL_RenderTexture(renderer, levels.GetElementsDecors()[i]->GetTexture(), NULL, levels.GetElementsDecors()[i]->GetRect())) return false;
 	}
 
 	if (levels.GetLevel() != 0)

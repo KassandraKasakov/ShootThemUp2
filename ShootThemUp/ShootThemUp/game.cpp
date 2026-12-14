@@ -243,7 +243,11 @@ Game& Game::GetInstance()
 
 		for (int i = 0; i < levels.GetElementsDecors().size(); i++)
 		{
-			levels.GetElementsDecors()[i].Move(dt);
+			if (typeid(levels.GetElementsDecors()[i]) == typeid(Moving_Decors))
+			{
+				//Moving_Decors* test = levels.GetElementsDecors()[i];
+				levels.GetElementsDecors()[i]->Move(dt);
+			}
 		}
 
 		instance.UpdateVectorCurrentEnemies(levels, time);
@@ -258,7 +262,7 @@ Game& Game::GetInstance()
 
 	for (int i = 0; i < levels.GetElementsDecors().size(); i++)
 	{
-		SDL_DestroyTexture(levels.GetElementsDecors()[i].texture);
+		SDL_DestroyTexture(levels.GetElementsDecors()[i]->GetTexture());
 	}
 
 	//SDL_DestroyTexture(instance.player.GetTexture());

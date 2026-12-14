@@ -7,12 +7,12 @@ protected :
 	SDL_FRect rect = { 0, 0, 0, 0 };
 	SDL_Texture* texture;
 
-	virtual void Move(float secondes);
 public :
+	virtual void Move(float secondes);
 	virtual SDL_Texture* GetTexture();
 	virtual void SetTexture(SDL_Texture* new_texture);
 
-	virtual SDL_FRect GetRect();
+	virtual SDL_FRect* GetRect();
 	virtual void SetRect(SDL_FRect new_rect);
 };
 

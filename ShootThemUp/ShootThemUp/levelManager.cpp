@@ -67,12 +67,13 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 	if (level == 0)
 	{
 		std::vector<SDL_FRect> rects = { { 0, 0 , WINDOW_WIDTH, WINDOW_HEIGHT }, { WINDOW_WIDTH / 2 - 150.0f, WINDOW_HEIGHT / 2 - 100.0f , 300.0f, 200.0f }};
-		std::vector<char[]> paths = {"fond.jpg", "play.jpg"};
+		std::vector<std::string> paths = {"fond.jpg", "play.jpg"};
 		for (int i = 0; i < paths.size()-1; i++)
 		{
-			Decors* elmt;
+			Decors* elmt = nullptr;
 			elmt->SetRect(rects[i]);
-			elmt->SetTexture(LoadTexture(renderer, paths[i]));
+			const char* path = paths[i].c_str();
+			elmt->SetTexture(LoadTexture(renderer, path));
 			if (!elmt->GetTexture()) {
 				SDL_DestroyRenderer(renderer);
 				SDL_DestroyWindow(window);
@@ -84,13 +85,16 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 	}
 	if (level == 1)
 	{
-		std::vector<SDL_FRect> rects = { { 0, 0 , 1500.0f, 500.0f }, { 1500.0f, 0 , 1500.0f, 500.0f },  { 0, 300.0f , 1300.0f, 300.0f }, { 1300.0f, 300.0f, 1300.0f, 300.0f }, { 1300.0f, 300.0f, 1300.0f, 300.0f }};
-		std::vector<char[]> paths = {"cime.png" ,  "cime.png",  "toit.png", "toit.png" };
+		std::vector<SDL_FRect> rects = { { 0, 0 , 1500.0f, 500.0f }, { 1500.0f, 0 , 1500.0f, 500.0f },  { 0, 300.0f , 1300.0f, 300.0f }, { 1300.0f, 300.0f, 1300.0f, 300.0f }};
+
+		std::vector<std::string> paths = { "cime.png", "toit.png", "test.png"};
+
 		for (int i = 0; i < paths.size() - 1; i++)
 		{
-			Decors* elmt;
+			Decors* elmt = nullptr;
 			elmt->SetRect(rects[i]);
-			elmt->SetTexture(LoadTexture(renderer, paths[i]));
+			const char* path = paths[i].c_str();
+			elmt->SetTexture(LoadTexture(renderer, path));
 			if (!elmt->GetTexture()) {
 				SDL_DestroyRenderer(renderer);
 				SDL_DestroyWindow(window);
@@ -184,41 +188,22 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 
 	if (level == 2)
 	{
-		Decors ciel = { { 0, 0 , 1500.0f, 500.0f }, LoadTexture(renderer, "cime.png"), 0.30f };
-		if (!ciel.texture) {
-			SDL_DestroyRenderer(renderer);
-			SDL_DestroyWindow(window);
-			SDL_Quit();
-			return false;
+		std::vector<SDL_FRect> rects = { { 0, 0 , 1500.0f, 500.0f }, { 1500.0f, 0 , 1500.0f, 500.0f }, {0, 300.0f , 1300.0f, 300.0f}, {0, 300.0f , 1300.0f, 300.0f}, };
+		std::vector<std::string> paths = { "cime.png", "cime.png" , "air-ship.png", "air-ship.png" };
+		for (int i = 0; i < paths.size() - 1; i++)
+		{
+			Decors* elmt = nullptr;
+			elmt->SetRect(rects[i]);
+			const char* path = paths[i].c_str();
+			elmt->SetTexture(LoadTexture(renderer, path));
+			if (!elmt->GetTexture()) {
+				SDL_DestroyRenderer(renderer);
+				SDL_DestroyWindow(window);
+				SDL_Quit();
+				return false;
+			}
+			AddElmtDecor(elmt);
 		}
-		AddElementDecor(ciel);
-
-		Decors ciel2 = { { 1500.0f, 0 , 1500.0f, 500.0f }, LoadTexture(renderer, "cime.png"), 0.30f };
-		if (!ciel2.texture) {
-			SDL_DestroyRenderer(renderer);
-			SDL_DestroyWindow(window);
-			SDL_Quit();
-			return false;
-		}
-		AddElementDecor(ciel2);
-
-		Decors ground = { {0, 300.0f , 1300.0f, 300.0f}, LoadTexture(renderer, "air-ship.png") };
-		if (!ground.texture) {
-			SDL_DestroyRenderer(renderer);
-			SDL_DestroyWindow(window);
-			SDL_Quit();
-			return 1;
-		}
-		AddElementDecor(ground);
-
-		Decors ground2 = { {0, 300.0f , 1300.0f, 300.0f}, LoadTexture(renderer, "air-ship.png") };
-		if (!ground2.texture) {
-			SDL_DestroyRenderer(renderer);
-			SDL_DestroyWindow(window);
-			SDL_Quit();
-			return 1;
-		}
-		AddElementDecor(ground2);
 	}
 
 	return true;
