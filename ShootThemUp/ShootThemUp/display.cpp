@@ -57,6 +57,8 @@ bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game, int score
 
 		SDL_RenderDebugTextFormat(renderer, 200, 150, "Vie: %d", game.player.GetHealth());
 
+		SDL_RenderDebugTextFormat(renderer, 100, 100, "Level: %d", levels.GetLevel());
+
 		SDL_SetRenderScale(renderer, 1.0f, 1.0f);
 	}
 

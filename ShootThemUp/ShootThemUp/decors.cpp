@@ -1,5 +1,6 @@
 #include <cmath>
 #include <algorithm>
+#include <iostream>
 
 #include "decors.hpp"
 #include "utilities.h"
@@ -31,12 +32,22 @@ void Decors::SetRect(SDL_FRect new_rect)
     return;
 }
 
-int Moving_Decors::GetFactor()
+float Decors::GetFactor()
+{
+    return 0;
+}
+
+void Decors::SetFactor(float value)
+{
+    return;
+}
+
+float Moving_Decors::GetFactor()
 {
     return factor;
 }
 
-void Moving_Decors::SetFactor(int value)
+void Moving_Decors::SetFactor(float value)
 {
     factor = value;
     return;
@@ -49,5 +60,6 @@ void Moving_Decors::Move(float secondes)
         rect.x += -1 / longueur * SPEED * secondes;
     }
     if (rect.x < -rect.w) rect.x = rect.w - 1;
+
 }
 

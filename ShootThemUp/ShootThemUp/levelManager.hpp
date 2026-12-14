@@ -19,7 +19,7 @@ class LevelManager
 
 	std::vector<Enemy*> level_enemies;
 
-	int level = 0;
+	int level = 1;
 
 public :
 	static LevelManager& GetInstance()
@@ -40,6 +40,8 @@ public :
 	void ClearEnemies();
 
 	int GetLevel();
+
+	bool ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifstream file);
 
 	bool GetLevelFile(SDL_Window* window, SDL_Renderer* renderer);
 };

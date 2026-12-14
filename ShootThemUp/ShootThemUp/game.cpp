@@ -213,22 +213,22 @@ Game& Game::GetInstance()
 
 		instance.EndLevel(levels, victory);
 
-		if (victory == true)
+		if (victory == true) // passe direct au level 3, why ?
 		{
 			levels.NextLevel();
 
-			if (levels.GetLevel() > 3)
+			if (levels.GetLevel() > 3) 
 			{
-				ongoing = false;
+				ongoing = false;  // donc ferme le jeu
 				return instance;
 			}
 			else
 			{
+				victory = false;
 				levels.ClearElementsDecor();
 				//levels.ClearEnemies();
 				levels.GetLevelFile(window, renderer);
 				time = 0.0f;
-				victory = false;
 			}
 		}
 
@@ -243,10 +243,9 @@ Game& Game::GetInstance()
 
 		for (int i = 0; i < levels.GetElementsDecors().size(); i++)
 		{
-			if (typeid(levels.GetElementsDecors()[i]) == typeid(Moving_Decors))
+			if (typeid(*levels.GetElementsDecors()[i]) == typeid(Moving_Decors))
 			{
-				//Moving_Decors* test = levels.GetElementsDecors()[i];
-				levels.GetElementsDecors()[i]->Move(dt);
+				dynamic_cast<Moving_Decors*>(levels.GetElementsDecors()[i])->Move(dt);
 			}
 		}
 
