@@ -12,11 +12,13 @@
 #include "game.hpp"
 #include "bomb.h"
 #include "coin.h"
+#include "pause.hpp"
 
-// changement de level (prendre des sprites au hasard)
-// afficher score et vie
 // fuite de mémoire
 // améliorer levelManager pour clea la récup des textures
+// menu pause
+// faire du menu principal de vrais boutons
+// transition levels
 
 // bonus : barre de vie dynamique (image * vie, l'image étant des coeurs, donc le côté gauche diminue)
 
@@ -124,7 +126,7 @@ Game& Game::GetInstance()
 	SDL_Renderer* renderer;
 
 
-	if (!SDL_CreateWindowAndRenderer("Mr. Moneypoly", WINDOW_WIDTH, WINDOW_HEIGHT, NULL, &window, &renderer))//SDL_WINDOW_FULLSCREEN
+	if (!SDL_CreateWindowAndRenderer("Mr. Moneypoly", WINDOW_WIDTH, WINDOW_HEIGHT, NULL, &window, &renderer))
 	{
 		return instance;
 	}
@@ -143,8 +145,7 @@ Game& Game::GetInstance()
 		SDL_Quit();
 		return instance;
 	}
-	instance.player.SetTexture(texture);
-	instance.player.SetPos(20.0f, 350.0f);
+	instance.player.SetTexture(texture);	
 	instance.player.SetSize(50.0f, 130.0f);
 
 	Uint64 before = SDL_GetTicksNS();
@@ -153,15 +154,14 @@ Game& Game::GetInstance()
 	int score = 0;
 	bool victory = false;
 	bool ongoing = true;
-	//bool menu = true;
 	bool shoot = false;
 	float time = 0.0f;
 	int sDx = 0;
 	int sDy = 0;
+
 	while (ongoing)
 	{
 		SDL_Event event;
-
 
 		// Évènements joueur
 		while (SDL_PollEvent(&event))
@@ -170,39 +170,55 @@ Game& Game::GetInstance()
 			{
 				ongoing = false;
 			}
-			if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_0)
+			if ((event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_0) || (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_SPACE && levels.GetLevel() == 0))
 			{
-				std::cout << "victory" << std::endl;
+				//std::cout << "victory" << std::endl;
 				victory = true;
 			}
-			if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_SPACE && levels.GetLevel() == 0)
+			if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_SPACE && (levels.GetLevel() == 1 || levels.GetLevel() == 2))
 			{
-				victory = true;
+				levels.Pause();
 			}
 			if (event.type == SDL_EVENT_KEY_DOWN && levels.GetLevel() == 3)
 			{
 				ongoing = false;
 				return instance;
 			}
-
 		}
 		instance.player.Shoot(sDx, sDy);
+
+		
 
 		const Uint64 now = SDL_GetTicksNS();
 		const float dt = std::min((now - before) / 1.0e9f, 0.05f);
 		before = now;
 
-		std::cout << time << std::endl;
+		//std::cout << time << std::endl;
 		time += dt;
 
-		// Conditions à vérifier à chaque itération
 
-		/*if (menu == true)
-		//{
+		/*
+		if (levels.GetLevel() == -1)
+		{
+			float pause_time = time;
 
-		//}*/
+			levels.Pause();
+			Display(renderer, levels, instance, score);
 
-		
+			while (SDL_PollEvent(&event) && levels.GetLevel() != -1)
+			{
+				if (event.type == SDL_EVENT_QUIT)
+				{
+					ongoing = false;
+				}
+				if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_SPACE)
+				{
+					levels.SetLevel(pause_level);
+					time = pause_time;
+					Display(renderer, levels, instance, score);
+				}
+			}
+		}*/
 
 		if ((sDx and sDy) or (sDx xor sDy))
 		{
@@ -211,7 +227,7 @@ Game& Game::GetInstance()
 
 		if (instance.projectiles.size() != 0)
 		{
-			for (int i = instance.projectiles.size()-1; i >=0 ; --i)
+			for (int i = instance.projectiles.size() - 1; i >= 0; --i)
 			{
 				instance.projectiles[i]->Move(dt, now, instance.player.GetForm(), shoot);
 
@@ -234,12 +250,15 @@ Game& Game::GetInstance()
 
 		if (victory == true)
 		{
-			levels.NextLevel();
+			levels.SetLevel(levels.GetLevel() + 1);
 
 			victory = false;
 			levels.ClearElementsDecor();
-			//levels.ClearEnemies();
+			levels.ClearEnemies();
 			levels.GetLevelFile(window, renderer);
+			std::cout << "X : " << levels.GetPosPlayer().x << std::endl;
+			std::cout << "Y : " << levels.GetPosPlayer().y << std::endl;
+			instance.player.SetPos(levels.GetPosPlayer().x, levels.GetPosPlayer().y);
 			time = 0.0f;
 		}
 
@@ -289,3 +308,5 @@ Game& Game::GetInstance()
 	SDL_Quit();
 	return instance;
 }
+
+

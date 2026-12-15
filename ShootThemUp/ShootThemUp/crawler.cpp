@@ -63,6 +63,6 @@ void Crawler::Attack(Player& player)
 		{
 			player.LoseHealth();
 		}
-		std::cout << player.GetHealth() << std::endl;
+		//std::cout << player.GetHealth() << std::endl;
 	}
 }

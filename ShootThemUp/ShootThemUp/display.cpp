@@ -70,9 +70,18 @@ bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game, int score
 		SDL_SetRenderDrawColor(renderer, 240, 240, 240, 255);
 
 		SDL_SetRenderScale(renderer, 25.0f, 25.0f);
-		SDL_RenderDebugTextFormat(renderer, 2, 2, "Win !!", score);
+		SDL_RenderDebugTextFormat(renderer, 2, 4, "Win !!");
 	}
+	if (levels.GetLevel() == -1)
+	{
+		SDL_SetRenderDrawColor(renderer, 50, 50, 50, 255);
+		SDL_RenderClear(renderer);
 
+		SDL_SetRenderDrawColor(renderer, 240, 240, 240, 255);
+
+		SDL_SetRenderScale(renderer, 25.0f, 25.0f);
+		SDL_RenderDebugTextFormat(renderer, 2, 4, "Pause");
+	}
 	SDL_RenderPresent(renderer);
 	SDL_Delay(12);
 

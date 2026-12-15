@@ -15,6 +15,11 @@
     <ClCompile Include="projectile.cpp" />
     <ClCompile Include="utilities.cpp" />
     <ClCompile Include="game.cpp" />
+    <ClCompile Include="bullet_enemy.cpp" />
+    <ClCompile Include="coin.cpp" />
+    <ClCompile Include="m_moneypoly.cpp" />
+    <ClCompile Include="window.cpp" />
+    <ClCompile Include="pause.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -47,59 +52,8 @@
     <ClCompile Include="bomb.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="bullet_enemy.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="m_moneypoly.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="window.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="coin.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="crawler.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="enemy.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="entity.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="player.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="projectile.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="utilities.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="bullet_player.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="balloon.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="bomb.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="bullet_enemy.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="m_moneypoly.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="window.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="coin.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="balloon.h" />
     <ClInclude Include="bomb.h" />
     <ClInclude Include="bullet_player.h" />
@@ -113,5 +67,19 @@
     <ClInclude Include="decors.hpp" />
     <ClInclude Include="levelManager.hpp" />
     <ClInclude Include="game.hpp" />
+    <ClInclude Include="balloon.h" />
+    <ClInclude Include="bomb.h" />
+    <ClInclude Include="bullet_enemy.h" />
+    <ClInclude Include="bullet_player.h" />
+    <ClInclude Include="coin.h" />
+    <ClInclude Include="crawler.h" />
+    <ClInclude Include="enemy.h" />
+    <ClInclude Include="entity.h" />
+    <ClInclude Include="m_moneypoly.h" />
+    <ClInclude Include="player.h" />
+    <ClInclude Include="projectile.h" />
+    <ClInclude Include="utilities.h" />
+    <ClInclude Include="window.h" />
+    <ClInclude Include="pause.hpp" />
   </ItemGroup>
 </Project>

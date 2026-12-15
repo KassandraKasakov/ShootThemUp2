@@ -1,7 +1,6 @@
 #include <fstream>
 #include <string>
 #include <sstream>
-#include <string>
 
 #include "levelManager.hpp"
 #include "display.hpp"
@@ -10,11 +9,6 @@
 #include "utilities.h"
 #include "window.h"
 #include "m_moneypoly.h"
-
-void LevelManager::NextLevel()
-{
-	level++;
-}
 
 void LevelManager::AddElmtDecor(Decors* element)
 {
@@ -63,24 +57,48 @@ int LevelManager::GetLevel()
 	return level;
 }
 
+void LevelManager::SetLevel(int value)
+{
+	level = value;
+	return;
+}
+
 bool LevelManager::ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifstream& file)
 {
 	std::string line;
-	std::vector<std::string> lines;
+	std::getline(file, line);
+	std::stringstream line_player = static_cast<std::stringstream>(line);
 
+	std::string temp;
+	int counter = 0;
+	while (std::getline(line_player, temp, ' '))
+	{
+		float pos = std::stof(temp);
+		if (counter == 0)
+		{
+			pos_player.x = pos;
+		}
+		else if (counter == 1)
+		{
+			pos_player.y = pos;
+		}
+		counter++;
+	}
+
+	std::vector<std::string> lines;
 	while (std::getline(file, line))
 	{
 		lines.push_back(line);
 	}
 
+	counter = 0;
 	for (int i = 0; i < lines.size(); i++)
 	{
 		std::cout << lines[i] << std::endl;
 		std::string temp;
 		std::stringstream file_line = static_cast<std::stringstream>(lines[i]);
 
-		int counter = 0;
-		while (std::getline(file_line, temp, ' ')) // recup les deux infos avec le delim ' ', how ?
+		while (std::getline(file_line, temp, ' '))
 		{
 			if (counter == 0)
 			{
@@ -121,12 +139,23 @@ bool LevelManager::ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifs
 					};
 					level_enemies[i]->SetTexture(texture);
 				}
-
+				if (temp == "3")
+				{
+					level_enemies.push_back(new Mr_Moneypoly);
+					texture = LoadTexture(renderer, "boss.png");
+					if (!texture) {
+						SDL_DestroyRenderer(renderer);
+						SDL_DestroyWindow(window);
+						SDL_Quit();
+						return false;
+					};
+					level_enemies[i]->SetTexture(texture);
+				}
 				//level_enemies[i]->SetTexture(texture);
 				counter++;
 			}
 
-			if (counter == 1)
+			else if (counter == 1)
 			{
 				float time = std::stof(temp);
 				level_enemies[i]->SetTime(static_cast<float>(time));
@@ -136,6 +165,11 @@ bool LevelManager::ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifs
 	}
 	//std::cout << "Ennemis charges : " << level_enemies.size() << std::endl;
 	return true;
+}
+
+void LevelManager::Pause()
+{
+	level = -1;
 }
 
 bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
@@ -223,89 +257,13 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 			return false;
 		}
 
-		std::string line;
-		std::vector<std::string> lines;
-
-		while (std::getline(file, line))
-		{
-			lines.push_back(line);
-		}
-
-		for (int i = 0; i < lines.size(); i++)
-		{
-			std::cout << lines[i] << std::endl;
-			std::string temp;
-			std::stringstream file_line = static_cast<std::stringstream>(lines[i]);
-
-			int counter = 0;
-			while (std::getline(file_line, temp, ' ')) // recup les deux infos avec le delim ' ', how ?
-			{
-				if (counter == 0)
-				{
-					SDL_Texture* texture = NULL;
-					if (temp == "0")
-					{
-						level_enemies.push_back(new Balloon);
-						texture = LoadTexture(renderer, "balloon.png");
-						if (!texture) {
-							SDL_DestroyRenderer(renderer);
-							SDL_DestroyWindow(window);
-							SDL_Quit();
-							return false;
-						};
-						level_enemies[i]->SetTexture(texture);
-					}
-					if (temp == "1")
-					{
-						level_enemies.push_back(new Crawler);
-						texture = LoadTexture(renderer, "crawler.png");
-						if (!texture) {
-							SDL_DestroyRenderer(renderer);
-							SDL_DestroyWindow(window);
-							SDL_Quit();
-							return false;
-						};
-						level_enemies[i]->SetTexture(texture);
-					}
-					if (temp == "2")
-					{
-						level_enemies.push_back(new Window);
-						texture = LoadTexture(renderer, "window.png");
-						if (!texture) {
-							SDL_DestroyRenderer(renderer);
-							SDL_DestroyWindow(window);
-							SDL_Quit();
-							return false;
-						};
-						level_enemies[i]->SetTexture(texture);
-					}
-					if (temp == "3")
-					{
-						level_enemies.push_back(new Mr_Moneypoly);
-						texture = LoadTexture(renderer, "boss.png");
-						if (!texture) {
-							SDL_DestroyRenderer(renderer);
-							SDL_DestroyWindow(window);
-							SDL_Quit();
-							return false;
-						};
-						level_enemies[i]->SetTexture(texture);
-					}
-
-					//level_enemies[i]->SetTexture(texture);
-					counter++;
-				}
-
-				if (counter == 1)
-				{
-					float time = std::stof(temp);
-					level_enemies[i]->SetTime(static_cast<float>(time));
-					counter = 0;
-				}
-			}
-		}
-		//std::cout << "Ennemis charges : " << level_enemies.size() << std::endl;
+		if (!ReadFile(window, renderer, file));
 		file.close();
 	}
 	return true;
+}
+
+SDL_FRect LevelManager::GetPosPlayer()
+{
+	return pos_player;
 }

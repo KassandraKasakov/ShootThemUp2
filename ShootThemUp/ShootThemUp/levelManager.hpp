@@ -15,11 +15,13 @@ class LevelManager
 	LevelManager(const LevelManager&) = delete;
 	LevelManager& operator=(const LevelManager&) = delete;
 
+	SDL_FRect pos_player;
+
 	std::vector<Decors*> decors_elmts;
 
 	std::vector<Enemy*> level_enemies;
 
-	int level = 2;
+	int level = 0;
 
 public :
 	static LevelManager& GetInstance()
@@ -28,7 +30,9 @@ public :
 		return level_instance;
 	}
 
-	void NextLevel();
+	int GetLevel();
+	void SetLevel(int value);
+	void Pause();
 
 	void AddElmtDecor(Decors* element);
 	std::vector<Decors*>& GetElementsDecors();
@@ -39,10 +43,10 @@ public :
 	void EraseEnemy(int indice);
 	void ClearEnemies();
 
-	int GetLevel();
-
 	bool ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifstream& file);
 
 	bool GetLevelFile(SDL_Window* window, SDL_Renderer* renderer);
+
+	SDL_FRect GetPosPlayer();
 };
 
