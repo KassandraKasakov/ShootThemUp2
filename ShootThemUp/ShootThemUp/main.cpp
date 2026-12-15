@@ -33,7 +33,7 @@ int main(int argc, char** argv)
 	std::vector<SDL_FRect> vfx;
 
 	std::vector<Enemy*> enemies;
-	enemies.push_back(new Mr_Moneypoly());
+	enemies.push_back(new Balloon());
 
 
 	Uint64 lastTick = SDL_GetTicksNS();
