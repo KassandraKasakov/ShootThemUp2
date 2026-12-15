@@ -28,7 +28,7 @@ bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game, int score
 		if (!SDL_RenderTexture(renderer, levels.GetElementsDecors()[i]->GetTexture(), NULL, levels.GetElementsDecors()[i]->GetRect())) return false;
 	}
 
-	if (levels.GetLevel() != 0)
+	if (levels.GetLevel() > 0 && levels.GetLevel() < 3)
 	{
 		for (int i = 0; i < game.GetCurrentEnemies().size(); i++)
 		{
@@ -60,6 +60,17 @@ bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game, int score
 		SDL_RenderDebugTextFormat(renderer, 100, 130, "Level: %d", levels.GetLevel());
 
 		SDL_SetRenderScale(renderer, 1.0f, 1.0f);
+	}
+
+	if (levels.GetLevel() == 3)
+	{
+		SDL_SetRenderDrawColor(renderer, 50, 50, 50, 255);
+		SDL_RenderClear(renderer);
+
+		SDL_SetRenderDrawColor(renderer, 240, 240, 240, 255);
+
+		SDL_SetRenderScale(renderer, 25.0f, 25.0f);
+		SDL_RenderDebugTextFormat(renderer, 2, 2, "Win !!", score);
 	}
 
 	SDL_RenderPresent(renderer);

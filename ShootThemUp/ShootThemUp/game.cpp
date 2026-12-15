@@ -11,6 +11,7 @@
 #include "bullet_enemy.h"
 #include "game.hpp"
 #include "bomb.h"
+#include "coin.h"
 
 // changement de level (prendre des sprites au hasard)
 // afficher score et vie
@@ -60,10 +61,18 @@ void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, bool& 
 		{
 			shoot = false;
 
+			if (current_enemies[i]->GetType() == "Moneypoly")
+			{
+				float edx = 0;
+				float edy = 0;
+				current_enemies[i]->GetRelativeDir(player, edx, edy);
+				current_enemies[i]->SetDxDy(edx, edy);
+			}
+
 			current_enemies[i]->Move(dt, now, player.GetForm(), shoot);
 
 			// Crawler attack
-			if (current_enemies[i]->GetType() == "Crawler" /* || current_enemies[i]->GetType() == "Mr_Moneypoly"*/)
+			if (current_enemies[i]->GetType() == "Crawler" || current_enemies[i]->GetType() == "Moneypoly")
 			{
 				current_enemies[i]->Attack(player);
 			}
@@ -84,6 +93,10 @@ void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, bool& 
 					
 					projectiles.push_back(new Bullet_enemy(eDx, eDy, current_enemies[i]->GetForm()));
 				}
+				else if (current_enemies[i]->GetType() == "Moneypoly")
+				{
+					projectiles.push_back(new Coin(1, 0, current_enemies[i]->GetForm()));
+				}
 			}
 
 			if (GetCurrentEnemies()[i]->IsOutsideMap())
@@ -96,7 +109,7 @@ void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, bool& 
 
 void Game::EndLevel(LevelManager& levels, bool& victory)
 {
-	if (current_enemies.size() == 0 && levels.GetEnemies().size() == 0 && levels.GetLevel() != 0)
+	if (current_enemies.size() == 0 && levels.GetEnemies().size() == 0 && levels.GetLevel() != 0 && levels.GetLevel() != 3)
 	{
 		victory = true;
 	}
@@ -166,6 +179,12 @@ Game& Game::GetInstance()
 			{
 				victory = true;
 			}
+			if (event.type == SDL_EVENT_KEY_DOWN && levels.GetLevel() == 3)
+			{
+				ongoing = false;
+				return instance;
+			}
+
 		}
 		instance.player.Shoot(sDx, sDy);
 
@@ -213,23 +232,15 @@ Game& Game::GetInstance()
 
 		instance.EndLevel(levels, victory);
 
-		if (victory == true) // passe direct au level 3, why ?
+		if (victory == true)
 		{
 			levels.NextLevel();
 
-			if (levels.GetLevel() > 3) 
-			{
-				ongoing = false;  // donc ferme le jeu
-				return instance;
-			}
-			else
-			{
-				victory = false;
-				levels.ClearElementsDecor();
-				//levels.ClearEnemies();
-				levels.GetLevelFile(window, renderer);
-				time = 0.0f;
-			}
+			victory = false;
+			levels.ClearElementsDecor();
+			//levels.ClearEnemies();
+			levels.GetLevelFile(window, renderer);
+			time = 0.0f;
 		}
 
 		if (instance.player.GetHealth() == 0)

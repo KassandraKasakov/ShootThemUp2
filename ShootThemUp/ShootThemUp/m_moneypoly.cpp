@@ -9,7 +9,7 @@ Mr_Moneypoly::Mr_Moneypoly()
 	SetSize(370.0f, 500.0f);
 	SetPos(static_cast<float>(WINDOW_WIDTH), MAX_PLAYER_Y - 500);
 	SetSpeed(10.0f);
-	SetHealth(151);
+	SetHealth(4);
 }
 
 void Mr_Moneypoly::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
@@ -27,14 +27,14 @@ void Mr_Moneypoly::Move(const float dt, const float now, SDL_FRect player, bool&
 
 void Mr_Moneypoly::ChangePhase()
 {
-	if (GetHealth() == 51)
+	if (GetHealth() == 2)
 	{
 		SDL_FRect moneypoly = GetForm();
 		isPhase2 = true;
 		SetSize(33.0f, 75.0f);
 		SetPos(moneypoly.x + 125, MAX_PLAYER_Y - 100);
 		SetSpeed(180.0f);
-		SetHealth(50);
+		SetHealth(1);
 
 		/*
 		SDL_Texture *texture = LoadTexture(renderer, "boss.png");
@@ -65,7 +65,7 @@ void Mr_Moneypoly::MovePhase1(const float dt, const float now, SDL_FRect player,
 
 	// Shoot timer system
 	shootTimer += dt;
-	if (shootTimer > 3.0f - ((151 - GetHealth()) * 0.02f))
+	if (shootTimer > 3.0f - ((4 - GetHealth()) * 0.02f))
 	{
 		shootTimer = 0.0f;
 		shoot = true;
