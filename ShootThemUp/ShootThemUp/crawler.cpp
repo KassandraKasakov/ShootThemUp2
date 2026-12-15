@@ -13,6 +13,7 @@ Crawler::Crawler()
 	SetPos(static_cast<float>(WINDOW_WIDTH), (row * 100.0f) + 210);
 	SetSpeed(10.0f);
 	SetHealth(6);
+	SetKillScore(25);
 }
 
 void Crawler::Move(const float dt, const float now, SDL_FRect player, bool& shoot)

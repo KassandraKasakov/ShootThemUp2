@@ -9,6 +9,7 @@ Balloon::Balloon()
 	SetPos(50, -200);
 	SetSpeed(5.0f);
 	SetHealth(2);
+	SetKillScore(10);
 
 	bombsWaiting = SDL_rand(6) + 1;
 	bombTimer_max = SDL_randf() * 1.0f + 1.5f;

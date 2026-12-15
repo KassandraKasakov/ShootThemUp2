@@ -4,6 +4,7 @@
 class Player : public Entity
 {
 private:
+	int score = 0;
 	int delay = 0;
 public:
 	Player();
@@ -22,5 +23,11 @@ public:
 
 	/// <returns>True when the player can shoot, false otherwise</returns>
 	bool DelayGestion();
+
+	int GetScore();
+	/// <summary>
+	/// Add score to the current player score
+	/// </summary>
+	void Addscore(int bonusScore);
 };
 

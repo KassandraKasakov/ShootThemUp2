@@ -10,6 +10,7 @@ Window::Window()
 	SetPos(static_cast<float>(WINDOW_WIDTH), WINDOW_HEIGHT - 202.0f);
 	SetSpeed(0.0f);
 	SetHealth(4);
+	SetKillScore(50);
 }
 
 void Window::Move(const float dt, const float now, SDL_FRect player, bool& shoot)

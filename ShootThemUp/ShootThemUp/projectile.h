@@ -35,9 +35,9 @@ public:
 	void SetFall(bool fall);
 	/// <returns>True if it is falling, false otherwise</returns>
 	bool GetFall();
-	/// <param name="bomb">True if it is falling, False if not</param>
+	/// <param name="coin">True if it is a coin, False if not</param>
 	void SetCoin(bool coin);
-	/// <returns>True if it is falling, false otherwise</returns>
+	/// <returns>True if it's a coin, false otherwise</returns>
 	bool GetCoin();
 
 	/// <summary>

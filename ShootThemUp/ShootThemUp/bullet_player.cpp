@@ -42,6 +42,7 @@ bool Bullet_player::Contact(std::vector<Enemy*>& enemies, Player& player)
 			{
 				if (enemies[i]->LoseHealth())
 				{
+					player.Addscore(enemies[i]->GetKillScore());
 					enemies.erase(enemies.begin() + i);
 				}
 				return true;

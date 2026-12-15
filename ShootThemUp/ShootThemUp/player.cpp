@@ -67,3 +67,13 @@ bool Player::DelayGestion()
 	}
 	return false;
 }
+
+int Player::GetScore()
+{
+	return score;
+}
+
+void Player::Addscore(int bonusScore)
+{
+	score += bonusScore;
+}

@@ -10,6 +10,7 @@ Mr_Moneypoly::Mr_Moneypoly()
 	SetPos(static_cast<float>(WINDOW_WIDTH), MAX_PLAYER_Y - 500);
 	SetSpeed(10.0f);
 	SetHealth(Health_Start);
+	SetKillScore(250);
 }
 
 void Mr_Moneypoly::Move(const float dt, const float now, SDL_FRect player, bool& shoot)

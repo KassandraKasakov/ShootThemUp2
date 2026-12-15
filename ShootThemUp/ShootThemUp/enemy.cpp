@@ -11,6 +11,16 @@ std::string Enemy::GetType()
 	return enemyType;
 }
 
+void Enemy::SetKillScore(int score)
+{
+	kill_score = score;
+}
+
+int Enemy::GetKillScore()
+{
+	return kill_score;
+}
+
 bool Enemy::IsOutsideMap()
 {
 	return false;

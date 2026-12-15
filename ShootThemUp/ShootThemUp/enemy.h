@@ -7,9 +7,13 @@ class Enemy : public Entity
 {
 private:
 	std::string enemyType = "none";
+	int kill_score = 0;
 public:
 	void SetType(std::string newType);
 	std::string GetType();
+
+	void SetKillScore(int score);
+	int GetKillScore();
 
 	/// <returns>True if out of map, false otherwise</returns>
 	virtual bool IsOutsideMap();
