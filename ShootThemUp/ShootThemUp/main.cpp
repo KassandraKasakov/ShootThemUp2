@@ -32,7 +32,7 @@ int main(int argc, char** argv)
 	
 
 	std::vector<Enemy*> enemies;
-	enemies.push_back(new Balloon());
+	enemies.push_back(new Mr_Moneypoly());
 
 
 	Uint64 lastTick = SDL_GetTicksNS();
