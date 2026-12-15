@@ -10,6 +10,12 @@ Projectile::Projectile(float newDX, float newDY, SDL_FRect entity)
 	dy = newDY;
 }
 
+void Projectile::GetDxDy(float& pDx, float& pDy)
+{
+	pDx = dx;
+	pDy = dy;
+}
+
 /*===========================================================================================*/
 
 void Projectile::SetTeam(bool ally)
@@ -32,57 +38,24 @@ bool Projectile::GetBomb()
 	return isBomb;
 }
 
-/*===========================================================================================*/
-
-void Projectile::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Projectile::SetFall(bool fall)
 {
-	if (isBomb)
-	{
-		MoveBomb(dt, now, player);
-	}
-	else
-	{
-		MoveBullet(dt, now, player);
-	}
+	isFalling = fall;
 }
 
-void Projectile::MoveBullet(const float dt, const float now, SDL_FRect player)
+bool Projectile::GetFall()
 {
-	SDL_FRect projectile = GetForm();
-
-	// Calculate the new position
-	const float length = static_cast<float>(std::sqrt(dx * dx + dy * dy));
-	if (length > 0.0f) {
-		projectile.x += (dx / length) * GetSpeed() * dt;
-		projectile.y += (dy / length) * GetSpeed() * dt;
-	}
-	// Clamp the player in the bounding box
-	projectile.x = std::clamp(projectile.x, -projectile.w, WINDOW_WIDTH + projectile.w);
-	projectile.y = std::clamp(projectile.y, -projectile.h, WINDOW_HEIGHT + projectile.h);
-
-	SetPos(projectile.x, projectile.y);
+	return isFalling;
 }
 
-void Projectile::MoveBomb(const float dt, const float now, SDL_FRect player)
+void Projectile::SetCoin(bool coin)
 {
-	SDL_FRect projectile = GetForm();
+	isCoin = coin;
+}
 
-	if (isFalling)
-	{
-		// Calculate the new position
-		projectile.y += GetSpeed() * dt;
-
-		// Clamp the player in the bounding box
-		projectile.y = std::clamp(projectile.y, 0.0f, player.y + player.h - projectile.h);
-
-		if (projectile.y == player.y + player.h - projectile.h)
-		{
-			isFalling = false;
-		}
-
-		SetPos(projectile.x, projectile.y);
-		SetSpeed(GetSpeed() + 7.0f);
-	}
+bool Projectile::GetCoin()
+{
+	return isCoin;
 }
 
 /*===========================================================================================*/

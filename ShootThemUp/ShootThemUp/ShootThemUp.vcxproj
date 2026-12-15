@@ -159,6 +159,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClCompile Include="bomb.cpp" />
     <ClCompile Include="bullet_enemy.cpp" />
     <ClCompile Include="bullet_player.cpp" />
+    <ClCompile Include="coin.cpp" />
     <ClCompile Include="crawler.cpp" />
     <ClCompile Include="enemy.cpp" />
     <ClCompile Include="entity.cpp" />
@@ -167,6 +168,7 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClCompile Include="game.cpp" />
     <ClCompile Include="levelManager.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="m_moneypoly.cpp" />
     <ClCompile Include="player.cpp" />
     <ClCompile Include="projectile.cpp" />
     <ClCompile Include="utilities.cpp" />
@@ -177,9 +179,11 @@ xcopy /E /I /Y "$(ProjectDir)assets" "$(TargetDir)assets\"</Command>
     <ClInclude Include="bomb.h" />
     <ClInclude Include="bullet_enemy.h" />
     <ClInclude Include="bullet_player.h" />
+    <ClInclude Include="coin.h" />
     <ClInclude Include="crawler.h" />
     <ClInclude Include="enemy.h" />
     <ClInclude Include="entity.h" />
+    <ClInclude Include="m_moneypoly.h" />
     <ClInclude Include="game.hpp" />
     <ClInclude Include="player.h" />
     <ClInclude Include="projectile.h" />

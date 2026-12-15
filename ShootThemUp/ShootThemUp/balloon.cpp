@@ -9,21 +9,17 @@ Balloon::Balloon()
 	SetPos(50, -160);
 	SetSpeed(5.0f);
 	SetHealth(2);
+
+	bombsWaiting = SDL_rand(6) + 1;
+	bombTimer_max = SDL_randf() * 1.0f + 1.5f;
+
 }
 
 void Balloon::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
 {
-	moveTimer += dt;
 	SDL_FRect balloon = GetForm();
 
-	// Calculate the new position
-	if (moveTimer > changeDirectionTimer) {
-		moveRight = !moveRight;
-		moveTimer = 0.0f;
-	}
-
-	if (moveRight) balloon.x += GetSpeed();
-	else  balloon.x -= GetSpeed();
+	balloon.x = 520 * sin(0.0000000005f * now) + 530;
 
 	// Engagement system
 	if (!isEngaged)
@@ -36,12 +32,15 @@ void Balloon::Move(const float dt, const float now, SDL_FRect player, bool& shoo
 	}
 	else
 	{
-		bombTimer -= dt;
-		if (bombTimer < 0)
+		bombTimer += dt;
+		if (bombTimer > bombTimer_max)
 		{
-			bombsWaiting--;
-			bombTimer = 4.5f;
-			shoot = true;
+			if (bombsWaiting > 0)
+			{
+				bombsWaiting--;
+				bombTimer = 0.0f;
+				shoot = true;
+			}
 		}
 
 		if (bombsWaiting <= 0)

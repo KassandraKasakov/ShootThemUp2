@@ -9,9 +9,12 @@
 #include "bullet_player.h"
 #include "bullet_enemy.h"
 #include "bomb.h"
+#include "coin.h"
 #include "crawler.h"
 #include "balloon.h"
 #include "window.h"
+#include "m_moneypoly.h"
+#include <iostream>
 #include "game.hpp"
 
 // mettre const float SPEED pour la vitesse, ne changer que le facteur

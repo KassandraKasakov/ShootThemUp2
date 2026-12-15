@@ -22,6 +22,6 @@ public:
 	/// <returns>True when the crawler can attack, false otherwise</returns>
 	bool DelayGestion();
 
-	virtual void CrawlerAttack(Player& player) override;
+	virtual void Attack(Player& player) override;
 };
 
