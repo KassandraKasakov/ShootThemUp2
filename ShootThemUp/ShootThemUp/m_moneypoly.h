@@ -12,6 +12,9 @@ private:
 	int delay = 0;
 	int waitingAttack = 0;
 
+	int Health_Start = 151;
+	int Health_atPhase2 = 51;
+
 public:
 	Mr_Moneypoly();
 
@@ -22,6 +25,9 @@ public:
 	void Move(const float dt, const float now, SDL_FRect player, bool& shoot) override;
 
 	void ChangePhase();
+
+	/// <returns>True when in phase 2, false otherwise</returns>
+	bool GetPhase2();
 
 
 	void MovePhase1(const float dt, const float now, SDL_FRect player, bool& shoot);

@@ -47,16 +47,24 @@ void Player::Shoot(int& dx, int& dy)
 
 		dx = sDx;
 		dy = sDy;
+
+		if ((sDx and sDy) or (sDx xor sDy))
+		{
+			delay = 32;
+		}
 	}
 }
 
 bool Player::DelayGestion()
 {
-	if (delay == 32)
+	if (delay == 0)
 	{
-		delay = 0;
 		return true;
 	}
-	delay++;
+	delay--;
+	if (delay < 0)
+	{
+		delay = 0;
+	}
 	return false;
 }
