@@ -6,7 +6,7 @@
 Mr_Moneypoly::Mr_Moneypoly()
 {
 	SetType("Moneypoly");
-	SetSize(300.0f, 500.0f);
+	SetSize(370.0f, 500.0f);
 	SetPos(static_cast<float>(WINDOW_WIDTH), MAX_PLAYER_Y - 500);
 	SetSpeed(10.0f);
 	SetHealth(151);
@@ -35,6 +35,16 @@ void Mr_Moneypoly::ChangePhase()
 		SetPos(moneypoly.x + 125, MAX_PLAYER_Y - 100);
 		SetSpeed(180.0f);
 		SetHealth(50);
+
+		/*
+		SDL_Texture *texture = LoadTexture(renderer, "boss.png");
+		if (!texture) {
+			SDL_DestroyRenderer(renderer);
+			SDL_DestroyWindow(window);
+			SDL_Quit();
+			return false;
+		};
+		SetTexture(texture);*/
 	}
 }
 

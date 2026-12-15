@@ -63,9 +63,9 @@ void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, bool& 
 			current_enemies[i]->Move(dt, now, player.GetForm(), shoot);
 
 			// Crawler attack
-			if (current_enemies[i]->GetType() == "Crawler")
+			if (current_enemies[i]->GetType() == "Crawler" /* || current_enemies[i]->GetType() == "Mr_Moneypoly"*/)
 			{
-				current_enemies[i]->CrawlerAttack(player);
+				current_enemies[i]->Attack(player);
 			}
 
 			// Shooting system (create a proper projectile)

@@ -9,6 +9,7 @@
 #include "balloon.h"
 #include "utilities.h"
 #include "window.h"
+#include "m_moneypoly.h"
 
 void LevelManager::NextLevel()
 {
@@ -141,8 +142,8 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 {
 	if (level == 0)
 	{
-		std::vector<SDL_FRect> rects = { { 0, 0 , WINDOW_WIDTH, WINDOW_HEIGHT }, { WINDOW_WIDTH / 2 - 150.0f, WINDOW_HEIGHT / 2 - 100.0f , 300.0f, 200.0f }};
-		std::vector<std::string> paths = {"fond.jpg", "play.jpg"};
+		std::vector<SDL_FRect> rects = { { 0, 0 , WINDOW_WIDTH, WINDOW_HEIGHT }};
+		std::vector<std::string> paths = {"menu.png"};
 		for (int i = 0; i < paths.size(); i++)
 		{
 			Decors* elmt = new Static_Decors;
@@ -270,6 +271,18 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 					{
 						level_enemies.push_back(new Window);
 						texture = LoadTexture(renderer, "window.png");
+						if (!texture) {
+							SDL_DestroyRenderer(renderer);
+							SDL_DestroyWindow(window);
+							SDL_Quit();
+							return false;
+						};
+						level_enemies[i]->SetTexture(texture);
+					}
+					if (temp == "3")
+					{
+						level_enemies.push_back(new Mr_Moneypoly);
+						texture = LoadTexture(renderer, "boss.png");
 						if (!texture) {
 							SDL_DestroyRenderer(renderer);
 							SDL_DestroyWindow(window);
