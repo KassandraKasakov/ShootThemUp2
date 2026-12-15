@@ -29,10 +29,11 @@ int main(int argc, char** argv)
 	Player player;
 
 	std::vector<Projectile*> projectiles;
-	
+
+	std::vector<SDL_FRect> vfx;
 
 	std::vector<Enemy*> enemies;
-	enemies.push_back(new Mr_Moneypoly());
+	enemies.push_back(new Balloon());
 
 
 	Uint64 lastTick = SDL_GetTicksNS();
@@ -99,7 +100,8 @@ int main(int argc, char** argv)
 				// Bomb control
 				else if (projectiles[i]->GetBomb())
 				{
-					if (projectiles[i]->BombExplode(dt, player))
+					vfx.push_back({ 0,0,0,0 });
+					if (projectiles[i]->BombExplode(dt, player, vfx.back()))
 					{
 						projectiles.erase(projectiles.begin() + i);
 					}
@@ -163,10 +165,21 @@ int main(int argc, char** argv)
 
 		SDL_SetRenderDrawColor(renderer, 162, 158, 105, 255);
 		SDL_RenderClear(renderer);
-
+		// VFX
+		if (vfx.size() != 0)
+		{
+			for (int i = 0;i < vfx.size();++i)
+			{
+				SDL_FRect currentVFX = vfx[i];
+				SDL_SetRenderDrawColor(renderer, 255, 191, 107, 255);
+				SDL_RenderFillRect(renderer, &currentVFX);
+			}
+			vfx.clear();
+		}
+		// Player
 		SDL_SetRenderDrawColor(renderer, 155, 108, 94, 255);
 		SDL_RenderFillRect(renderer, &playerRect);
-
+		// Projectiles
 		if (projectiles.size() != 0)
 		{
 			for (int i = 0;i < projectiles.size();++i)
@@ -176,6 +189,7 @@ int main(int argc, char** argv)
 				SDL_RenderFillRect(renderer, &currentProjectile);
 			}
 		}
+		// Enemies
 		if (enemies.size() != 0)
 		{
 			for (int i = 0;i < enemies.size();++i)

@@ -44,21 +44,23 @@ bool Bomb::DetonatorSystem(const float dt)
 	return false;
 }
 
-bool Bomb::BombExplode(const float dt, Player& player)
+bool Bomb::BombExplode(const float dt, Player& player, SDL_FRect& explosionZone)
 {
 	if (DetonatorSystem(dt))
 	{
 		SDL_FRect bomb = GetForm();
 
-		SDL_FRect explosionZone{
+		SDL_FRect explosion{
 			bomb.x - (2 * bomb.w),
-			bomb.y - (0.5 * bomb.h),
+			bomb.y - bomb.h,
 			bomb.w * 5,
-			bomb.h * 2
+			bomb.h * 3
 		};
 
+		explosionZone = explosion;
+
 		SDL_FRect playerRect = player.GetForm();
-		if (SDL_HasRectIntersectionFloat(&explosionZone, &playerRect))
+		if (SDL_HasRectIntersectionFloat(&explosion, &playerRect))
 		{
 			if (player.LoseHealth())
 			{

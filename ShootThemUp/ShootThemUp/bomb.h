@@ -29,6 +29,6 @@ public:
 	/// <param name="dt">The time between two frames</param>
 	/// <param name="player">The player</param>
 	/// <returns>True if the bomb exploded, false otherwise</returns>
-	virtual bool BombExplode(const float dt, Player& player) override;
+	virtual bool BombExplode(const float dt, Player& player, SDL_FRect& explosionZone) override;
 };
 
