@@ -41,7 +41,7 @@ public :
 
 	int GetLevel();
 
-	bool ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifstream file);
+	bool ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifstream& file);
 
 	bool GetLevelFile(SDL_Window* window, SDL_Renderer* renderer);
 };

@@ -62,7 +62,7 @@ int LevelManager::GetLevel()
 	return level;
 }
 
-bool LevelManager::ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifstream file)
+bool LevelManager::ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifstream& file)
 {
 	std::string line;
 	std::vector<std::string> lines;
