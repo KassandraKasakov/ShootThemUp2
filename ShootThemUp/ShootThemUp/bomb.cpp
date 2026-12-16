@@ -19,6 +19,7 @@ void Bomb::Move(const float dt, const float now, SDL_FRect player, bool& shoot, 
 	{
 		// Calculate the new position
 		projectile.y += GetSpeed() * dt;
+		projectile.x += SPEED * dt;
 
 		// Clamp the player in the bounding box
 		projectile.y = std::clamp(projectile.y, 0.0f, player.y + player.h - projectile.h);
@@ -28,9 +29,11 @@ void Bomb::Move(const float dt, const float now, SDL_FRect player, bool& shoot, 
 			SetFall(false);
 		}
 
-		SetPos(projectile.x, projectile.y);
 		SetSpeed(GetSpeed() + 7.0f);
 	}
+
+	projectile.x -= SPEED * dt;
+	SetPos(projectile.x, projectile.y);
 }
 
 bool Bomb::DetonatorSystem(const float dt)
