@@ -50,7 +50,27 @@ void Game::ClearCurrentEnemy()
 	{
 		for (int i = current_enemies.size(); i >= 0; i--)
 		{
+			delete current_enemies[i];
 			current_enemies.erase(current_enemies.begin() + i);
+		}
+	}
+}
+
+void Game::DestroyProjectile(std::vector<Projectile*>& projectiles, int index)
+{
+	delete projectiles[index];
+	projectiles.erase(projectiles.begin() + index);
+	return;
+}
+
+void Game::ClearProjectiles(std::vector<Projectile*>& projectiles)
+{
+	if (projectiles.size() >= 1)
+	{
+		for (int i = projectiles.size() - 1; i >= 0; i--)
+		{
+			delete projectiles[i];
+			projectiles.erase(projectiles.begin() + i);
 		}
 	}
 }
@@ -59,7 +79,7 @@ void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, bool& 
 {
 	if (GetCurrentEnemies().size() >= 1)
 	{
-		for (int i = 0; i < GetCurrentEnemies().size(); i++)
+		for (int i = GetCurrentEnemies().size()-1; i >= 0 ; i--)
 		{
 			shoot = false;
 
@@ -103,6 +123,7 @@ void Game::MoveCurrentEnnemies(LevelManager& levels, float dt, float now, bool& 
 
 			if (GetCurrentEnemies()[i]->IsOutsideMap())
 			{
+				delete current_enemies[i];
 				current_enemies.erase(current_enemies.begin() + i);
 			}
 		}
@@ -233,14 +254,14 @@ Game& Game::GetInstance()
 
 				if (instance.projectiles[i]->Contact(instance.current_enemies, instance.player) || instance.projectiles[i]->IsOutsideMap())
 				{
-					instance.projectiles.erase(instance.projectiles.begin() + i);
+					instance.DestroyProjectile(instance.projectiles, i);
 				}
 
 				else if (instance.projectiles[i]->GetBomb())
 				{
 					if (instance.projectiles[i]->BombExplode(dt, instance.player))
 					{
-						instance.projectiles.erase(instance.projectiles.begin() + i);
+						instance.DestroyProjectile(instance.projectiles, i);
 					}
 				}
 			}
@@ -292,9 +313,10 @@ Game& Game::GetInstance()
 	for (int i = 0; i < levels.GetElementsDecors().size(); i++)
 	{
 		SDL_DestroyTexture(levels.GetElementsDecors()[i]->GetTexture());
+		delete levels.GetElementsDecors()[i];
 	}
 
-	//SDL_DestroyTexture(instance.player.GetTexture());
+	SDL_DestroyTexture(instance.player.GetTexture());
 
 	/*
 	//for (int i = 0; i < levels.GetEnemies().size(); i++)

@@ -47,6 +47,7 @@ void LevelManager::ClearEnemies()
 	{
 		for (int i = level_enemies.size(); i >= 0; i--)
 		{
+			delete level_enemies[i];
 			EraseEnemy(i);
 		}
 	}

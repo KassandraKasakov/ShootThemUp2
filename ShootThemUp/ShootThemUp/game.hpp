@@ -30,6 +30,9 @@ public :
 	void AddCurrentEnemy(Enemy* enemy);
 	void ClearCurrentEnemy();
 
+	void DestroyProjectile(std::vector<Projectile*>& projectiles, int index);
+	void ClearProjectiles(std::vector<Projectile*>& projectiles);
+
 	void MoveCurrentEnnemies(LevelManager& levels, float dt, float now, bool& shoot);
 	void EndLevel(LevelManager& levels, bool& victory);
 };
