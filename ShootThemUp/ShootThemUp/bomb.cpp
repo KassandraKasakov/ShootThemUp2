@@ -48,6 +48,7 @@ bool Bomb::BombExplode(const float dt, Player& player, SDL_FRect& explosionZone)
 {
 	if (DetonatorSystem(dt))
 	{
+		// Get the explosion zone
 		SDL_FRect bomb = GetForm();
 
 		SDL_FRect explosion{
@@ -59,6 +60,7 @@ bool Bomb::BombExplode(const float dt, Player& player, SDL_FRect& explosionZone)
 
 		explosionZone = explosion;
 
+		// The player lose health if in the explosion zone
 		SDL_FRect playerRect = player.GetForm();
 		if (SDL_HasRectIntersectionFloat(&explosion, &playerRect))
 		{

@@ -15,6 +15,7 @@ Mr_Moneypoly::Mr_Moneypoly()
 
 void Mr_Moneypoly::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
 {
+	// Chose what movements to use, and verify if it can change phase
 	if (!isPhase2)
 	{
 		MovePhase1(dt, now, player, shoot);
@@ -47,6 +48,8 @@ bool Mr_Moneypoly::GetPhase2()
 void Mr_Moneypoly::MovePhase1(const float dt, const float now, SDL_FRect player, bool& shoot)
 {
 	SDL_FRect moneypoly = GetForm();
+
+	// Engagement
 	if (!isEngaged)
 	{
 		moneypoly.x -= GetSpeed() * dt;
@@ -56,11 +59,13 @@ void Mr_Moneypoly::MovePhase1(const float dt, const float now, SDL_FRect player,
 			isEngaged = true;
 		}
 	}
+	// Clamp Mr Moneypoly in the bounding box
 	moneypoly.x = std::clamp(moneypoly.x, WINDOW_WIDTH - 301.0f, (float)WINDOW_WIDTH);
 	SetPos(moneypoly.x, moneypoly.y);
 
 	// Shoot timer system
 	shootTimer += dt;
+	// The delay between shots is quicker the less Mr Moneypoly has health
 	if (shootTimer > 3.0f - ((Health_Start - GetHealth()) * 0.02f))
 	{
 		shootTimer = 0.0f;
@@ -74,6 +79,7 @@ void Mr_Moneypoly::MovePhase2(const float dt, const float now, SDL_FRect player,
 	{
 		SDL_FRect moneypoly = GetForm();
 
+		// The speed is higher the less Mr Moneypoly has health
 		SetSpeed(180.0f + ((Health_atPhase2 - 1 - GetHealth()) * 0.5f));
 
 		// Calculate the new position
@@ -82,7 +88,7 @@ void Mr_Moneypoly::MovePhase2(const float dt, const float now, SDL_FRect player,
 			moneypoly.x += dx / length * GetSpeed() * dt;
 			moneypoly.y += (dy / length * GetSpeed() * dt) / 1.25f;
 		}
-		// Clamp the player in the bounding box
+		// Clamp Mr Moneypoly in the bounding box
 		moneypoly.x = std::clamp(moneypoly.x, 0.0f, WINDOW_WIDTH - moneypoly.w);
 		moneypoly.y = std::clamp(moneypoly.y, MIN_PLAYER_Y - moneypoly.h, MAX_PLAYER_Y - moneypoly.h);
 
@@ -122,6 +128,7 @@ void Mr_Moneypoly::Attack(Player& player)
 				waitingAttack = 64;
 			}
 		}
+		// Stop delay after an attack (don't move nor attack)
 		else
 		{
 			waitingAttack--;
@@ -133,6 +140,7 @@ void Mr_Moneypoly::Attack(Player& player)
 	}
 	else
 	{
+		// Delay gestion for not spamming attacks
 		if (DelayGestion())
 		{
 			SDL_FRect moneypoly = GetForm();

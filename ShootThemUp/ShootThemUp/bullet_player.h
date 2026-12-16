@@ -17,11 +17,9 @@ public:
 	void Move(const float dt, const float now, SDL_FRect player, bool& shoot) override;
 
 	/// <summary>
-	/// Get if the bullet is in contact with an entity.
+	/// Deal damage to the entity the bullet touch when in contact
 	/// </summary>
-	/// <param name="enemies">The vector of enemies</param>
-	/// <param name="player">The player</param>
-	/// <returns>True if an enemy has been removed</returns>
+	/// <returns>True if the contact has been made, false otherwise</returns>
 	virtual bool Contact(std::vector<Enemy*>& enemies, Player& player) override;
 };
 

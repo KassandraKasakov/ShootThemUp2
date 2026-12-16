@@ -20,7 +20,7 @@ void Window::Move(const float dt, const float now, SDL_FRect player, bool& shoot
 	// Calculate the new position
 	window.x -= SPEED * dt;
 
-	// Clamp the crawler in the bounding box
+	// Clamp the window in the bounding box
 	window.x = std::clamp(window.x, -window.w, WINDOW_WIDTH + window.w);
 
 	SetPos(window.x, window.y);

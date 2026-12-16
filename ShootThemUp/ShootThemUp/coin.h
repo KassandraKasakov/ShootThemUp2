@@ -17,6 +17,10 @@ public:
 
 	virtual bool IsOutsideMap() override;
 
+	/// <summary>
+	/// Deal damage to the player when in contact
+	/// </summary>
+	/// <returns>True if the contact has been made, false otherwise</returns>
 	virtual bool Contact(std::vector<Enemy*>& enemies, Player& player) override;
 };
 

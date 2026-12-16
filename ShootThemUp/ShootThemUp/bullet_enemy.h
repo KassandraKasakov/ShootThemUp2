@@ -15,6 +15,10 @@ public:
 	/// <param name="shoot">A boolean that will we written to tell when the entity fires. NOT USED BUT OBLIGATORY</param>
 	void Move(const float dt, const float now, SDL_FRect player, bool& shoot) override;
 
+	/// <summary>
+	/// Deal damage to the player when in contact
+	/// </summary>
+	/// <returns>True if the contact has been made, false otherwise</returns>
 	virtual bool Contact(std::vector<Enemy*>& enemies, Player& player) override;
 };
 

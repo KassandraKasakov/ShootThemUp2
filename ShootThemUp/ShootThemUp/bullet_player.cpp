@@ -12,6 +12,7 @@ Bullet_player::Bullet_player(int newDX, int newDY, SDL_FRect entity) : Projectil
 
 void Bullet_player::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
 {
+	SetTeam(true);
 	SDL_FRect projectile = GetForm();
 	float dx = 0;
 	float dy = 0;
