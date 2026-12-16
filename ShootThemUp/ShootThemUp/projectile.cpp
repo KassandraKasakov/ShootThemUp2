@@ -60,7 +60,7 @@ bool Projectile::GetCoin()
 
 /*===========================================================================================*/
 
-bool Projectile::BombExplode(const float dt, Player& player)
+bool Projectile::BombExplode(const float dt, Player& player, SDL_FRect& explosionZone)
 {
 	return false;
 }

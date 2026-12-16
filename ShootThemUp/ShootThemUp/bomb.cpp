@@ -8,10 +8,10 @@ Bomb::Bomb(int newDX, int newDY, SDL_FRect entity) : Projectile(newDX, newDY, en
 	SetBomb(true);
 	SetSize(25.0f, 25.0f);
 	SetSpeed(0.0f);
-	SetPos((entity.x + entity.w / 2) - 7.5f, (entity.y + entity.w / 2) - 7.5f);
+	SetPos((entity.x + entity.w / 2) - 12.5f, entity.y + entity.w + 30.0f);
 }
 
-void Bomb::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Bomb::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	SDL_FRect projectile = GetForm();
 
@@ -44,21 +44,25 @@ bool Bomb::DetonatorSystem(const float dt)
 	return false;
 }
 
-bool Bomb::BombExplode(const float dt, Player& player)
+bool Bomb::BombExplode(const float dt, Player& player, SDL_FRect& explosionZone)
 {
 	if (DetonatorSystem(dt))
 	{
+		// Get the explosion zone
 		SDL_FRect bomb = GetForm();
 
-		SDL_FRect explosionZone{
+		SDL_FRect explosion{
 			bomb.x - (2 * bomb.w),
-			bomb.y - (0.5 * bomb.h),
+			bomb.y - bomb.h,
 			bomb.w * 5,
-			bomb.h * 2
+			bomb.h * 3
 		};
 
+		explosionZone = explosion;
+
+		// The player lose health if in the explosion zone
 		SDL_FRect playerRect = player.GetForm();
-		if (SDL_HasRectIntersectionFloat(&explosionZone, &playerRect))
+		if (SDL_HasRectIntersectionFloat(&explosion, &playerRect))
 		{
 			if (player.LoseHealth())
 			{

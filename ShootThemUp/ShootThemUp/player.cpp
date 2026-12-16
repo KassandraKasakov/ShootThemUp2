@@ -13,7 +13,7 @@ Player::Player()
 
 /*===========================================================================================*/
 
-void Player::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Player::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	// Get dx and dy with keyboard inpuuts
 	const bool* keys = SDL_GetKeyboardState(nullptr);
@@ -28,6 +28,10 @@ void Player::Move(const float dt, const float now, SDL_FRect player, bool& shoot
 		player.x += dx / length * GetSpeed() * dt;
 		player.y += dy / length * GetSpeed() * dt;
 	}
+	else
+	{
+		player.x -= SPEED * dt;
+	}
 	// Clamp the player in the bounding box
 
 	player.x = std::clamp(player.x, 0.0f, WINDOW_WIDTH - player.w);
@@ -38,6 +42,7 @@ void Player::Move(const float dt, const float now, SDL_FRect player, bool& shoot
 
 void Player::Shoot(int& dx, int& dy)
 {
+	// Delay gestion for not spamming shots
 	if (DelayGestion())
 	{
 		// Get shoot dx and dy with keyboard inpuuts
@@ -67,4 +72,14 @@ bool Player::DelayGestion()
 		delay = 0;
 	}
 	return false;
+}
+
+int Player::GetScore()
+{
+	return score;
+}
+
+void Player::Addscore(int bonusScore)
+{
+	score += bonusScore;
 }

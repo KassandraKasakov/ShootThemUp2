@@ -10,16 +10,17 @@ Window::Window()
 	SetPos(static_cast<float>(WINDOW_WIDTH), WINDOW_HEIGHT - 202.0f);
 	SetSpeed(0.0f);
 	SetHealth(4);
+	SetKillScore(50);
 }
 
-void Window::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Window::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	SDL_FRect window = GetForm();
 
 	// Calculate the new position
 	window.x -= SPEED * dt;
 
-	// Clamp the crawler in the bounding box
+	// Clamp the window in the bounding box
 	window.x = std::clamp(window.x, -window.w, WINDOW_WIDTH + window.w);
 
 	SetPos(window.x, window.y);

@@ -8,13 +8,14 @@ Coin::Coin(float newDX, float newDY, SDL_FRect entity) : Projectile(newDX, newDY
 	int row = SDL_rand(6);
 
 	SetTeam(false);
+	SetCoin(true);
 	SetSize(35.0f, 35.0f);
 	SetSpeed(480.0f);
 
 	SetPos(entity.x -35, entity.y + 200 + (row * 50));
 }
 
-void Coin::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Coin::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	SDL_FRect coin = GetForm();
 
@@ -23,6 +24,7 @@ void Coin::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
 
 	coin.x -= SPEED * dt;
 
+	// Lose speed to make a boomerang effect
 	SetSpeed(GetSpeed() - 2.5f);
 
 	// Clamp the crawler in the bounding box

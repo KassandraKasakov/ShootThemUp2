@@ -10,8 +10,9 @@ Bullet_player::Bullet_player(int newDX, int newDY, SDL_FRect entity) : Projectil
 	SetPos((entity.w / 2) + entity.x, (entity.h / 2) + entity.y);
 }
 
-void Bullet_player::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Bullet_player::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
+	SetTeam(true);
 	SDL_FRect projectile = GetForm();
 	float dx = 0;
 	float dy = 0;
@@ -42,6 +43,7 @@ bool Bullet_player::Contact(std::vector<Enemy*>& enemies, Player& player)
 			{
 				if (enemies[i]->LoseHealth())
 				{
+					player.Addscore(enemies[i]->GetKillScore());
 					enemies.erase(enemies.begin() + i);
 				}
 				return true;

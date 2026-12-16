@@ -9,19 +9,22 @@ Balloon::Balloon()
 	SetPos(50, -190);
 	SetSpeed(5.0f);
 	SetHealth(2);
+	SetKillScore(10);
 
+	// Random bomb generator
 	bombsWaiting = SDL_rand(6) + 1;
 	bombTimer_max = SDL_randf() * 1.0f + 1.5f;
 
 }
 
-void Balloon::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Balloon::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	SDL_FRect balloon = GetForm();
 
-	balloon.x = 520 * sin(0.0000000005f * now) + 530;
+	// X-axis movement
+	balloon.x = 520 * sin(0.0000000005f * now + current) + 530;
 
-	// Engagement system
+	// Engagement
 	if (!isEngaged)
 	{
 		balloon.y += GetSpeed() * (10 * dt);
@@ -30,6 +33,7 @@ void Balloon::Move(const float dt, const float now, SDL_FRect player, bool& shoo
 			isEngaged = true;
 		}
 	}
+	// Bomb timer, and droping bomb
 	else
 	{
 		bombTimer += dt;
@@ -43,6 +47,7 @@ void Balloon::Move(const float dt, const float now, SDL_FRect player, bool& shoo
 			}
 		}
 
+		// Leaving the screen after droping all bombs
 		if (bombsWaiting <= 0)
 		{
 			balloon.y -= GetSpeed() * (10 * dt);

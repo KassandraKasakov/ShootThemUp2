@@ -6,13 +6,12 @@
 Bullet_enemy::Bullet_enemy(float newDX, float newDY, SDL_FRect entity) : Projectile(newDX, newDY, entity)
 {
 	SetTeam(false);
-	SetCoin(true);
 	SetSize(5.0f, 5.0f);
 	SetSpeed(360.0f);
 	SetPos((entity.x + entity.w / 2) - 2.5f, (entity.y + entity.w / 2) - 2.5f);
 }
 
-void Bullet_enemy::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Bullet_enemy::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	SDL_FRect projectile = GetForm();
 	float dx = 0;
