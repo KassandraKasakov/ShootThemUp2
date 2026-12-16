@@ -3,7 +3,6 @@
 #include <string>
 
 #include "display.hpp"
-#include "levelManager.hpp"
 #include "utilities.h"
 
 SDL_Texture* LoadTexture(SDL_Renderer* renderer, const char* name) {
@@ -18,13 +17,13 @@ SDL_Texture* LoadTexture(SDL_Renderer* renderer, const char* name) {
 	return image;
 }
 
-bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game, int score)
+bool Display(SDL_Renderer* renderer, LevelManager& levels, Pause pause, std::vector<Enemy*> current_enemies, std::vector<SDL_FRect> bombs_zone, Player player, std::vector<Projectile*> projectiles, int score)
 {
 	SDL_SetRenderScale(renderer, 1.0f, 1.0f);
-	SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+	SDL_SetRenderDrawColor(renderer, 50, 50, 50, 255);
 	SDL_RenderClear(renderer);
 
-	if (game.pause.IsPaused())
+	if (pause.IsPaused())
 	{
 		SDL_SetRenderDrawColor(renderer, 50, 50, 50, 255);
 		SDL_RenderClear(renderer);
@@ -45,22 +44,32 @@ bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game, int score
 
 		if (levels.GetLevel() > 0 && levels.GetLevel() <= levels.GetMaxLevel())
 		{
-			for (int i = 0; i < game.GetCurrentEnemies().size(); i++)
+			for (int i = 0; i < current_enemies.size(); i++)
 			{
 				// faut que je passe par un new machin
-				SDL_Texture* texture = game.GetCurrentEnemies()[i]->GetTexture();
-				SDL_FRect form = game.GetCurrentEnemies()[i]->GetForm();
+				SDL_Texture* texture = current_enemies[i]->GetTexture();
+				SDL_FRect form = current_enemies[i]->GetForm();
 				if (!SDL_RenderTexture(renderer, texture, NULL, &form)) return false;
 			}
 
-			SDL_FRect form = game.player.GetForm();
-			if (!SDL_RenderTexture(renderer, game.player.GetTexture(), NULL, &form)) return false;
-
-			if (game.GetProjectiles().size() != 0)
+			if (bombs_zone.size() != 0)
 			{
-				for (int i = 0; i < game.GetProjectiles().size(); ++i)
+				for (int i = 0; i < bombs_zone.size(); ++i)
 				{
-					SDL_FRect currentProjectile = game.GetProjectiles()[i]->GetForm();
+					SDL_FRect currentBomb = bombs_zone[i];
+					SDL_SetRenderDrawColor(renderer, 255, 191, 107, 255);
+					SDL_RenderFillRect(renderer, &currentBomb);
+				}
+			}
+
+			SDL_FRect form = player.GetForm();
+			if (!SDL_RenderTexture(renderer, player.GetTexture(), NULL, &form)) return false;
+
+			if (projectiles.size() != 0)
+			{
+				for (int i = 0; i < projectiles.size(); ++i)
+				{
+					SDL_FRect currentProjectile = projectiles[i]->GetForm();
 					SDL_SetRenderDrawColor(renderer, 56, 78, 151, 255);
 					SDL_RenderFillRect(renderer, &currentProjectile);
 				}
@@ -70,7 +79,7 @@ bool Display(SDL_Renderer* renderer, LevelManager& levels, Game& game, int score
 			SDL_SetRenderDrawColor(renderer, 255, 190, 190, 255);
 			SDL_RenderDebugTextFormat(renderer, 10, 150, "Score: %d", score);
 
-			SDL_RenderDebugTextFormat(renderer, 200, 150, "Vie: %d", game.player.GetHealth());
+			SDL_RenderDebugTextFormat(renderer, 200, 150, "Vie: %d", player.GetHealth());
 
 			SDL_RenderDebugTextFormat(renderer, 100, 130, "Level: %d", levels.GetLevel());
 		}

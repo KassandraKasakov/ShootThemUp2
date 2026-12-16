@@ -12,8 +12,8 @@ private:
 	int delay = 0;
 	int waitingAttack = 0;
 
-	int Health_Start = 4;
-	int Health_atPhase2 = 2;
+	int Health_Start = 101;
+	int Health_atPhase2 = 51;
 
 public:
 	Mr_Moneypoly();

@@ -22,8 +22,11 @@ class Game {
 	std::vector<Enemy*> current_enemies;
 	std::vector<Projectile*> projectiles;
 
+
 public : 
 	static Game& GetInstance();
+
+	std::vector<SDL_FRect> bomb_zone;
 
 	Player player;
 	Pause pause;
@@ -43,6 +46,6 @@ public :
 	void ClearProjectiles(std::vector<Projectile*>& projectiles);
 	void MoveProjectiles(int sDx, int sDy, float dt, float now, bool shoot);
 
-
+	int Run();
 
 };
