@@ -10,6 +10,35 @@
 #include "window.h"
 #include "m_moneypoly.h"
 
+int LevelManager::GetLevel()
+{
+	return level;
+}
+
+void LevelManager::SetLevel(int value)
+{
+	level = value;
+	return;
+}
+
+int LevelManager::GetMaxLevel()
+{
+	return max_level;
+}
+
+void LevelManager::SetMaxLevel(int value)
+{
+	max_level = value;
+	return;
+}
+
+
+SDL_FRect LevelManager::GetPosPlayer()
+{
+	return pos_player;
+}
+
+
 void LevelManager::AddElmtDecor(Decors* element)
 {
 	decors_elmts.push_back(element);
@@ -25,11 +54,11 @@ void LevelManager::ClearElementsDecor()
 	decors_elmts.clear();
 }
 
+
 std::vector<Enemy*>& LevelManager::GetEnemies()
 {
 	return level_enemies;
 }
-
 
 void LevelManager::AddEnemy(Enemy* enemy)
 {
@@ -45,7 +74,7 @@ void LevelManager::ClearEnemies()
 {
 	if (level_enemies.size() > 0)
 	{
-		for (int i = level_enemies.size(); i >= 0; i--)
+		for (int i = level_enemies.size()-1; i >= 0; i--)
 		{
 			delete level_enemies[i];
 			EraseEnemy(i);
@@ -53,16 +82,6 @@ void LevelManager::ClearEnemies()
 	}
 }
 
-int LevelManager::GetLevel()
-{
-	return level;
-}
-
-void LevelManager::SetLevel(int value)
-{
-	level = value;
-	return;
-}
 
 bool LevelManager::ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifstream& file)
 {
@@ -168,11 +187,6 @@ bool LevelManager::ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifs
 	return true;
 }
 
-void LevelManager::Pause()
-{
-	level = -1;
-}
-
 bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 {
 	if (level == 0)
@@ -226,7 +240,7 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 			return false;
 		}
 
-		if (!ReadFile(window, renderer, file));
+		if (!ReadFile(window, renderer, file)) return false;
 		file.close();
 	}
 
@@ -258,13 +272,8 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 			return false;
 		}
 
-		if (!ReadFile(window, renderer, file));
+		if (!ReadFile(window, renderer, file)) return false;
 		file.close();
 	}
 	return true;
-}
-
-SDL_FRect LevelManager::GetPosPlayer()
-{
-	return pos_player;
 }
