@@ -33,6 +33,7 @@ void Player::Move(const float dt, const float now, SDL_FRect player, bool& shoot
 		player.x -= SPEED * dt;
 	}
 	// Clamp the player in the bounding box
+
 	player.x = std::clamp(player.x, 0.0f, WINDOW_WIDTH - player.w);
 	player.y = std::clamp(player.y, MIN_PLAYER_Y - player.h, MAX_PLAYER_Y - player.h);
 

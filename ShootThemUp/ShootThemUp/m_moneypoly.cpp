@@ -6,7 +6,7 @@
 Mr_Moneypoly::Mr_Moneypoly()
 {
 	SetType("Moneypoly");
-	SetSize(300.0f, 500.0f);
+	SetSize(370.0f, 500.0f);
 	SetPos(static_cast<float>(WINDOW_WIDTH), MAX_PLAYER_Y - 500);
 	SetSpeed(10.0f);
 	SetHealth(Health_Start);

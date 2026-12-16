@@ -8,9 +8,7 @@ Crawler::Crawler()
 {
 
 	SetType("Crawler");
-	SetSize(75.0f, 100.0f);
-
-	int row = SDL_rand(3);
+	SetSize(140.0f, 150.0f);
 	SetPos(static_cast<float>(WINDOW_WIDTH), (row * 100.0f) + 210);
 
 	SetSpeed(10.0f);
@@ -67,5 +65,6 @@ void Crawler::Attack(Player& player)
 		{
 			player.LoseHealth();
 		}
+		//std::cout << player.GetHealth() << std::endl;
 	}
 }
