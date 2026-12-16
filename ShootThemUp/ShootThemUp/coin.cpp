@@ -15,7 +15,7 @@ Coin::Coin(float newDX, float newDY, SDL_FRect entity) : Projectile(newDX, newDY
 	SetPos(entity.x -35, entity.y + 200 + (row * 50));
 }
 
-void Coin::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Coin::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	SDL_FRect coin = GetForm();
 

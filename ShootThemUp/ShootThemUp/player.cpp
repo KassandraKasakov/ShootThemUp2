@@ -13,7 +13,7 @@ Player::Player()
 
 /*===========================================================================================*/
 
-void Player::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Player::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	// Get dx and dy with keyboard inpuuts
 	const bool* keys = SDL_GetKeyboardState(nullptr);

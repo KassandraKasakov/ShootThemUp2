@@ -13,7 +13,7 @@ Mr_Moneypoly::Mr_Moneypoly()
 	SetKillScore(250);
 }
 
-void Mr_Moneypoly::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Mr_Moneypoly::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	// Chose what movements to use, and verify if it can change phase
 	if (!isPhase2)

@@ -13,7 +13,7 @@ Window::Window()
 	SetKillScore(50);
 }
 
-void Window::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Window::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	SDL_FRect window = GetForm();
 

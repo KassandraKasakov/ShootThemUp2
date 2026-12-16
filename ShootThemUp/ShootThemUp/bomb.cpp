@@ -11,7 +11,7 @@ Bomb::Bomb(int newDX, int newDY, SDL_FRect entity) : Projectile(newDX, newDY, en
 	SetPos((entity.x + entity.w / 2) - 12.5f, entity.y + entity.w + 30.0f);
 }
 
-void Bomb::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Bomb::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	SDL_FRect projectile = GetForm();
 

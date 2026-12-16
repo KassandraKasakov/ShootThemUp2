@@ -34,6 +34,9 @@ int main(int argc, char** argv)
 
 	std::vector<Enemy*> enemies;
 	enemies.push_back(new Balloon());
+	enemies.push_back(new Balloon());
+	enemies.push_back(new Balloon());
+	enemies.push_back(new Balloon());
 
 
 	Uint64 lastTick = SDL_GetTicksNS();
@@ -57,7 +60,7 @@ int main(int argc, char** argv)
 		const float dt = std::min((now - lastTick) / 1.0e9f, 0.05f);
 
 		/* Player part */
-		player.Move(dt, now, {0, 0, 0, 0}, shoot);
+		player.Move(dt, now, {0, 0, 0, 0}, shoot, 0);
 		SDL_FRect playerRect = player.GetForm();
 
 		// Shooting system (create a projectile )
@@ -83,7 +86,7 @@ int main(int argc, char** argv)
 		{
 			for (int i = 0;i < projectiles.size();++i)
 			{
-				projectiles[i]->Move(dt, now, playerRect, shoot);
+				projectiles[i]->Move(dt, now, playerRect, shoot, 0);
 
 				// Despawn when out of map
 				if (projectiles[i]->IsOutsideMap())
@@ -123,7 +126,7 @@ int main(int argc, char** argv)
 					enemies[i]->SetDxDy(eDx, eDy);
 				}
 
-				enemies[i]->Move(dt, now, playerRect, shoot);
+				enemies[i]->Move(dt, now, playerRect, shoot, i);
 
 				// Attack
 				if (enemies[i]->GetType() == "Crawler" or enemies[i]->GetType() == "Moneypoly")

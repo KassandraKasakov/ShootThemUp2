@@ -18,7 +18,7 @@ Crawler::Crawler()
 	SetKillScore(25);
 }
 
-void Crawler::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Crawler::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	SDL_FRect crawler = GetForm();
 

@@ -22,7 +22,7 @@ public:
 	/// <param name="now">The time since the start of the game</param>
 	/// <param name="player">The SDL_FRect of the player</param>
 	/// <param name="shoot">A boolean that will we written to tell when the entity fires</param>
-	void Move(const float dt, const float now, SDL_FRect player, bool& shoot) override;
+	void Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current) override;
 
 	/// <summary>
 	/// Verify if Mr Moneypoly can change phase, then change all data in order to setup phase 2

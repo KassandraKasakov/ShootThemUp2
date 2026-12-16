@@ -17,12 +17,12 @@ Balloon::Balloon()
 
 }
 
-void Balloon::Move(const float dt, const float now, SDL_FRect player, bool& shoot)
+void Balloon::Move(const float dt, const float now, SDL_FRect player, bool& shoot, int current)
 {
 	SDL_FRect balloon = GetForm();
 
 	// X-axis movement
-	balloon.x = 520 * sin(0.0000000005f * now) + 530;
+	balloon.x = 520 * sin(0.0000000005f * now + current) + 530;
 
 	// Engagement
 	if (!isEngaged)
