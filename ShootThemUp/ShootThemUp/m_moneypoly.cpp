@@ -33,10 +33,11 @@ void Mr_Moneypoly::ChangePhase()
 	{
 		SDL_FRect moneypoly = GetForm();
 		isPhase2 = true;
-		SetSize(33.0f, 75.0f);
+		SetSize(80.0f, 83.0f);
 		SetPos(moneypoly.x + 125, MAX_PLAYER_Y - 100);
 		SetSpeed(180.0f);
 		SetHealth(Health_atPhase2 - 1);
+		NextTextureFrame();
 	}
 }
 
@@ -94,6 +95,11 @@ void Mr_Moneypoly::MovePhase2(const float dt, const float now, SDL_FRect player,
 
 		SetPos(moneypoly.x, moneypoly.y);
 	}
+
+	if (DelayGestion())
+	{
+		NextTextureFrame();
+	}
 }
 
 void Mr_Moneypoly::SetDxDy(float newDx, float newDy)
@@ -135,6 +141,8 @@ void Mr_Moneypoly::Attack(Player& player)
 			if (waitingAttack < 0)
 			{
 				waitingAttack = 0;
+				NextTextureFrame();
+
 			}
 		}
 	}
@@ -152,4 +160,33 @@ void Mr_Moneypoly::Attack(Player& player)
 			}
 		}
 	}
+}
+
+void Mr_Moneypoly::SetTexturesPhase2(SDL_Texture* textures[3])
+{
+	for (int i = 0; i < 3; i++)
+	{
+		textures_phase2[i] = textures[i];
+	}
+}
+
+void Mr_Moneypoly::NextTextureFrame()
+{
+	if (waitingAttack == 0)
+	{
+		texture_frame = 0;
+	}
+	else
+	{
+		if (texture_frame == 1)
+		{
+			texture_frame++;
+		}
+		else
+		{
+			texture_frame = 1;
+		}
+	}
+
+	SetTexture(textures_phase2[texture_frame]);
 }

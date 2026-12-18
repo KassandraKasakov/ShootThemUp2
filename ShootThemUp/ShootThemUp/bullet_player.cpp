@@ -5,7 +5,7 @@
 
 Bullet_player::Bullet_player(int newDX, int newDY, SDL_FRect entity) : Projectile(newDX, newDY, entity)
 {
-	SetSize(5.0f, 5.0f);
+	SetSize(10.0f, 10.0f);
 	SetSpeed(360.0f);
 	SetPos((entity.w / 2) + entity.x, (entity.h / 2) + entity.y);
 }

@@ -43,7 +43,8 @@ public :
 
 	std::vector<Projectile*>& GetProjectiles();
 	void DestroyProjectile(std::vector<Projectile*>& projectiles, int index);
-	void ClearProjectiles(std::vector<Projectile*>& projectiles);
+	void ClearProjectiles();
+	//void ClearProjectiles(std::vector<Projectile*>& projectiles);
 	void MoveProjectiles(int sDx, int sDy, float dt, float now, bool shoot);
 
 	int Run();

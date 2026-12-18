@@ -5,6 +5,7 @@
 #include "decors.hpp"
 #include "enemy.h"
 #include "player.h"
+#include "projectile.h"
 
 class LevelManager
 {
@@ -46,6 +47,9 @@ public :
 	void AddEnemy(Enemy* enemy);
 	void EraseEnemy(int indice);
 	void ClearEnemies();
+
+	bool SetTextureMrMoneypoly(SDL_Window* window, SDL_Renderer* renderer, int state);
+	void SetTexturesProjectiles(SDL_Window* window, SDL_Renderer* renderer, std::vector<Projectile*> projectiles);
 
 	bool GetLevelFile(SDL_Window* window, SDL_Renderer* renderer);
 	bool ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifstream& file);

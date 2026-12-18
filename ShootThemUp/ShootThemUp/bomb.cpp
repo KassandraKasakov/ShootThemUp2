@@ -6,7 +6,7 @@
 Bomb::Bomb(int newDX, int newDY, SDL_FRect entity) : Projectile(newDX, newDY, entity)
 {
 	SetBomb(true);
-	SetSize(25.0f, 25.0f);
+	SetSize(45.0f, 45.0f);
 	SetSpeed(0.0f);
 	SetPos((entity.x + entity.w / 2) - 12.5f, entity.y + entity.w + 30.0f);
 }

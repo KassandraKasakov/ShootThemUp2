@@ -5,7 +5,7 @@
 
 Player::Player()
 {
-	SetSize(50.0f, 100.0f);
+	SetSize(100.0f, 140.0f);
 	SetPos(475.0f, 325.0f);
 	SetSpeed(240.0f);
 	SetHealth(6);

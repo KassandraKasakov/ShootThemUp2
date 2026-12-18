@@ -28,11 +28,11 @@ void Game::EndLevel(LevelManager& levels, bool& victory)
 	return;
 }
 
-void Game::EndGame(bool& ongoing)
+void Game::EndGame(bool& game_over)
 {
-	if (player.GetHealth() == 0)
+	if (player.GetHealth() <= 0)
 	{
-		ongoing = false;
+		game_over = true;
 	}
 	return;
 }
@@ -140,7 +140,7 @@ void Game::DestroyProjectile(std::vector<Projectile*>& projectiles, int index)
 	return;
 }
 
-void Game::ClearProjectiles(std::vector<Projectile*>& projectiles)
+void Game::ClearProjectiles()
 {
 	if (projectiles.size() >= 1)
 	{
@@ -208,13 +208,13 @@ int Game::Run()
 		return 1;
 	}
 	player.SetTexture(texture);
-	player.SetSize(50.0f, 130.0f);
 
 	Uint64 before = SDL_GetTicksNS();
 
 	int score = 0;
 	bool ongoing = true;
 	bool victory = false;
+	bool game_over = false;
 	bool shoot = false;
 	float time = 0.0f;
 	int sDx = 0;
@@ -226,7 +226,6 @@ int Game::Run()
 	{
 		SDL_Event event;
 
-		// Évènements joueur
 		while (SDL_PollEvent(&event))
 		{
 			if (event.type == SDL_EVENT_QUIT)
@@ -235,9 +234,23 @@ int Game::Run()
 			}
 			if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_SPACE)
 			{
-				if (levels.GetLevel() == 0)
+				if (levels.GetLevel() <= 0)
 				{
 					victory = true;
+				}
+				else if (game_over == true)
+				{
+					game_over = false;
+
+					levels.SetLevel(1);
+					levels.ClearElementsDecor();
+					levels.ClearEnemies();
+					ClearCurrentEnemy();
+					ClearProjectiles();
+					levels.GetLevelFile(window, renderer);
+					player.SetPos(levels.GetPosPlayer().x, levels.GetPosPlayer().y);
+					player.SetHealth(6);
+					time = 0.0f;
 				}
 				else
 				{
@@ -259,12 +272,12 @@ int Game::Run()
 			const float dt = std::min((now - before) / 1.0e9f, 0.05f);
 			before = now;
 
-			std::cout << time << std::endl;
 			time += dt;
 
 			MoveProjectiles(sDx, sDy, dt, now, shoot);
+			levels.SetTexturesProjectiles(window, renderer, projectiles);
 
-			EndGame(ongoing);
+			EndGame(game_over);
 
 			EndLevel(levels, victory);
 			if (victory)
@@ -274,13 +287,12 @@ int Game::Run()
 
 				levels.ClearElementsDecor();
 				levels.ClearEnemies();
+				ClearCurrentEnemy();
+				ClearProjectiles();
 				levels.GetLevelFile(window, renderer);
-				//std::cout << "X : " << levels.GetPosPlayer().x << std::endl;
-				//std::cout << "Y : " << levels.GetPosPlayer().y << std::endl;
 				player.SetPos(levels.GetPosPlayer().x, levels.GetPosPlayer().y);
 				time = 0.0f;
 			}
-
 
 			player.Move(dt, now, player.GetForm(), shoot, 0);
 
@@ -296,10 +308,9 @@ int Game::Run()
 			MoveCurrentEnnemies(levels, dt, now, shoot);
 		}
 
-		Display(renderer, levels, pause, GetCurrentEnemies(), bomb_zone, player, projectiles, score);
+		Display(renderer, levels, pause, GetCurrentEnemies(), bomb_zone, player, projectiles, score, game_over);
 
 		bomb_zone.clear();
-
 		sDx = 0;
 		sDy = 0;
 		shoot = false;
@@ -315,12 +326,6 @@ int Game::Run()
 
 	SDL_DestroyTexture(player.GetTexture());
 
-	/*
-	//for (int i = 0; i < levels.GetEnemies().size(); i++)
-	//{
-	//	SDL_DestroyTexture(levels.GetEnemies()[i].texture);
-	//}*/
-
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 
@@ -331,149 +336,6 @@ int Game::Run()
 Game& Game::GetInstance()
 {
 	static Game instance;
-
-	/*
-	SDL_Window* window;
-	SDL_Renderer* renderer;
-
-
-	if (!SDL_CreateWindowAndRenderer("Mr. Moneypoly", WINDOW_WIDTH, WINDOW_HEIGHT, NULL, &window, &renderer))
-	{
-		return instance;
-	}
-
-	LevelManager& levels = LevelManager::GetInstance();
-	if (!levels.GetLevelFile(window, renderer))
-	{
-		std::cout << "Error in GetLevelFile" << std::endl;
-		return instance;
-	}
-
-	SDL_Texture* texture = LoadTexture(renderer, "player.png");
-	if (!texture) {
-		SDL_DestroyRenderer(renderer);
-		SDL_DestroyWindow(window);
-		SDL_Quit();
-		return instance;
-	}
-	instance.player.SetTexture(texture);	
-	instance.player.SetSize(50.0f, 130.0f);
-
-	Uint64 before = SDL_GetTicksNS();
-
-	int score = 0;
-	bool ongoing = true;
-	bool victory = false;
-	bool shoot = false;
-	float time = 0.0f;
-	int sDx = 0;
-	int sDy = 0;
-
-	instance.pause.SetPaused(false);
-
-	while (ongoing)
-	{
-		SDL_Event event;
-
-		// Évènements joueur
-		while (SDL_PollEvent(&event))
-		{
-			if (event.type == SDL_EVENT_QUIT)
-			{
-				ongoing = false;
-			}
-			if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_SPACE)
-			{
-				if (levels.GetLevel() == 0)
-				{
-					victory = true;
-				}
-				else
-				{
-					instance.pause.SetPaused(!instance.pause.IsPaused());
-				}
-			}
-			if (event.type == SDL_EVENT_KEY_DOWN && levels.GetLevel() == 3)
-			{
-				ongoing = false;
-				return instance;
-			}
-		}
-
-		if (!instance.pause.IsPaused())
-		{
-			instance.player.Shoot(sDx, sDy);
-
-			const Uint64 now = SDL_GetTicksNS();
-			const float dt = std::min((now - before) / 1.0e9f, 0.05f);
-			before = now;
-
-			std::cout << time << std::endl;
-			time += dt;
-
-			instance.MoveProjectiles(sDx, sDy, dt, now, shoot);
-
-			instance.EndGame(ongoing);
-
-			instance.EndLevel(levels, victory);
-			if (victory)
-			{
-				victory = false;
-				levels.SetLevel(levels.GetLevel() + 1);
-
-				levels.ClearElementsDecor();
-				levels.ClearEnemies();
-				levels.GetLevelFile(window, renderer);
-				//std::cout << "X : " << levels.GetPosPlayer().x << std::endl;
-				//std::cout << "Y : " << levels.GetPosPlayer().y << std::endl;
-				instance.player.SetPos(levels.GetPosPlayer().x, levels.GetPosPlayer().y);
-				time = 0.0f;
-			}
-
-
-			instance.player.Move(dt, now, instance.player.GetForm(), shoot, 0);
-
-			for (int i = 0; i < levels.GetElementsDecors().size(); i++)
-			{
-				if (typeid(*levels.GetElementsDecors()[i]) == typeid(Moving_Decors))
-				{
-					dynamic_cast<Moving_Decors*>(levels.GetElementsDecors()[i])->Move(dt);
-				}
-			}
-
-			instance.UpdateVectorCurrentEnemies(levels, time);
-			instance.MoveCurrentEnnemies(levels, dt, now, shoot);
-		}
-
-		Display(renderer, levels, instance, score);
-
-		instance.bomb_zone.clear();
-
-		sDx = 0;
-		sDy = 0;
-		shoot = false;
-
-		SDL_Delay(12);
-	}
-
-	for (int i = 0; i < levels.GetElementsDecors().size(); i++)
-	{
-		SDL_DestroyTexture(levels.GetElementsDecors()[i]->GetTexture());
-		delete levels.GetElementsDecors()[i];
-	}
-
-	SDL_DestroyTexture(instance.player.GetTexture());
-
-	
-	//for (int i = 0; i < levels.GetEnemies().size(); i++)
-	//{
-	//	SDL_DestroyTexture(levels.GetEnemies()[i].texture);
-	//}
-
-	SDL_DestroyRenderer(renderer);
-	SDL_DestroyWindow(window);
-
-	SDL_Quit();*/
 	return instance;
 }
 

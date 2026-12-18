@@ -9,6 +9,10 @@
 #include "utilities.h"
 #include "window.h"
 #include "m_moneypoly.h"
+#include "bullet_player.h"
+#include "coin.h"
+#include "bullet_enemy.h"
+#include "bomb.h"
 
 int LevelManager::GetLevel()
 {
@@ -78,6 +82,50 @@ void LevelManager::ClearEnemies()
 		{
 			delete level_enemies[i];
 			EraseEnemy(i);
+		}
+	}
+}
+
+bool LevelManager::SetTextureMrMoneypoly(SDL_Window* window, SDL_Renderer* renderer, int state)
+{
+	switch (state)
+	{
+	case 1: 
+		SDL_Texture * texture = LoadTexture(renderer, "crawler.png");
+		if (!texture) {
+			SDL_DestroyRenderer(renderer);
+			SDL_DestroyWindow(window);
+			SDL_Quit();
+			return false;
+		};
+		
+
+		break;
+	}
+}
+
+void LevelManager::SetTexturesProjectiles(SDL_Window* window, SDL_Renderer* renderer, std::vector<Projectile*> projectiles)
+{
+	for (int i = 0; i < projectiles.size(); i++)
+	{
+		if (projectiles[i]->GetTexture() == nullptr)
+		{
+			if (typeid(*projectiles[i]) == typeid(Bullet_player))
+			{
+				projectiles[i]->SetTexture(LoadTexture(renderer, "bullet_player.png"));
+			}
+			else if (typeid(*projectiles[i]) == typeid(Coin))
+			{
+				projectiles[i]->SetTexture(LoadTexture(renderer, "coin.png"));
+			}
+			else if (typeid(*projectiles[i]) == typeid(Bullet_enemy))
+			{
+				projectiles[i]->SetTexture(LoadTexture(renderer, "bullet_window.png"));
+			}
+			else if (typeid(*projectiles[i]) == typeid(Bomb))
+			{
+				projectiles[i]->SetTexture(LoadTexture(renderer, "bomb.png"));
+			}
 		}
 	}
 }
@@ -161,7 +209,8 @@ bool LevelManager::ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifs
 				}
 				if (temp == "3")
 				{
-					level_enemies.push_back(new Mr_Moneypoly);
+					Mr_Moneypoly* boss = new Mr_Moneypoly;
+					
 					texture = LoadTexture(renderer, "boss.png");
 					if (!texture) {
 						SDL_DestroyRenderer(renderer);
@@ -169,9 +218,25 @@ bool LevelManager::ReadFile(SDL_Window* window, SDL_Renderer* renderer, std::ifs
 						SDL_Quit();
 						return false;
 					};
-					level_enemies[i]->SetTexture(texture);
+					boss->SetTexture(texture);
+
+					SDL_Texture* textures[3];
+
+					textures[0] = LoadTexture(renderer, "mr_moneypoly1.png");
+					textures[1] = LoadTexture(renderer, "mr_moneypoly2.png");
+					textures[2] = LoadTexture(renderer, "mr_moneypoly3.png");
+					/*for (int i = 0; i < 3; i++)
+					{
+						if (!&texture[i]) {
+							SDL_DestroyRenderer(renderer);
+							SDL_DestroyWindow(window);
+							SDL_Quit();
+							return false;
+						};
+					}*/
+					boss->SetTexturesPhase2(textures);
+					level_enemies.push_back(boss);
 				}
-				//level_enemies[i]->SetTexture(texture);
 				counter++;
 			}
 
@@ -210,7 +275,7 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 	}
 	if (level == 1)
 	{
-		std::vector<SDL_FRect> rects = { { 0, 0 , 1500.0f, 500.0f }, { 1500.0f, 0 , 1500.0f, 500.0f },  { 0, 300.0f , 1300.0f, 300.0f }, { 1300.0f, 300.0f, 1300.0f, 300.0f }};
+		std::vector<SDL_FRect> rects = { { 0, 0 , 1500.0f, 500.0f }, { 1500.0f, 0 , 1500.0f, 500.0f },  { 0, 300.0f , 1300.0f, 600.0f }, { 1300.0f, 300.0f, 1300.0f, 600.0f }};
 		std::vector<std::string> paths = { "cime.png", "cime.png", "toit.png", "toit.png"};
 		std::vector<float> factors = { 0.5f, 0.5f, 1.0f, 1.0f};
 
@@ -246,8 +311,8 @@ bool LevelManager::GetLevelFile(SDL_Window* window, SDL_Renderer* renderer)
 
 	if (level == 2)
 	{
-		std::vector<SDL_FRect> rects = { { 0, 0 , 1500.0f, 500.0f }, { 1500.0f, 0 , 1500.0f, 500.0f }, {0, 300.0f , 1300.0f, 300.0f}, {1300.0f, 300.0f , 1300.0f, 300.0f}, };
-		std::vector<std::string> paths = { "cime.png", "cime.png" , "air-ship.png", "air-ship.png" };
+		std::vector<SDL_FRect> rects = { { 0, 0 , 1500.0f, 500.0f }, { 1500.0f, 0 , 1500.0f, 500.0f }, {0, 300.0f , 1300.0f, 600.0f}, {1300.0f, 300.0f , 1300.0f, 600.0f}, };
+		std::vector<std::string> paths = { "sky.png", "sky.png" , "air-ship.png", "air-ship.png" };
 		for (int i = 0; i < paths.size(); i++)
 		{
 			Decors* elmt = new Moving_Decors;
